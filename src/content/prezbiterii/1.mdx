@@ -1,0 +1,251 @@
+import Recall from '../../components/Recall.astro';
+import Sort from '../../components/Sort.astro';
+import Predict from '../../components/Predict.astro';
+import Contrast from '../../components/Contrast.astro';
+import SelfCheck from '../../components/SelfCheck.astro';
+import Quiz from '../../components/Quiz.astro';
+import Discussion from '../../components/Discussion.astro';
+
+<div class="summary">
+  <p class="eyebrow">Capitolul în 30 de secunde</p>
+  <p>Nu presupune că ești calificat să fii prezbiter pentru că ești membru de mult, pentru că dai mult sau pentru că știi să conduci. Lasă Cuvântul să-ți valideze candidatura. Noul Testament descrie șase trăsături: dorința, caracterul lui Hristos, capacitatea de a preda Biblia, o familie bine condusă, să fii bărbat și să fii un credincios stabil. Întrebarea finală e simplă: „Te vezi descris aici?”</p>
+</div>
+
+<Recall
+  from="Din introducere"
+  cards={[
+    { q: 'Ce problemă recurentă a observat autorul la prezbiteri?', a: 'Sunt evlavioși și bine intenționați, dar adesea confuzi cu privire la ce presupune slujba lor. Atunci importă modele de conducere din cariera lor.' },
+    { q: 'Ce sunt, biblic vorbind, prezbiterul, priveghetorul și păstorul?', a: 'Trei nume pentru aceeași slujbă. „Păstorul” e un prezbiter plătit, „prezbiterul” e un păstor neplătit.' },
+  ]}
+/>
+
+## Două surprize
+
+Rinne a ajuns păstor senior la 26 de ani, la o mică biserică baptistă de lângă Boston. Abia după aceea a început să studieze cu adevărat ce spune Biblia despre prezbiteri. Două lucruri l-au surprins:
+
+1. **Cât de mult spune Biblia.** Aproape toți autorii Noului Testament vorbesc despre prezbiteri. Prezbiterii care seamănă cu Hristos nu sunt opționali, ci centrali în planul lui Dumnezeu pentru bisericile Lui.
+2. **Cât de diferit e față de ce presupusese.** Se credea calificat pentru că Îl iubea pe Isus, avea o diplomă de seminar și predica rezonabil. „Ce altceva ar putea fi necesar?”
+
+Poate și tu presupui ceva. Înainte să citești lista biblică, încearcă să faci singur diferența.
+
+<Sort
+  eyebrow="Exercițiu · Fără presupuneri"
+  title="Te califică sau doar pare că te califică?"
+  hint="Pentru fiecare cartonaș, alege: e o presupunere sau o cerință din Noul Testament?"
+  bins={[
+    { id: 'pres', label: 'Presupunere', sub: 'pare un motiv bun' },
+    { id: 'cer', label: 'Cerință biblică', sub: 'o cere Scriptura' },
+  ]}
+  items={[
+    { t: 'Ești membru credincios de mulți ani și ai slujit în comitetele bisericii. E rândul tău să conduci.', bin: 'pres', why: 'Slujirea credincioasă e un lucru bun, dar „ți-ai făcut datoria, acum e rândul tău” e exact presupunerea de care autorul ne avertizează.' },
+    { t: 'Dorești această slujire.', bin: 'cer', why: '„Dacă râvnește cineva să fie episcop, dorește un lucru bun” (1 Tim. 3:1).' },
+    { t: 'Faci donații generoase. Biserica n-ar fi încheiat anul fără tine.', bin: 'pres', why: 'Ideea că donatorii merită un loc la masa deciziilor e o regulă a lumii, nu a Scripturii.' },
+    { t: 'Ești blând, nu certăreț.', bin: 'cer', why: '„…blând, nu gâlcevitor” (1 Tim. 3:3).' },
+    { t: 'Conduci cu succes o firmă, un departament sau o echipă.', bin: 'pres', why: 'Experiența ajută, dar abilitățile de conducere din afara bisericii nu te fac singure un candidat potrivit.' },
+    { t: 'Poți să-i înveți pe alții din Biblie.', bin: 'cer', why: '„…în stare să-i învețe pe alții” (1 Tim. 3:2; Tit 1:9).' },
+    { t: 'Îți conduci bine familia.', bin: 'cer', why: '„Căci dacă cineva nu știe să-și cârmuiască bine casa lui, cum va îngriji de Biserica lui Dumnezeu?” (1 Tim. 3:5).' },
+    { t: 'Nu ești întors la Dumnezeu de curând.', bin: 'cer', why: '„…ca nu cumva să se îngâmfe și să cadă în osânda diavolului” (1 Tim. 3:6).' },
+  ]}
+>
+  <p>„Principala ta îndatorire în relație cu poziția de prezbiter este să evaluezi dacă ai putea fi unul, dar pe baza cerințelor biblice.” Chiar dacă ai mai slujit ca prezbiter, lasă Cuvântul lui Dumnezeu să-ți valideze candidatura.</p>
+</Sort>
+
+Autorul îți cere să citești cele șase trăsături de mai jos cu rugăciune și să nu faci asta singur. Arată-le soției tale, unor prieteni sau unui prezbiter și întreabă-i: „Mă regăsesc în aceste trăsături?”
+
+## 1. Vrei să fii prezbiter
+
+Pavel începe cu dorința: „Dacă râvnește cineva să fie episcop, dorește un lucru bun” (1 Tim. 3:1). Petru spune același lucru: „Păstoriți turma lui Dumnezeu… nu de silă, ci de bunăvoie” (1 Petru 5:2). Păstorirea credincioasă cere mult. Fără o foame interioară după acest rol, poți eșua lamentabil. Nu oricine dorește se și califică, dar **lipsa dorinței este o problemă.**
+
+<Predict
+  question="Prezbiterii bisericii autorului i-au cerut unui bărbat cu multe calități să devină prezbiter. A refuzat de două ori. Ce crezi că s-a întâmplat a treia oară?"
+  options={[
+    'A acceptat și a slujit cu bucurie',
+    'A acceptat, apoi, după mai multă rugăciune, a refuzat',
+    'A refuzat pe loc, a treia oară',
+  ]}
+  answer={1}
+>
+  <p>A treia oară a spus da. Dar, vorbind mai mult cu el, prezbiterii au văzut că nu avea o dorință puternică. Accepta în parte pentru că refuzase deja de două ori, mânat de un simț al datoriei față de biserică. Era exact ce avertizează Petru: „nu de silă”.</p>
+  <p>De fapt, bărbatul tânjea să aibă timp ca să le vestească Evanghelia vecinilor și celor din oraș. După mai multă rugăciune, a refuzat curajos a treia oară. „Aproape că ajunsese să confunde slujirea de evanghelist cu cea de prezbiter.”</p>
+</Predict>
+
+A pus Duhul Sfânt în inima ta o dorință sfântă de a păstori biserica locală? Ce anume te motivează?
+
+## 2. Exemplifici caracterul lui Dumnezeu
+
+Ai putea crede că cea mai importantă trăsătură e priceperea de a conduce o organizație. Noul Testament pune însă accentul mult mai mult pe caracter. Păstorii aflați sub autoritatea lui Isus trebuie să reflecte caracterul lui Isus. Autorul o spune direct:
+
+<blockquote>
+  „Mai bine să fii un prezbiter sfânt cu daruri de conducere mediocre, decât să fii un lider carismatic, cu defecte morale vizibile.”
+</blockquote>
+
+Autorul se oprește la patru calități din listele lui Pavel (1 Tim. 3:2-3; Tit 1:7-8). Fiecare e ușor de înțeles greșit.
+
+<Contrast
+  eyebrow="Patru calități"
+  title="Ce nu înseamnă și ce înseamnă"
+  hint="Citește ce nu înseamnă, apoi atinge căsuța din dreapta."
+  left="Nu înseamnă"
+  right="Înseamnă"
+  rows={[
+    { topic: 'Fără reproș', a: 'Că prezbiterul a învins total păcatul. Altfel, bisericile ar trebui să-și concedieze toți prezbiterii.', b: 'Un grad exemplar de caracter cristic, fără păcate vizibile, grave. „Oamenii ar trebui să fie șocați” să audă că ar fi acuzat de așa ceva (Thabiti Anyabwile).' },
+    { topic: 'Cu stăpânire de sine', a: 'Că Scriptura le cere prezbiterilor să nu bea deloc alcool.', b: 'Un om serios, temperat, disciplinat, plin de Duhul. Ambele liste avertizează împotriva beției, iar prezbiterul trebuie să fie capabil de lepădare de sine.' },
+    { topic: 'Blând', a: 'Slăbiciune sau lașitate.', b: 'Un „gigant blând”, care își folosește autoritatea cu blândețea unui păstor și sensibilitatea unui tată iubitor. „Când un elefant se luptă, iarba ajunge călcată în picioare.”' },
+    { topic: 'Fără lăcomie', a: 'O problemă doar a păstorilor plătiți.', b: 'Și prezbiterii laici iubitori de bani pot controla bugetul, pot îndrepta fondurile spre lucrările lor favorite și pot măsura sănătatea bisericii după raportul casierului.' },
+  ]}
+>
+  <p>În toate patru, Isus e modelul. Acuzațiile liderilor religioși nu au putut fi dovedite, pentru că era fără reproș. A rămas stăpân pe Sine când Petru a scos sabia. A fost blând cu cei slabi și bolnavi. Nu a fost lacom când diavolul I-a oferit împărățiile lumii.</p>
+</Contrast>
+
+Autorul pune și întrebări incomode. Ascunzi o dependență? Îți pierzi controlul la mânie, la cumpărături sau la bârfă? Ești un împăciuitor sau un aprinzător de focuri? Cum te raportezi la bani? Pentru blândețe, sfatul lui e practic: e greu să te evaluezi singur, așa că întreabă câțiva membri serioși ai bisericii.
+
+## 3. Poți preda Biblia
+
+Pavel cere ca prezbiterul să fie „în stare să-i învețe pe alții” (1 Tim. 3:2). Predicarea Bibliei e centrală pentru lucrarea de păstorire, iar capitolul 3 o dezvoltă.
+
+<Predict
+  question="Prezbiterii discutau despre un candidat: membru credincios de ani de zile, caracter evlavios, căsnicie fericită, sute de ore de slujire voluntară. Părea calificat. Ce întrebare a schimbat discuția?"
+  options={[
+    '„Câți ani are?”',
+    '„Poate să predice din Biblie?”',
+    '„Ce crede soția lui?”',
+  ]}
+  answer={1}
+>
+  <p>Fratele îi învățase pe alții prin exemplul lui evlavios. Dar Pavel cere altceva: comunicarea verbală, roditoare, a Evangheliei și a doctrinei biblice. Prezbiterul trebuie „să se țină de Cuvântul adevărat… pentru ca să fie în stare să sfătuiască în învățătura sănătoasă și să-i înfrunte pe potrivnici” (Tit 1:9).</p>
+  <p>Prezbiterii și-au dat seama că fratele nu predicase niciodată, nici măcar într-un grup de casă. Au amânat desemnarea lui și au discutat mai departe cu el.</p>
+</Predict>
+
+Întrebarea pentru tine: „I-am învățat eu pe alții din Cuvântul lui Dumnezeu, cu efecte notabile?”
+
+## 4. Îți conduci bine familia
+
+Societatea separă viața publică de cea privată și judecă un lider după rezultate, nu după căsnicia lui. În familia lui Dumnezeu e invers: **căsnicia și rolul de părinte sunt terenul de testare** pentru slujba de prezbiter. Autorul vede trei aspecte:
+
+- **Bărbatul unei singure femei** (1 Tim. 3:2; Tit 1:6). Expresia e greu de interpretat precis, dar cel puțin descrie un soț credincios, care onorează legământul căsătoriei. Autorul crede că cei necăsătoriți nu sunt descalificați prin asta: Pavel însuși vorbește despre avantajele de a sluji necăsătorit (1 Cor. 7). Întrebarea pentru ei e puritatea sexuală.
+- **Un tată eficient** (1 Tim. 3:4-5). Și tatăl, și prezbiterul îi conduc pe cei din grija lor spre maturitate și armonie. „Înveți să păstorești familia lui Dumnezeu prin a păstori mai întâi propria familie.” Cei fără copii nu sunt excluși în principiu. Principiul e: desemnați-i pe bărbații deja implicați în păstorire eficientă.
+- **Ospitalier.** Ospitalitatea arată blândețe și grijă, dar le și permite altora să vadă familia ta în acțiune. Întrebarea autorului: *„Dacă familia ta ar fi o biserică, ar dori oaspeții tăi să revină?”*
+
+## 5. Ești bărbat
+
+Autorul spune clar că Dumnezeu i-a chemat pe bărbați, și doar pe bărbați, să fie prezbiterii bisericii. Pentru asta aduce trei observații:
+
+1. Pavel spune de două ori că prezbiterul trebuie să fie „bărbatul unei singure femei”.
+2. Chiar înainte de pasajul despre prezbiteri stă 1 Timotei 2:12. Autorul spune că, în context, versetul se aplică cel puțin slujbei de prezbiter, definită prin predicare și autoritate.
+3. Pavel leagă conducerea bisericii de conducerea familiei (Efes. 5:22–6:4).
+
+Asta nu înseamnă că femeile nu pot învăța, păstori, confrunta păcatul sau fi model de evlavie. Autorul își amintește de femei evlavioase care l-au format în copilărie. Dar prezbiterul e mai mult decât un dar sau o slujire: e o **funcție** rânduită de Dumnezeu în biserica locală, așa cum rolul de tată e o poziție rânduită în familie.
+
+## 6. Ești un credincios stabil
+
+„Să nu fie întors la Dumnezeu de curând, ca nu cumva să se îngâmfe și să cadă în osânda diavolului” (1 Tim. 3:6). Proaspeții convertiți impresionează adesea prin entuziasm, dar au încă mult de crescut și de testat. Cuvântul „prezbiter” presupune înțelepciune și experiență.
+
+Autorul face încă un pas înapoi: *fii sigur că ești convertit cu adevărat.* Nimic nu ruinează mai repede bisericile decât păstori și prezbiteri neconvertiți. De aceea, în biserica lui, la adunarea anuală, candidații își spun mărturia, chiar dacă sunt cunoscuți de ani de zile și au mai fost prezbiteri.
+
+## Ești tu acela?
+
+Autorul îți cere ceva concret: citește 1 Timotei 3:1-7 cu voce tare. „Vorbesc serios.”
+
+<blockquote>
+  „Adevărat este cuvântul acesta: ‚Dacă râvnește cineva să fie episcop, dorește un lucru bun.’ Dar trebuie ca episcopul să fie fără prihană, bărbatul unei singure neveste, cumpătat, înțelept, vrednic de cinste, primitor de oaspeți, în stare să învețe pe alții. Să nu fie nici bețiv, nici bătăuș, nici doritor de câștig mârșav, ci să fie blând, nu gâlcevitor, nu iubitor de bani; să-și chivernisească bine casa, și să-și țină copiii în supunere cu toată cuviința. Căci dacă cineva nu știe să-și cârmuiască bine casa lui, cum va îngriji de Biserica lui Dumnezeu? Să nu fie întors la Dumnezeu de curând, ca nu cumva să se îngâmfe și să cadă în osânda diavolului. Trebuie să aibă și o bună mărturie din partea celor de afară, pentru ca să nu ajungă de ocară, și să cadă în cursa diavolului.”
+  <cite>1 Timotei 3:1-7</cite>
+</blockquote>
+
+Exact asta i s-a cerut autorului când a fost cercetat pentru ordinare. După ce a citit, un bărbat din încăpere i-a spus: „Mulțumesc că ai citit. Am o singură întrebare pentru tine. **Te vezi descris aici?**”
+
+Mai jos sunt întrebările pe care autorul le pune de-a lungul capitolului, adunate pe teme. Răspunde-le în scris, cu sinceritate.
+
+<SelfCheck
+  id="p-cap1"
+  book="prezbiterii"
+  groups={[
+    {
+      title: 'Dorința',
+      ref: '1 Tim. 3:1; 1 Pet. 5:2',
+      qs: [
+        'Ai o dorință interioară de a păstori biserica locală? De unde vine ea?',
+        'Ce anume te motivează? Ar putea fi mai degrabă un simț al datoriei?',
+      ],
+    },
+    {
+      title: 'Caracterul',
+      ref: '1 Tim. 3:2-3; Tit 1:7-8',
+      qs: [
+        'Există o dependență pe care o ascunzi sau un domeniu în care îți pierzi controlul?',
+        'Ești un împăciuitor sau un aprinzător de focuri? Asculți sau vorbești peste alții? Pe cine ai putea întreba?',
+        'Cum te raportezi la bani? Vine dărnicia ta cu condiții?',
+      ],
+    },
+    {
+      title: 'Învățătura',
+      ref: '1 Tim. 3:2; Tit 1:9',
+      qs: [
+        'I-ai învățat pe alții din Cuvântul lui Dumnezeu, cu efecte notabile? Unde?',
+      ],
+    },
+    {
+      title: 'Familia',
+      ref: '1 Tim. 3:2, 4-5',
+      qs: [
+        'Ești credincios soției tale, inclusiv în gânduri și în ce privești? Dacă nu ești căsătorit, trăiești în puritate?',
+        'Cum e atmosfera din casa ta: hrănitoare și ordonată sau toxică și haotică?',
+        'Dacă familia ta ar fi o biserică, ar dori oaspeții tăi să revină?',
+      ],
+    },
+    {
+      title: 'Credința',
+      ref: '1 Tim. 3:6',
+      qs: [
+        'Te-ai pocăit de păcatele tale și ți-ai pus credința în Hristos ca să te ierte? Ești născut din nou?',
+        'Te vezi descris în 1 Timotei 3:1-7?',
+      ],
+    },
+  ]}
+/>
+
+<Quiz
+  id="p-cap1"
+  book="prezbiterii"
+  questions={[
+    {
+      q: 'Care este, după autor, „principala ta îndatorire” în legătură cu slujba de prezbiter?',
+      options: ['Să aștepți să fii ales', 'Să evaluezi dacă te califici, pe baza cerințelor biblice', 'Să te pregătești la un seminar', 'Să-ți dovedești abilitățile de lider'],
+      answer: 1,
+      why: '„Nu pleca de la presupuneri.” Chiar și cine a mai slujit ca prezbiter trebuie să-și lase candidatura validată de Cuvânt.'
+    },
+    {
+      q: 'De ce a refuzat, până la urmă, bărbatul rugat de trei ori să fie prezbiter?',
+      options: ['Nu avea timp', 'Familia lui nu era de acord', 'Îi lipsea dorința; tânjea de fapt să evanghelizeze', 'Nu era de acord cu ceilalți prezbiteri'],
+      answer: 2,
+      why: 'Accepta din simț al datoriei („de silă”). Aproape că a confundat slujirea de evanghelist cu cea de prezbiter.'
+    },
+    {
+      q: 'Ce înseamnă „fără reproș”?',
+      options: ['Fără niciun păcat', 'Fără păcate vizibile, grave; un caracter cristic exemplar', 'Fără critici din partea membrilor', 'Fără trecut înainte de convertire'],
+      answer: 1,
+      why: 'Altfel, bisericile ar trebui să-și concedieze toți prezbiterii. Oamenii ar trebui să fie șocați să audă că ar fi acuzat de rele.'
+    },
+    {
+      q: 'Ce cere Pavel prin „în stare să-i învețe pe alții”?',
+      options: ['Să fie un exemplu bun', 'Să aibă o diplomă teologică', 'Comunicarea verbală, roditoare, a Evangheliei și a doctrinei biblice', 'Să predice în fiecare duminică'],
+      answer: 2,
+      why: 'De aceea candidatul care nu predicase niciodată, nici într-un grup de casă, a fost pus în așteptare.'
+    },
+    {
+      q: 'Ce întrebare i s-a pus autorului după ce a citit 1 Timotei 3:1-7 cu voce tare?',
+      options: ['„Crezi tot ce ai citit?”', '„Te vezi descris aici?”', '„Ce verset e cel mai greu?”', '„Ești gata să slujești?”'],
+      answer: 1,
+      why: 'Oile ar trebui să vadă în viața păstorilor semne puternice ale Marelui Păstor.'
+    }
+  ]}
+/>
+
+<Discussion>
+  <ol>
+    <li>Ce „presupuneri” am văzut în biserici când e vorba de cine ar trebui să conducă: vechimea, banii, succesul profesional? De ce sunt atât de convingătoare?</li>
+    <li>„Mai bine un prezbiter sfânt cu daruri de conducere mediocre decât un lider carismatic cu defecte morale vizibile.” Suntem de acord? Unde ne vine greu să trăim după asta?</li>
+    <li>De ce ar fi familia „terenul de testare” pentru păstorirea bisericii? Ce ne spune întrebarea „Dacă familia ta ar fi o biserică, ar dori oaspeții să revină?”</li>
+    <li>Blândețea e greu de evaluat singur. Cum am putea crea în biserica noastră un loc în care oamenii să-și spună sincer cum sunt percepuți?</li>
+    <li>Pentru bărbații din grup: ce aspect din acest capitol vă cheamă să creșteți, fie că vă gândiți sau nu la slujba de prezbiter?</li>
+  </ol>
+</Discussion>

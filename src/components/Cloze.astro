@@ -72,7 +72,7 @@ const bank = [...new Set([...blanks, ...extra])].sort((a, b) => a.localeCompare(
     line-height: 1.4;
     text-align: center;
   }
-  .gap.next { border-bottom-color: var(--book); background: rgba(106, 121, 186, 0.1); }
+  .gap.next { border-bottom-color: var(--book); background: color-mix(in srgb, var(--book) 10%, transparent); }
   .gap.done { border-bottom-color: var(--ok); color: var(--ok); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .bank { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }

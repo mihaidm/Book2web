@@ -54,8 +54,8 @@ export const books: Book[] = [
     theme: { book: '#7E5843', bookDark: '#45301F', ink: '#231917' },
     chapters: [
       { slug: 'introducere', label: 'Introducere', title: '„Sunt prezbiter. Ce urmează de acum?”', available: true },
-      { slug: '1', label: 'Capitolul 1', title: 'Fără presupuneri', question: 'Cine poate fi prezbiter?', available: false },
-      { slug: '2', label: 'Capitolul 2', title: 'Miros de oi', question: 'Ce este, de fapt, un prezbiter?', available: false },
+      { slug: '1', label: 'Capitolul 1', title: 'Fără presupuneri', question: 'Cine poate fi prezbiter?', available: true },
+      { slug: '2', label: 'Capitolul 2', title: 'Miros de oi', question: 'Ce este, de fapt, un prezbiter?', available: true },
       { slug: '3', label: 'Capitolul 3', title: 'Slujește-le oamenilor', question: 'Cum hrănesc prezbiterii turma?', available: false },
       { slug: '4', label: 'Capitolul 4', title: 'Caută-i pe rătăciți', question: 'Cum veghează prezbiterii asupra turmei?', available: false },
       { slug: '5', label: 'Capitolul 5', title: 'Cum să conduci fără să stăpânești', question: 'Cum conduc prezbiterii?', available: false },
