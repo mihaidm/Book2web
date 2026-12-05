@@ -50,7 +50,7 @@ export const books: Book[] = [
     cover: 'img/prezbiterii-coperta.jpg',
     coverHeight: 900,
     illustration: { src: 'img/prezbiterii-ilustratie.jpg', alt: 'Schița de pe copertă: trei oameni stau de vorbă, unul dintre ei aplecat spre ceilalți', height: 428 },
-    recap: false,
+    recap: true,
     theme: { book: '#7E5843', bookDark: '#45301F', ink: '#231917' },
     chapters: [
       { slug: 'introducere', label: 'Introducere', title: '„Sunt prezbiter. Ce urmează de acum?”', available: true },

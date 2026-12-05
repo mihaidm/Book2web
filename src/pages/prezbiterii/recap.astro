@@ -1,0 +1,272 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeriesBar from '../../components/SeriesBar.astro';
+import Figure from '../../components/Figure.astro';
+import Recall from '../../components/Recall.astro';
+import { getBook, url } from '../../data/books';
+const book = getBook('prezbiterii');
+
+const shepherd = [
+  { t: 'Unde lucrează', p: 'La ședința lunară: votează și pleacă acasă liniștit.', d: 'Printre oi: le cunoaște, le vorbește, ajunge să „miroasă a oi”.' },
+  { t: 'Ce măsoară', p: 'Bilanțul, clădirile, participarea la programe.', d: 'Creșterea membrilor în maturitate, în Hristos.' },
+  { t: 'Pe ce pune accentul', p: 'Aracii: „mașinăria” bisericii.', d: 'Vița: oamenii. Organizația trebuie să slujească oamenilor.' },
+];
+const sheep = ['Păcătuiește', 'Rătăcitoare', 'Bolnavă', 'Se luptă', 'Mușcă'];
+---
+<Base title={`Recap – ${book.title}`} theme={book.theme}>
+  <div class="bar" data-readbar><span></span></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <SeriesBar href="prezbiterii" light />
+      <p class="eyebrow">Recap · 5 minute</p>
+      <h1>Prezbiterii, pe scurt</h1>
+      <p class="lead">Toată cartea lui Jeramie Rinne într-o singură pagină. Derulează.</p>
+    </div>
+  </header>
+
+  <main class="wrap recap">
+
+    <section data-reveal>
+      <p class="num">1 · Introducere</p>
+      <h2>Trei nume, o singură slujbă</h2>
+      <div class="eq3" aria-label="Prezbiter, priveghetor și păstor sunt aceeași slujbă">
+        <span>Prezbiter</span><i>=</i><span>Priveghetor</span><i>=</i><span>Păstor</span>
+      </div>
+      <p>Mulți prezbiteri sunt evlavioși și bine intenționați, dar confuzi cu privire la slujba lor. Așa că aduc în biserică modele din carieră: compania, școala, comitetul. Cartea propune o descriere scurtă și biblică: <strong>prezbiterii sunt ajutoarele lui Isus în păstorirea bisericilor Lui.</strong></p>
+      <p>Iar „păstorul” plătit și „prezbiterul” voluntar au, biblic vorbind, aceeași slujbă.</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">2 · Capitolul 1</p>
+      <h2>Cine poate fi prezbiter?</h2>
+      <p>Nu neapărat cel mai vechi membru, cel mai generos donator sau cel mai bun manager. Biblia descrie un bărbat care:</p>
+      <ol class="six">
+        <li>dorește să fie prezbiter;</li>
+        <li>exemplifică caracterul lui Dumnezeu, „fără reproș”;</li>
+        <li>poate predica Biblia;</li>
+        <li>își conduce bine familia;</li>
+        <li>este bărbat;</li>
+        <li>este un credincios stabil, nu întors de curând la Dumnezeu.</li>
+      </ol>
+    </section>
+
+    <section data-reveal>
+      <p class="num">3 · Capitolul 2</p>
+      <h2>Miros de oi</h2>
+      <p>În modelul de afaceri, păstorii lucrează, iar prezbiterii coordonează. Dar Biblia spune că <strong>prezbiterii sunt și ei păstori</strong> ai turmei lui Dumnezeu (1 Petru 5:2). Compară cele două modele:</p>
+
+      <div class="play week" data-week data-who="p">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-to="p" aria-selected="true">Coordonatorul</button>
+          <button type="button" role="tab" data-to="d" aria-selected="false">Păstorul</button>
+        </div>
+        <ul>
+          {shepherd.map((x) => (
+            <li>
+              <span class="tt">{x.t}</span>
+              <span class="who"><span class="p">{x.p}</span><span class="d">{x.d}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p>Scopul păstoririi: <strong>maturizarea membrilor</strong>. Oi sănătoase, mature, care se înmulțesc.</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">4 · Capitolul 3</p>
+      <h2>Hrănește turma cu Cuvântul</h2>
+      <div class="three">
+        <div class="card"><span class="k">1</span><b>Participă la învățare</b><small>în multe locuri, nu doar la amvon; progres, nu perfecțiune</small></div>
+        <div class="card"><span class="k">2</span><b>Protejează învățătura</b><small>alungă lupii, învățătorii falși (F.A. 20:29-31)</small></div>
+        <div class="card"><span class="k">3</span><b>Perpetuează învățătura</b><small>formează-ți înlocuitori</small></div>
+      </div>
+      <ol class="chain" data-chain aria-label="Ștafeta din 2 Timotei 2:2">
+        <li>Pavel</li><li aria-hidden="true" class="ar">→</li><li>Timotei</li><li aria-hidden="true" class="ar">→</li><li>oameni de încredere</li><li aria-hidden="true" class="ar">→</li><li>alții</li>
+      </ol>
+      <p class="src">„Ce ai auzit de la mine… încredințează la oameni de încredere, care să fie în stare să-i învețe și pe alții” (2 Tim. 2:2).</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">5 · Capitolul 4</p>
+      <h2>Caută-i pe rătăciți</h2>
+      <p>Membrii nu „alunecă printre fisuri”. Se rătăcesc pas cu pas. Prezbiterii veghează asupra turmei pentru care vor da socoteală, iar <strong>membralitatea</strong> le arată cine e turma. Autorul descrie cinci feluri de oi pe care să le caute:</p>
+      <ul class="sheep">
+        {sheep.map((s) => <li>{s}</li>)}
+      </ul>
+      <p>E greu și neplăcut. Dar așa prezbiterii întruchipează Evanghelia pe care o predică: Bunul Păstor a venit să caute oile pierdute.</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">6 · Capitolul 5</p>
+      <h2>Cum să conduci fără să stăpânești</h2>
+      <div class="sauls">
+        <div><b>Saul între bagaje</b><small>pasivitatea (1 Sam. 10:22)</small></div>
+        <div><b>Saul cu sulița</b><small>tirania (1 Sam. 18:9-11)</small></div>
+      </div>
+      <p>Prezbiterii au primit autoritatea de a conduce (Evrei 13:17). Dar Isus a redefinit autoritatea: „Între voi să nu fie așa… oricare va vrea să fie mare între voi, să fie slujitorul vostru” (Matei 20:26). Autorul propune șase obiceiuri pentru o conducere smerită și amintește un paradox: <strong>prezbiterul e în același timp păstor și oaie.</strong></p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">7 · Capitolul 6</p>
+      <h2>Păstorind împreună</h2>
+      <div class="team" aria-hidden="true">
+        <Figure role="elder" size={46} /><Figure role="elder" size={46} /><Figure role="elder" size={46} /><Figure role="elder" size={46} />
+      </div>
+      <p class="pull">În fiecare biserică (singular), prezbiteri (plural).</p>
+      <p>Păstorirea e un sport de echipă. Mai mulți prezbiteri împart munca, își unesc darurile, se păstoresc unii pe alții, se corectează reciproc („fierul ascute fierul”) și se bucură de călătoria împreună.</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">8 · Capitolul 7</p>
+      <h2>Fii model în maturitate</h2>
+      <div class="pearls" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p>Când alege un prezbiter, biserica spune: „Imitați-l, căci el Îl imită pe Hristos.” Prezbiterii păstoresc prin ce fac și prin ce sunt. Umblarea cu Domnul e <strong>lănțișorul pe care se înșiră toate perlele slujirii</strong>. Taie-l și perlele cad.</p>
+      <p>Biserica are nevoie să vadă la ei <strong>progres, nu perfecțiune</strong> (1 Tim. 4:15).</p>
+    </section>
+
+    <section data-reveal>
+      <p class="num">9 · Capitolul 8</p>
+      <h2>Pledează pentru turmă</h2>
+      <p>Isus predica și vindeca, „iar El se ducea în locuri pustii, și Se ruga” (Luca 5:16). Rugăciunea e „cealaltă jumătate” a lucrării Lui și a prezbiterilor. Nu e o aplicație în plus, ci <strong>sistemul de operare</strong>: publică, în echipa de prezbiteri, cu membrii și în privat.</p>
+      <p>Iar când se roagă, prezbiterii nu doar Îl imită pe Isus, ci <strong>I se alătură</strong>: El mijlocește și acum pentru oile Lui.</p>
+    </section>
+
+    <section data-reveal class="end">
+      <p class="num">Încheiere</p>
+      <h2>Importanța veșnică a păstoririi</h2>
+      <div class="sauls">
+        <div><b>Veți da socoteală</b><small>Evrei 13:17</small></div>
+        <div><b>Veți primi cununa</b><small>1 Petru 5:4</small></div>
+      </div>
+      <p class="big">„Și când Se va arăta Păstorul cel mare, veți căpăta cununa, care nu se poate veșteji, a slavei.”</p>
+    </section>
+
+    <section class="recall-end">
+      <Recall
+        from="Ce ți-a rămas?"
+        cards={[
+          { q: 'Prezbiter, priveghetor, păstor: câte slujbe?', a: 'Una singură. Prezbiterii sunt păstori, ajutoarele lui Isus în păstorirea bisericilor Lui.' },
+          { q: 'Care e scopul lucrării prezbiterilor?', a: 'Maturizarea membrilor în Hristos.' },
+          { q: 'Câți prezbiteri are o biserică în Noul Testament?', a: 'Mai mulți. „În fiecare biserică (singular), prezbiteri (plural).”' },
+        ]}
+      />
+      <div class="go">
+        <a class="btn" href={url('prezbiterii#capitole')}>Capitol cu capitol</a>
+        <a class="btn ghost" href={url('prezbiterii')}>Înapoi la carte</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('in'));
+  }
+
+  const bar = document.querySelector<HTMLElement>('[data-readbar] span');
+  document.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight))})`;
+  }, { passive: true });
+
+  document.querySelectorAll<HTMLElement>('[data-week]').forEach((root) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-to]').forEach((b) => b.addEventListener('click', () => {
+      root.dataset.who = b.dataset.to;
+      root.querySelectorAll('[data-to]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    }));
+  });
+</script>
+
+<style>
+  .bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10; }
+  .bar span { display: block; height: 100%; background: var(--book-dark); transform-origin: 0 50%; transform: scaleX(0); }
+  .hero { background: var(--book); color: #fff; padding: 18px 0 2.2rem; }
+  .hero .eyebrow { color: #f1e6dd; margin: 1.8rem 0 0.2rem; }
+  .hero h1 { color: #fff; }
+  .lead { margin: 0; opacity: 0.92; }
+
+  .recap section { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+  .recap section:last-child { border-bottom: 0; padding-bottom: 4rem; }
+  .recap h2 { margin-top: 0.2rem; }
+  .num { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--book); margin: 0; }
+
+  [data-reveal] > * { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  [data-reveal].in > * { opacity: 1; transform: none; }
+  [data-reveal].in > *:nth-child(2) { transition-delay: 0.06s; }
+  [data-reveal].in > *:nth-child(3) { transition-delay: 0.12s; }
+  [data-reveal].in > *:nth-child(n + 4) { transition-delay: 0.18s; }
+
+  /* 1: trei nume */
+  .eq3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.3rem 0.5rem; margin: 1rem 0 1.2rem; font-family: var(--head); font-size: 1.35rem; text-transform: uppercase; color: var(--ink); }
+  .eq3 i { font-style: normal; color: var(--book); }
+  .in .eq3 span { animation: glow 1.2s var(--ease) both; }
+  .in .eq3 span:nth-of-type(2) { animation-delay: 0.3s; }
+  .in .eq3 span:nth-of-type(3) { animation-delay: 0.6s; }
+  @keyframes glow { from { opacity: 0; letter-spacing: 0.25em; } to { opacity: 1; letter-spacing: 0.02em; } }
+
+  /* 2: șase trăsături */
+  .six { margin: 0.6rem 0 0; padding-left: 1.3rem; }
+  .six li { margin-bottom: 0.3rem; }
+  .six li::marker { font-family: var(--head); color: var(--book); }
+
+  /* 3: coordonator / păstor */
+  .week { margin: 1.2rem -8px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 0.8rem; }
+  .tabs button { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font-family: var(--head); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; color: var(--ink); cursor: pointer; }
+  .tabs button[aria-selected='true'] { background: var(--book-dark); border-color: var(--book-dark); color: #fff; }
+  .week ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .week li { padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--paper); }
+  .week .tt { display: block; font-family: var(--head); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .who { display: block; font-size: 0.95rem; margin-top: 0.15rem; }
+  .week[data-who='p'] .d, .week[data-who='d'] .p { display: none; }
+  .week[data-who='d'] li { background: var(--ok-bg); }
+
+  /* 4: trei verbe + ștafeta */
+  .three { display: grid; gap: 8px; margin: 1rem 0 1.2rem; }
+  .card { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; padding: 0.7rem 0.8rem; border-radius: 12px; background: var(--card); box-shadow: 0 8px 20px -16px rgba(35, 25, 23, 0.5); }
+  .card .k { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--book-dark); color: #fff; display: grid; place-items: center; font-family: var(--head); }
+  .card small { color: var(--muted); font-size: 0.85rem; }
+  .chain { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0; margin: 0 0 0.4rem; }
+  .chain li { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--book); color: #fff; font-family: var(--head); font-size: 0.85rem; }
+  .chain li.ar { padding: 0; background: none; color: var(--book); }
+  .src { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* 5: oi */
+  .sheep { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0.4rem 0 1rem; }
+  .sheep li { padding: 0.35rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--book); color: var(--book-dark); font-family: var(--head); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* 6 + încheiere: perechi */
+  .sauls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 1rem 0; }
+  .sauls div { display: grid; gap: 2px; padding: 0.7rem 0.8rem; border-radius: 12px; background: var(--card); box-shadow: 0 8px 20px -16px rgba(35, 25, 23, 0.5); text-align: center; }
+  .sauls b { font-family: var(--head); font-weight: 600; color: var(--ink); }
+  .sauls small { color: var(--muted); font-size: 0.82rem; }
+
+  /* 7: echipa */
+  .team { display: flex; justify-content: center; gap: 4px; margin: 1rem 0 0.2rem; }
+  .pull { font-family: var(--head); font-size: 1.3rem; line-height: 1.3; color: var(--ink); border-left: 4px solid var(--book); padding-left: 0.9rem; }
+
+  /* 8: perle */
+  .pearls { position: relative; display: flex; justify-content: space-between; max-width: 300px; margin: 1.2rem auto; }
+  .pearls::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--book-dark); transform: scaleX(0); transition: transform 1s 0.2s var(--ease); }
+  .in .pearls::before { transform: scaleX(1); }
+  .pearls span { position: relative; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 12%, #f3ede6 30%, #d9cfc4 75%, #c2b4a6 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.18); }
+
+  .end .big { font-family: var(--head); font-size: 1.35rem; line-height: 1.3; color: var(--ink); }
+  .go { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .recall-end { margin: 0 0 3rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] > * { opacity: 1; transform: none; }
+    .in .eq3 span { animation: none; }
+    .pearls::before { transform: none; }
+  }
+</style>
