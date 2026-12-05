@@ -45,8 +45,12 @@ Nu e o protecție reală: oricine primește linkul poate vedea site-ul.
 
 9. **Confidențialitate**: link nelistat (vezi mai sus).
 10. **Recap**: o singură pagină cu scroll. Animațiile pornesc pe măsură ce cititorul avansează.
-11. **Conținut**: utilizatorul scrie rezumatele și întrebările. Claude construiește site-ul și interacțiunile.
-    *(De confirmat: EPUB-ul servește atunci doar ca sursă pentru interacțiuni și structura capitolelor?)*
+11. **Conținut**: Claude scrie tot (rezumatele, recenziile pe capitole, întrebările), iar utilizatorul corectează.
+13. **Seria**: site-ul are aspectul seriei 9Semne (vezi `docs/design.md`). Cartea despre **prezbiteri** (Jeramie Rinne) e carte-pereche: o folosim acum ca referință, iar mai târziu primește propriul companion pe aceeași structură. Arhitectura trebuie să permită mai multe cărți.
+14. **Textul cărților nu intră în repo.** EPUB-urile și textul extras rămân în afara git. În site intră doar rezumatele scrise de noi și citate scurte.
+
+### Problemă deschisă: Pages + repo privat
+Repo-ul `mihaidm/book2web` este **privat**. GitHub Pages dintr-un repo privat cere un cont plătit (GitHub Pro). Variante posibile: GitHub Pro, repo public (conține doar rezumatele noastre), sau Cloudflare Pages.
 12. **Tehnologie**: Astro, cu conținutul în fișiere Markdown. Interacțiunile sunt componente separate. Publicarea pe Pages se face printr-un GitHub Action.
 
 ## Arhitectură propusă
@@ -70,8 +74,8 @@ Interacțiunile se inserează în Markdown ca directive, de exemplu `:::same-ran
 
 ## Pașii următori
 
-1. Extragem coperta din EPUB și stabilim paleta de culori și fonturile (design tokens).
-2. Citim EPUB-ul și facem lista capitolelor. Propunem 1–2 interacțiuni pe capitol, pe care le aprobi.
+1. ✅ Coperta și paleta: vezi `docs/design.md`.
+2. ✅ Harta capitolelor și interacțiunile propuse: vezi `docs/plan-continut-diaconii.md`. **Așteaptă aprobarea.**
 3. Facem scheletul Astro, deploy-ul pe Pages și modul `noindex`.
 4. Construim un capitol-pilot complet (text + interacțiune + quiz + întrebări) și îl validăm pe telefon.
 5. Extindem la restul capitolelor, Recap și ghidul pentru lider.

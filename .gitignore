@@ -1,0 +1,5 @@
+*.epub
+/book-source/
+node_modules/
+dist/
+.astro/
