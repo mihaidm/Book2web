@@ -2,14 +2,14 @@
 
 Site static (Astro) cu rezumate, recenzii pe capitole, exerciții interactive și întrebări de discuție.
 
-- Live: https://mihaidm.github.io/book2web/
+- Live: https://mihaidm.github.io/Book2web/
 - Decizii și plan: `CONTEXT.md`, `docs/`
 - Conținutul capitolelor: `src/content/<carte>/<capitol>.mdx`
 - Interacțiunile: `src/components/interactions/`
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/book2web/
+npm run dev      # http://localhost:4321/Book2web/
 npm run build
 ```
 

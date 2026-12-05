@@ -49,6 +49,6 @@ export const upcoming = [
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug)!;
 
-/** Link intern care respectă `base` (/book2web). */
+/** Link intern care respectă `base` (/Book2web). */
 export const url = (path = '') =>
   (import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path.replace(/^\//, '')).replace(/\/+$/, '') || '/';
