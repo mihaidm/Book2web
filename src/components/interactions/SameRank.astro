@@ -1,8 +1,10 @@
 ---
 import Figure from '../Figure.astro';
 
-// I-3a „Același rând”: diaconul și prezbiterul, măsurați cu aceeași listă de caracter din 1 Timotei 3.
-const shared = [
+// I-3a „Același rând”: același caracter (1 Timotei 3), accente diferite în slujire.
+type Level = 'main' | 'side' | 'none';
+
+const character = [
   { t: 'Vrednic de respect', d: '„cinstiți” (3:8)', e: '„fără prihană”, „vrednic de cinste” (3:2)' },
   { t: 'Stăpân pe sine în ce privește vinul', d: '„nu băutori de mult vin” (3:8)', e: '„nu dedat la băutură” (3:3)' },
   { t: 'Nu iubește banii', d: '„nu doritori de câștig mârșav” (3:8)', e: '„nu iubitor de bani” (3:3)' },
@@ -10,15 +12,65 @@ const shared = [
   { t: 'Își conduce bine familia', d: '„să-și cârmuiască bine copiii și casele” (3:12)', e: '„să-și cârmuiască bine casa” (3:4-5)' },
   { t: 'Maturitate verificată', d: '„cercetați întâi” (3:10)', e: '„să nu fie întors la Domnul de curând” (3:6)' },
 ];
-const diff = [
-  { t: 'În stare să-i învețe pe alții', e: '1 Timotei 3:2; Tit 1:9' },
-  { t: 'Conduce și poartă de grijă de biserică', e: '1 Timotei 3:5; 5:17' },
+
+const roles: { t: string; dl: Level; el: Level; d: string; e: string }[] = [
+  {
+    t: 'Învățătura Cuvântului',
+    el: 'main', dl: 'side',
+    e: 'Cerință („în stare să învețe pe alții”, 1 Tim. 3:2; Tit 1:9) și sarcină principală (1 Tim. 5:17).',
+    d: 'Nu e o cerință, dar diaconii pot învăța și predica: Ștefan (F.A. 7), Filip „evanghelistul” (F.A. 8; 21:8). Trebuie oricum să cunoască bine credința (1 Tim. 3:9).',
+  },
+  {
+    t: 'Rugăciunea pentru biserică, ca prioritate a slujirii',
+    el: 'main', dl: 'side',
+    e: '„Noi vom stărui necurmat în rugăciune și în propovăduirea Cuvântului” (F.A. 6:4).',
+    d: 'Se roagă ca orice creștin matur. Dar sunt puși tocmai ca prezbiterii să aibă timp să stăruie în rugăciune.',
+  },
+  {
+    t: 'Conducerea și supravegherea bisericii',
+    el: 'main', dl: 'side',
+    e: 'Păstoresc și supraveghează turma (F.A. 20:28; 1 Pet. 5:2). Membrii sunt chemați să-i asculte (Evr. 13:17).',
+    d: 'Conduc în aria lor de slujire („conduc prin slujire”), dar nu au autoritate peste toată biserica. Membrii îi imită, dar nu li se cere să-i asculte.',
+  },
+  {
+    t: 'Apărarea unității bisericii',
+    el: 'main', dl: 'main',
+    e: 'O păzesc prin Cuvânt și păstorire.',
+    d: '„Absorb șocurile”: rezolvă practic tensiunile înainte să dezbine (F.A. 6:1-6).',
+  },
+  {
+    t: 'Nevoile practice ale bisericii',
+    dl: 'main', el: 'side',
+    d: 'Le identifică, le anticipează și le împlinesc (F.A. 6:1-3).',
+    e: 'Rămân atenți și la cele practice: prezbiterul în vizită ajută și la mutatul unei mese. Dar nu acolo își pun energia principală.',
+  },
+  {
+    t: 'Grija pentru cei săraci și vulnerabili',
+    dl: 'main', el: 'side',
+    d: 'Văduvele din Fapte 6 și 2.000 de ani de lucrare de binefacere.',
+    e: 'O susțin și o supraveghează. Păstoresc sufletele celor ajutați.',
+  },
+  {
+    t: 'Organizarea slujirii membrilor',
+    dl: 'main', el: 'side',
+    d: '„Facilitează lucrarea”: mobilizează voluntari, coordonează lucrări concrete.',
+    e: '„Conduc lucrarea”: dau direcția și echipează sfinții (Efes. 4:12), fără să organizeze fiecare detaliu.',
+  },
+  {
+    t: 'Sprijinirea lucrării prezbiterilor',
+    dl: 'main', el: 'none',
+    d: '„Ajutoarele oficiale ale prezbiterilor”. Îi eliberează pentru Cuvânt și rugăciune (F.A. 6:2-4).',
+    e: 'Ei sunt cei sprijiniți. Aceasta este rațiunea de a fi a diaconilor.',
+  },
 ];
+
+const mark = { main: '✓', side: '', none: '—' };
+const aria = { main: 'principal', side: 'secundar', none: 'nu este rolul lui' };
 ---
-<section class="play rank" data-same-rank data-stage="shared">
+<section class="play rank" data-same-rank data-stage="character">
   <p class="eyebrow">Exercițiu · Același rând</p>
   <h3>Sunt diaconii la fel ca prezbiterii?</h3>
-  <p class="hint">Apasă „Următorul rând” și urmărește bifele. Fiecare rând e o cerință din 1 Timotei 3.</p>
+  <p class="hint">Apasă „Următorul rând”. Mai întâi comparăm caracterul cerut, apoi rolurile.</p>
 
   <div class="grid">
     <div class="figs">
@@ -28,30 +80,44 @@ const diff = [
     </div>
 
     <ol class="rows">
-      {shared.map((r) => (
-        <li class="row shared" hidden>
+      <li class="sec row" hidden><span class="st">1 · Caracterul (1 Timotei 3)</span></li>
+      {character.map((r) => (
+        <li class="row char" hidden>
           <span class="t">{r.t}<small>D: {r.d} · P: {r.e}</small></span>
-          <span class="m yes">✓</span>
-          <span class="m yes">✓</span>
+          <span class="m main" aria-label="cerință">✓</span>
+          <span class="m main" aria-label="cerință">✓</span>
           <span class="link" aria-hidden="true"></span>
         </li>
       ))}
-      {diff.map((r) => (
-        <li class="row diff" hidden>
-          <span class="t">{r.t}<small>Doar pentru prezbiteri: {r.e}</small></span>
-          <span class="m none" aria-label="nu este o cerință">—</span>
-          <span class="m yes">✓</span>
+      <li class="sec row roles-start" hidden>
+        <span class="st">2 · Rolurile: unde cade accentul</span>
+        <span class="legend">
+          <span><i class="m main">✓</i> principal</span>
+          <span><i class="m side"></i> secundar / posibil</span>
+          <span><i class="m none">—</i> nu e rolul lui</span>
+        </span>
+      </li>
+      {roles.map((r) => (
+        <li class="row role" hidden>
+          <span class="t">{r.t}
+            <small><b>Diacon:</b> {r.d}</small>
+            <small><b>Prezbiter:</b> {r.e}</small>
+          </span>
+          <span class:list={['m', r.dl]} aria-label={`Diacon: ${aria[r.dl]}`}>{mark[r.dl]}</span>
+          <span class:list={['m', r.el]} aria-label={`Prezbiter: ${aria[r.el]}`}>{mark[r.el]}</span>
         </li>
       ))}
     </ol>
   </div>
 
   <div class="verdict" hidden>
-    <p><strong>Același caracter, roluri diferite.</strong> Pavel le cere diaconilor aproape același caracter ca prezbiterilor. Dar doar prezbiterii trebuie să fie în stare să învețe pe alții și doar ei conduc biserica. Diaconii nu sunt „prezbiteri în formare”. Slujirea lor este alta: prezbiterii slujesc conducând, iar diaconii conduc slujind.</p>
+    <p><strong>Același caracter, roluri diferite și complementare.</strong> Pavel le cere diaconilor aproape același caracter ca prezbiterilor. Diferența ține de rol. Prezbiterii au ca sarcină principală Cuvântul, rugăciunea și conducerea bisericii. Diaconii pot și ei să învețe și să conducă, dar în plan secundar. Sarcina lor principală sunt nevoile practice, grija pentru cei vulnerabili și organizarea slujirii, ca prezbiterii să rămână liberi pentru Cuvânt și rugăciune.</p>
+    <p class="q">„Prezbiterii au nevoie de diaconi ca să slujească practic, iar diaconii au nevoie de prezbiteri ca să conducă spiritual.” <span>Mark Dever și Paul Alexander, citați în cap. 2</span></p>
   </div>
 
   <div class="actions">
     <button class="btn" type="button" data-next>Următorul rând</button>
+    <button class="btn ghost" type="button" data-all>Arată tot</button>
     <button class="btn ghost" type="button" data-reset hidden>Reia</button>
   </div>
 </section>
@@ -60,70 +126,86 @@ const diff = [
   document.querySelectorAll<HTMLElement>('[data-same-rank]').forEach((root) => {
     const rows = [...root.querySelectorAll<HTMLElement>('.row')];
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const all = root.querySelector<HTMLButtonElement>('[data-all]')!;
     const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
     const verdict = root.querySelector<HTMLElement>('.verdict')!;
     let i = 0;
 
-    const step = () => {
-      if (i < rows.length) {
-        const r = rows[i++];
-        r.hidden = false;
-        requestAnimationFrame(() => r.classList.add('in'));
-        if (r.classList.contains('diff')) root.dataset.stage = 'diff';
-        r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
-      if (i === rows.length) {
-        next.textContent = 'Concluzia';
-        next.onclick = () => {
-          verdict.hidden = false;
-          root.dataset.stage = 'done';
-          next.hidden = true;
-          reset.hidden = false;
-          verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        };
-      }
+    const show = (r: HTMLElement) => {
+      r.hidden = false;
+      requestAnimationFrame(() => r.classList.add('in'));
+      if (r.classList.contains('roles-start')) root.dataset.stage = 'roles';
     };
-    next.onclick = step;
+    const finish = () => {
+      verdict.hidden = false;
+      root.dataset.stage = 'done';
+      next.hidden = all.hidden = true;
+      reset.hidden = false;
+    };
+    const update = () => {
+      if (i === rows.length) next.textContent = 'Concluzia';
+      else if (rows[i].classList.contains('sec')) next.textContent = i === 0 ? 'Începe' : 'Acum: rolurile';
+      else next.textContent = 'Următorul rând';
+    };
+
+    next.onclick = () => {
+      if (i === rows.length) { finish(); verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+      const r = rows[i++];
+      show(r);
+      // Titlul de secțiune apare împreună cu primul rând de sub el
+      if (r.classList.contains('sec') && rows[i]) show(rows[i++]);
+      update();
+      rows[i - 1].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    all.onclick = () => { rows.forEach(show); i = rows.length; finish(); };
     reset.onclick = () => {
       rows.forEach((r) => { r.hidden = true; r.classList.remove('in'); });
       verdict.hidden = true;
-      root.dataset.stage = 'shared';
+      root.dataset.stage = 'character';
       i = 0;
-      next.textContent = 'Următorul rând';
-      next.hidden = false;
+      next.hidden = all.hidden = false;
       reset.hidden = true;
-      next.onclick = step;
+      update();
     };
+    update();
   });
 </script>
 
 <style>
-  .grid { --mark: 64px; }
-  .figs, .row {
+  .grid { --mark: 60px; }
+  .figs, .row:not(.sec) {
     display: grid;
     grid-template-columns: 1fr var(--mark) var(--mark);
     align-items: center;
     column-gap: 4px;
   }
-  .figs { position: sticky; top: 3px; background: var(--card); padding-bottom: 0.4rem; z-index: 1; }
+  .figs { position: sticky; top: 3px; background: var(--card); padding-bottom: 0.4rem; z-index: 2; }
   .figs :global(.fig) { justify-self: center; }
-  /* Recuzita (farfuria / cartea) apare doar la final: același caracter, roluri diferite */
+  /* Recuzita (farfuria / cartea) apare la partea despre roluri */
   .rank :global(.prop) { opacity: 0; }
-  .rank[data-stage='diff'] :global([data-role='elder'] .prop),
-  .rank[data-stage='done'] :global(.prop) { opacity: 1; }
+  .rank:not([data-stage='character']) :global(.prop) { opacity: 1; }
 
   .rows { list-style: none; margin: 0; padding: 0; }
   .row {
     position: relative;
-    padding: 0.6rem 0;
+    padding: 0.65rem 0;
     border-top: 1px dashed var(--line);
     opacity: 0;
     transform: translateY(6px);
     transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
   }
   .row.in { opacity: 1; transform: none; }
+  .sec { border-top: 0; padding-top: 1.1rem; }
+  .st { display: block; font-family: var(--head); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--book); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .legend .m { width: 20px; height: 20px; font-size: 0.7rem; font-style: normal; }
+
   .t { font-size: 0.98rem; line-height: 1.35; }
-  .t small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
+  .role .t { font-weight: 600; }
+  .t small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); margin-top: 0.2rem; }
+  .t small b { color: var(--ink); font-weight: 600; }
+
   .m {
     justify-self: center;
     width: 32px;
@@ -134,11 +216,12 @@ const diff = [
     font-weight: 700;
     position: relative;
     z-index: 1;
+    box-sizing: border-box;
   }
-  .m.yes { background: var(--book-dark); color: #fff; }
+  .m.main { background: var(--book-dark); color: #fff; }
+  .m.side { border: 2px solid var(--book-dark); background: linear-gradient(90deg, var(--book-dark) 50%, transparent 50%); }
   .m.none { background: var(--paper); color: var(--muted); }
-  .diff .m.yes { background: var(--book); }
-  .diff .t { font-weight: 600; }
+
   /* Linia care leagă cele două bife: același rând */
   .link {
     position: absolute;
@@ -152,7 +235,10 @@ const diff = [
     transition: transform 0.4s 0.15s var(--ease);
   }
   .row.in .link { transform: scaleX(1); }
+
   .verdict { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper); font-size: 0.98rem; }
   .verdict p { margin: 0; }
-  .actions { display: flex; gap: 0.6rem; margin-top: 1rem; }
+  .verdict .q { margin-top: 0.7rem; font-style: italic; }
+  .verdict .q span { display: block; font-style: normal; font-size: 0.8rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 </style>
