@@ -20,7 +20,7 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
     <p class="msg" aria-live="polite"></p>
     <button type="button" class="btn ghost next" hidden>Mai departe</button>
   </div>
-  <div class="bins" style={`grid-template-columns: repeat(${Math.min(bins.length, 3)}, 1fr)`}>
+  <div class="bins" style={`grid-template-columns: repeat(${bins.length === 4 ? 2 : Math.min(bins.length, 3)}, 1fr)`}>
     {bins.map((b) => (
       <div class="bin" data-bin={b.id}>
         <button type="button" data-bin={b.id}>

@@ -61,7 +61,7 @@ export const books: Book[] = [
       { slug: '5', label: 'Capitolul 5', title: 'Cum să conduci fără să stăpânești', question: 'Cum conduc prezbiterii?', available: true },
       { slug: '6', label: 'Capitolul 6', title: 'Păstorind împreună', question: 'De ce mai mulți prezbiteri?', available: true },
       { slug: '7', label: 'Capitolul 7', title: 'Fii model în maturitate', question: 'Ce trebuie să fie prezbiterii?', available: true },
-      { slug: '8', label: 'Capitolul 8', title: 'Pledează pentru turmă', question: 'Cum se roagă prezbiterii?', available: false },
+      { slug: '8', label: 'Capitolul 8', title: 'Pledează pentru turmă', question: 'Cum se roagă prezbiterii?', available: true },
       { slug: 'incheiere', label: 'Încheiere', title: 'Importanța veșnică a păstoririi', available: false },
     ],
   },
