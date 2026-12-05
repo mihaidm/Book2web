@@ -1,0 +1,117 @@
+---
+// P-cap7 „Lănțișorul de perle”: fiecare perlă e o parte a slujirii din capitolele 1–6;
+// lanțul e umblarea prezbiterului cu Domnul. Cititorul deschide perlele, apoi taie lanțul.
+// Legăturile dintre caracter și fiecare capitol sunt cele făcute de autor în capitolul 7.
+const pearls = [
+  { n: 1, t: 'Calificările', body: 'De aceea Biblia dă liste atât de lungi de cerințe și de aceea ele privesc mai ales caracterul. Prezbiterul trebuie să fie „fără reproș” (1 Tim. 3:2). Întreaga lui lucrare depinde de aceasta.' },
+  { n: 2, t: 'Maturizarea', body: 'Dacă prezbiterul e el însuși imatur, cum i-ar putea păstori pe alții spre evlavie? N-ai angaja un consultant financiar care și-a ruinat averea. „Nu-i poți aduce pe alții la Hristos decât dacă ai mers tu însuți la El.”' },
+  { n: 3, t: 'Predicarea', body: 'Dacă viața contrazice învățătura, oamenii se opresc din ascultat. Iar învățătorii vor primi „o judecată mai aspră” (Iacov 3:1). Dar păstorului care unește învățătura sănătoasă cu trăirea sănătoasă „nu îi va lipsi niciodată o turmă dedicată”.' },
+  { n: 4, t: 'Căutarea rătăciților', body: 'Oile rătăcite sunt adesea fragile și rănite. Cum ar putea o oaie să ia în serios eforturile unui păstor de a „veghea” asupra ei, când el nu poate veghea nici măcar asupra propriei persoane?' },
+  { n: 5, t: 'Conducerea', body: '„Făcându-vă pilde turmei” (1 Petru 5:3). A fi un exemplu e antidotul pentru conducerea cu mână de fier. Prezbiterii trebuie să conducă prin exemplul lor, dacă vor să spere să conducă vreodată.' },
+  { n: 6, t: 'Echipa', body: 'Echipa de prezbiteri e „biserica în miniatură”. Ar trebui să poată spune împreună: „Imitați-ne, întrucât și noi Îl imităm împreună pe Hristos.”' },
+];
+---
+<section class="play pearls" data-pearls>
+  <p class="eyebrow">Exercițiu · Lănțișorul de perle</p>
+  <h3>Ce rămâne din slujire fără caracter?</h3>
+  <p class="hint">Fiecare perlă e o parte a slujirii, din capitolele 1–6. Atinge-le pe rând.</p>
+
+  <div class="chain">
+    <span class="str l" aria-hidden="true"></span>
+    <span class="str r" aria-hidden="true"></span>
+    <div class="row">
+      {pearls.map((p, i) => (
+        <button type="button" class="pearl" data-i={i} style={`--d:${(i % 3) * 0.07}s;--x:${(i - 2.5) * 14}px;--r:${(i % 2 ? 1 : -1) * (40 + i * 25)}deg`} aria-label={`Capitolul ${p.n}: ${p.t}`}>
+          <span>{p.n}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <p class="ph">Atinge o perlă.</p>
+    {pearls.map((p, i) => (
+      <div class="item" data-c={i} hidden>
+        <p class="tt">Cap. {p.n} · {p.t}</p>
+        <p>{p.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <p class="count"><span data-k>0</span> din {pearls.length} perle</p>
+  <button type="button" class="btn cut" hidden>Taie lanțul</button>
+
+  <div class="end" hidden>
+    <p class="big">Umblarea prezbiterului cu Domnul e lanțul pe care se înșiră toate perlele slujirii.</p>
+    <p>„Taie acel lanț și perlele vor cădea la pământ, răspândindu-se în orice direcție.” Un prezbiter poate fi talentat, experimentat și carismatic, dar dacă nu Îl reflectă bine pe Isus, imaturitatea lui va ajunge să-i taie picioarele darurilor sale.</p>
+    <button type="button" class="btn ghost again">Leagă la loc</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pearls]').forEach((root) => {
+    const pearls = [...root.querySelectorAll<HTMLButtonElement>('.pearl')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-c]')];
+    const ph = root.querySelector<HTMLElement>('.ph')!;
+    const k = root.querySelector<HTMLElement>('[data-k]')!;
+    const cut = root.querySelector<HTMLButtonElement>('.cut')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    const seen = new Set<number>();
+    pearls.forEach((b) => b.addEventListener('click', () => {
+      if (root.classList.contains('cut-done')) return;
+      const i = Number(b.dataset.i);
+      pearls.forEach((x) => x.classList.toggle('on', x === b));
+      items.forEach((it) => (it.hidden = Number(it.dataset.c) !== i));
+      ph.hidden = true;
+      seen.add(i);
+      b.classList.add('seen');
+      k.textContent = String(seen.size);
+      if (seen.size === pearls.length) cut.hidden = false;
+    }));
+    cut.addEventListener('click', () => {
+      root.classList.add('cut-done');
+      pearls.forEach((x) => x.classList.remove('on'));
+      cut.hidden = true;
+      setTimeout(() => { end.hidden = false; requestAnimationFrame(() => end.classList.add('in')); }, 700);
+    });
+    root.querySelector('.again')!.addEventListener('click', () => {
+      root.classList.remove('cut-done');
+      end.classList.remove('in');
+      end.hidden = true;
+      cut.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .chain { position: relative; height: 92px; margin: 0.4rem 0 0.6rem; }
+  .str { position: absolute; top: 26px; height: 2px; width: 50%; background: var(--book-dark); transition: transform 0.6s ease-in, opacity 0.6s; }
+  .str.l { left: 0; transform-origin: left center; border-radius: 2px 0 0 2px; }
+  .str.r { right: 0; transform-origin: right center; border-radius: 0 2px 2px 0; }
+  .row { position: relative; display: flex; justify-content: space-between; padding: 6px 4px 0; }
+  .pearl {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
+    background: radial-gradient(circle at 34% 30%, #fff 0 12%, #f3ede6 30%, #d9cfc4 75%, #c2b4a6 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(0,0,0,0.06);
+    font-family: var(--head); font-size: 1rem; color: var(--book-dark);
+    transition: transform 0.9s cubic-bezier(.5,0,.8,.4) var(--d), opacity 0.9s var(--d), box-shadow 0.2s;
+  }
+  .pearl.seen { box-shadow: 0 2px 4px rgba(0,0,0,0.18), inset 0 0 0 2px var(--book); }
+  .pearl.on { box-shadow: 0 0 0 3px var(--book), 0 2px 6px rgba(0,0,0,0.25); }
+  .cut-done .str.l { transform: rotate(80deg) scaleX(0.35); opacity: 0.6; }
+  .cut-done .str.r { transform: rotate(-80deg) scaleX(0.35); opacity: 0.6; }
+  .cut-done .pearl { transform: translate(var(--x), 140px) rotate(var(--r)); opacity: 0; cursor: default; }
+
+  .card { background: var(--paper); border-radius: 10px; padding: 0.75rem 0.9rem; min-height: 6.5rem; }
+  .card p { margin: 0; }
+  .ph { color: var(--muted); font-style: italic; }
+  .tt { font-family: var(--head); color: var(--book-dark); letter-spacing: 0.03em; margin-bottom: 0.3rem !important; }
+  .cut-done .card { opacity: 0.35; transition: opacity 0.6s; }
+  .count { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0; }
+  .end { margin-top: 0.6rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .end.in { opacity: 1; transform: none; }
+  .end p { margin: 0 0 0.6rem; }
+  .big { font-family: var(--head); font-size: 1.12rem; color: var(--book-dark); }
+  @media (prefers-reduced-motion: reduce) { .pearl, .str { transition: none; } }
+</style>
