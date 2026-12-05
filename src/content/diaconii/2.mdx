@@ -1,6 +1,8 @@
 import SevenNames from '../../components/interactions/SevenNames.astro';
 import Sequence from '../../components/Sequence.astro';
 import Timeline from '../../components/Timeline.astro';
+import Recall from '../../components/Recall.astro';
+import Reflect from '../../components/Reflect.astro';
 import Quiz from '../../components/Quiz.astro';
 import Discussion from '../../components/Discussion.astro';
 
@@ -8,6 +10,15 @@ import Discussion from '../../components/Discussion.astro';
   <p class="eyebrow">Capitolul în 30 de secunde</p>
   <p>Fapte 6:1-7 descrie un conflict real în prima biserică, gestionat bine. Cei șapte aleși atunci sunt modelul pentru diaconi. Din pasaj reies patru lecții: prioritatea Cuvântului, implicarea congregației, caracterul obligatoriu și împărțirea lucrării. Diaconii „absorb șocurile”, rezolvă probleme și, prin lucrarea lor discretă, eliberează Cuvântul să se răspândească.</p>
 </div>
+
+<Recall
+  from="Din capitolul 1"
+  cards={[
+    { q: 'Pe cine a numit Laurențiu „comoara bisericii”?', a: 'Pe bolnavii, bătrânii, săracii, văduvele și orfanii bisericii, pe care i-a adus în fața magistratului.' },
+    { q: 'Ce a devenit diaconia în Evul Mediu?', a: 'O simplă treaptă spre preoție. Dărnicia față de săraci a ajuns un mijloc de a câștiga mântuirea.' },
+    { q: 'Cum îi numește autorul pe diaconi, în locul modelelor greșite?', a: 'O „cavalerie de slujitori”, care pune în aplicare viziunea prezbiterilor coordonând lucrările bisericii.' },
+  ]}
+/>
 
 ## Și prima biserică a avut probleme
 
@@ -25,6 +36,10 @@ Autorul arată cum e construită narațiunea:
 - **v. 7:** „Cuvântul lui Dumnezeu se răspândea tot mai mult, numărul ucenicilor se înmulțea mult”
 
 Versetul 7 nu era rezultatul garantat. Dacă situația ar fi fost gestionată greșit, finalul ar fi putut fi „Cuvântul a fost compromis, iar ucenicii s-au dezbinat”. Visele noastre despre lucrare seamănă cu versetul 7. Zilele noastre seamănă mai des cu versetul 1. Luca arată că bucuria din versetul 7 vine rareori fără lucrarea din versetele 2–6. **Și totul are de-a face cu diaconii.**
+
+<Reflect id="cap2-apostolii" book="diaconii" question="Văduvele erau nedreptățite, iar apostolii aveau autoritate în biserică. De ce crezi că n-au preluat ei înșiși împărțirea ajutoarelor?">
+  <p>Apostolii nu minimizează plângerea. Corectarea situației e numită o „slujbă” (v. 3). Dar ei cred că interesele întregii biserici, <em>inclusiv ale văduvelor</em>, vor fi cel mai bine slujite printr-o împărțire a lucrării. În loc să riște să se abată de la propovăduirea Cuvântului și de la rugăciune, desemnează un grup separat care să coordoneze rezolvarea problemei.</p>
+</Reflect>
 
 ## Cei șapte
 

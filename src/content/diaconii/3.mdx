@@ -1,6 +1,8 @@
 import SameRank from '../../components/interactions/SameRank.astro';
 import Middletown from '../../components/interactions/Middletown.astro';
 import EphesiansMatch from '../../components/interactions/EphesiansMatch.astro';
+import Recall from '../../components/Recall.astro';
+import Cloze from '../../components/Cloze.astro';
 import Quiz from '../../components/Quiz.astro';
 import Discussion from '../../components/Discussion.astro';
 
@@ -8,6 +10,15 @@ import Discussion from '../../components/Discussion.astro';
   <p class="eyebrow">Capitolul în 30 de secunde</p>
   <p>Biblia nu spune multe despre diaconi, dar ce spune e clar și obligatoriu. În 1 Timotei 3:8-13, Pavel aproape că nu pomenește ce trebuie să <em>știe să facă</em> un diacon. Îl interesează ce trebuie să <em>fie</em>: un creștin obișnuit în caracter, dar exemplar în felul în care îl trăiește.</p>
 </div>
+
+<Recall
+  from="Din capitolele anterioare"
+  cards={[
+    { tag: 'Cap. 2', q: 'Ce aveau în comun cele șapte nume din Fapte 6?', a: 'Toate sunt nume grecești. Grupul care simțise nedreptatea, eleniștii, primește glas și responsabilitate.' },
+    { tag: 'Cap. 2', q: 'La ce au refuzat apostolii să renunțe?', a: 'La rugăciune și la propovăduirea Cuvântului (Fapte 6:4).' },
+    { tag: 'Cap. 1', q: 'Ce întrebare pune autorul la Terrance, Sam și Cliff?', a: '„Nu te grăbi. Încă nu ți-am spus dacă este un credincios matur.”' },
+  ]}
+/>
 
 ## Cinci oameni respectați
 
@@ -55,6 +66,15 @@ Toate cele trei interdicții țin de același rod al Duhului: **stăpânirea de 
 **5. Cercetați întâi.** Câte biserici n-au fost rănite de diaconi care n-ar fi trebuit aleși? Pavel nu spune cât trebuie să dureze verificarea sau cum trebuie făcută. Spune doar că *trebuie să existe*. În biserica autorului, prezbiterii discută candidatul și îi dau un chestionar (Anexa 2). Apoi îl propun adunării, care are o lună pentru întrebări înainte de vot.
 
 **6. O viață de familie credincioasă.** Evlavia unui diacon nu doar se *aplică* acasă. Ea *începe* acasă. Dacă e căsătorit, e credincios soției lui. Dacă are copii, îi crește cu fermitate blândă și dragoste bucuroasă. Smethurst o spune memorabil: *„Biserica ta poate întotdeauna să găsească un alt diacon, dar soția unui diacon nu își poate găsi un alt soț.”*
+
+Acum, cu toate cele șase în minte, reconstituie textul.
+
+<Cloze
+  title="1 Timotei 3:8-10"
+  text="Diaconii, de asemenea, trebuie să fie [[cinstiți]], nu cu [[două fețe]], nu băutori de mult [[vin]], nu doritori de [[câștig mârșav]]: ci să păstreze taina credinței într-un [[cuget curat]]. Trebuie [[cercetați]] întâi, și numai dacă sunt fără prihană, să fie diaconi."
+  cite="1 Timotei 3:8-10"
+  extra={['pricepuți', 'bogați', 'cunoscuți']}
+/>
 
 ## Făgăduința
 

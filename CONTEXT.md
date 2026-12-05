@@ -52,7 +52,7 @@ Nu e o protecție reală: oricine primește linkul poate vedea site-ul.
 15. **Repo public** (din decembrie 2026). Asta rezolvă problema cu Pages. Publicarea se face prin GitHub Action, la fiecare push pe branch-ul implicit.
 17. **Regula de conținut**: nu includem nimic ce nu e în carte sau în Biblie. Site-ul nu e un studiu exhaustiv al temei. Se limitează la ce spune cartea. Întrebările de discuție și quiz-urile sunt formulate de noi, dar trebuie să se sprijine doar pe carte și pe textul biblic.
 16. **Capitole gata pentru recenzie**: 1, 2, 3. Fiecare are rezumat de 30 de secunde, recenzie, exerciții, quiz și întrebări de discuție.
-18. **Formate noi de interactivitate (în probă, cap. 1)**: *predicție înainte de dezvăluire* (`Predict.astro`) și *scrollytelling* (`DeaconThroughTime.astro`). Motivația e în `docs/research-interactivitate.md`. Cel mult 2 jocuri clasice pe capitol.
+18. **Formate de interactivitate**: catalogul F1–F9 și harta pe capitole sunt în `docs/research-interactivitate.md`. Componente gata: `Predict`, `DeaconThroughTime`, `Cloze`, `Reflect`, `Recall`. Cel mult 2 jocuri clasice pe capitol; formatele ușoare nu intră în limită.
 12. **Tehnologie**: Astro, cu conținutul în fișiere Markdown. Interacțiunile sunt componente separate. Publicarea pe Pages se face printr-un GitHub Action.
 
 ## Arhitectură propusă

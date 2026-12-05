@@ -1,0 +1,75 @@
+---
+// Îți amintești? (repetiție spațiată): câteva întrebări din capitolele anterioare, la începutul capitolului.
+// Cititorul încearcă să-și amintească, apoi întoarce cartonașul și spune singur cum a fost.
+interface Props { from: string; cards: { q: string; a: string; tag?: string }[] }
+const { from, cards } = Astro.props;
+---
+<section class="play recall" data-recall>
+  <p class="eyebrow">Îți amintești? · {from}</p>
+  <p class="hint">Încearcă să răspunzi în gând, apoi întoarce cartonașul.</p>
+  <ol>
+    {cards.map((c) => (
+      <li class="card">
+        {c.tag && <span class="tag">{c.tag}</span>}
+        <p class="q">{c.q}</p>
+        <button type="button" class="flip">Arată răspunsul</button>
+        <div class="a" hidden>
+          <p>{c.a}</p>
+          <div class="rate">
+            <button type="button" data-r="1">Mi-am amintit</button>
+            <button type="button" data-r="0">Nu chiar</button>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="score" hidden></p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-recall]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const score = root.querySelector<HTMLElement>('.score')!;
+    const rated = new Map<HTMLElement, number>();
+    cards.forEach((card) => {
+      card.querySelector('.flip')!.addEventListener('click', (e) => {
+        (e.currentTarget as HTMLElement).hidden = true;
+        card.querySelector<HTMLElement>('.a')!.hidden = false;
+      });
+      card.querySelectorAll<HTMLButtonElement>('.rate button').forEach((b) => b.addEventListener('click', () => {
+        rated.set(card, Number(b.dataset.r));
+        card.querySelectorAll('.rate button').forEach((x) => x.classList.toggle('on', x === b));
+        if (rated.size === cards.length) {
+          const n = [...rated.values()].reduce((s, x) => s + x, 0);
+          score.textContent = n === cards.length
+            ? `Ți-ai amintit tot (${n} din ${cards.length}). Mergi mai departe.`
+            : `Ți-ai amintit ${n} din ${cards.length}. E normal: tocmai efortul de a-ți aminti fixează ideile.`;
+          score.hidden = false;
+        }
+      }));
+    });
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .card { padding: 0.7rem 0.9rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+  .tag { font-family: var(--head); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .q { margin: 0.1rem 0 0.5rem; font-weight: 600; color: var(--ink); }
+  .flip, .rate button {
+    min-height: 38px;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--book-dark);
+    cursor: pointer;
+  }
+  .a p { margin: 0 0 0.5rem; }
+  .rate { display: flex; gap: 6px; }
+  .rate button.on { border-color: var(--book-dark); background: var(--book-dark); color: #fff; }
+  .score { margin: 0.8rem 0 0; font-style: italic; color: var(--book-dark); }
+</style>

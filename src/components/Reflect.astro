@@ -1,0 +1,53 @@
+---
+// Explică în cuvintele tale (auto-explicare): cititorul scrie un răspuns scurt, apoi îl compară cu autorul.
+// Notița rămâne doar în browser (localStorage) și poate fi adusă la grup.
+interface Props { id: string; book: string; question: string }
+const { id, book, question } = Astro.props;
+---
+<section class="play reflect" data-reflect data-key={`b2w:${book}:note:${id}`}>
+  <p class="eyebrow">Explică în cuvintele tale</p>
+  <p class="qq">{question}</p>
+  <textarea rows="3" placeholder="Două-trei rânduri ajung."></textarea>
+  <p class="small">Ce scrii rămâne doar pe acest dispozitiv.</p>
+  <button type="button" class="btn show">Compară cu autorul</button>
+  <div class="author" hidden>
+    <p class="eyebrow">Ce spune autorul</p>
+    <slot />
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reflect]').forEach((root) => {
+    const key = root.dataset.key!;
+    const ta = root.querySelector('textarea')!;
+    const author = root.querySelector<HTMLElement>('.author')!;
+    const btn = root.querySelector<HTMLButtonElement>('.show')!;
+    try { ta.value = localStorage.getItem(key) ?? ''; } catch {}
+    let t: number | undefined;
+    ta.addEventListener('input', () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => { try { localStorage.setItem(key, ta.value); } catch {} }, 300);
+    });
+    btn.addEventListener('click', () => { author.hidden = false; btn.hidden = true; });
+  });
+</script>
+
+<style>
+  .qq { font-family: var(--head); font-size: 1.2rem; line-height: 1.3; color: var(--ink); margin: 0.2rem 0 0.7rem; }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--book); }
+  .small { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+  .author { margin-top: 0.4rem; padding: 0.8rem 1rem; border-left: 3px solid var(--book); background: var(--paper); border-radius: 0 10px 10px 0; }
+  .author :global(p) { margin: 0.3rem 0; }
+</style>

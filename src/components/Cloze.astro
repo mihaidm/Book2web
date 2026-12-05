@@ -1,0 +1,94 @@
+---
+// Completează versetul (efectul generării): cititorul reconstituie textul biblic din cuvinte date.
+// Golurile se marchează în text cu [[cuvânt]]. Cuvintele se completează în ordine.
+interface Props { eyebrow?: string; title?: string; text: string; cite: string; extra?: string[] }
+const { eyebrow = 'Exercițiu · Completează versetul', title, text, cite, extra = [] } = Astro.props;
+const parts = text.split(/\[\[(.+?)\]\]/);
+const blanks = parts.filter((_, i) => i % 2 === 1);
+const bank = [...new Set([...blanks, ...extra])].sort((a, b) => a.localeCompare(b, 'ro'));
+---
+<section class="play cloze" data-cloze>
+  <p class="eyebrow">{eyebrow}</p>
+  {title && <h3>{title}</h3>}
+  <p class="hint">Atinge cuvintele în ordinea în care apar în verset.</p>
+  <blockquote class="verse">
+    {parts.map((p, i) => (i % 2 === 0 ? p : <span class="gap" data-w={p}><span class="sr">gol</span></span>))}
+    <cite>{cite}</cite>
+  </blockquote>
+  <div class="bank">
+    {bank.map((w) => <button type="button" data-w={w}>{w}</button>)}
+  </div>
+  <div class="end" hidden>
+    <p class="feedback ok">Versetul e complet.</p>
+    <button type="button" class="btn ghost again">Reia</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cloze]').forEach((root) => {
+    const gaps = [...root.querySelectorAll<HTMLElement>('.gap')];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.bank button')];
+    const end = root.querySelector<HTMLElement>('.end')!;
+    let k = 0;
+    const mark = () => gaps.forEach((g, i) => g.classList.toggle('next', i === k));
+    const reset = () => {
+      k = 0;
+      gaps.forEach((g) => { g.textContent = ''; g.classList.remove('done'); });
+      chips.forEach((c) => { c.disabled = false; c.classList.remove('used'); });
+      end.hidden = true;
+      mark();
+    };
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const g = gaps[k];
+      if (!g) return;
+      if (c.dataset.w === g.dataset.w) {
+        g.textContent = c.dataset.w!;
+        g.classList.add('done');
+        // un cuvânt poate apărea de mai multe ori în verset
+        if (!gaps.slice(k + 1).some((x) => x.dataset.w === c.dataset.w)) { c.disabled = true; c.classList.add('used'); }
+        k++;
+        mark();
+        if (k === gaps.length) { end.hidden = false; chips.forEach((x) => (x.disabled = true)); }
+      } else {
+        c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      }
+    }));
+    root.querySelector('.again')!.addEventListener('click', reset);
+    reset();
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .verse { font-size: 1.08rem; line-height: 1.9; }
+  .gap {
+    display: inline-block;
+    min-width: 4.2em;
+    padding: 0 0.3em;
+    border-bottom: 2px solid var(--line);
+    font-style: normal;
+    font-weight: 600;
+    color: var(--book-dark);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .gap.next { border-bottom-color: var(--book); background: rgba(106, 121, 186, 0.1); }
+  .gap.done { border-bottom-color: var(--ok); color: var(--ok); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bank { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }
+  .bank button {
+    min-height: 40px;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .bank button.used { opacity: 0.3; text-decoration: line-through; }
+  .bank button.shake { animation: shake 0.35s; border-color: var(--no); }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .end { margin-top: 0.8rem; }
+</style>
