@@ -1,0 +1,24 @@
+---
+import Chapter from '../../../layouts/Chapter.astro';
+import { books, getBook } from '../../../data/books';
+
+const files = import.meta.glob<any>('../../../content/*/*.mdx', { eager: true });
+const raw = import.meta.glob<string>('../../../content/*/*.mdx', { eager: true, query: '?raw', import: 'default' });
+
+export function getStaticPaths() {
+  return books.flatMap((b) =>
+    b.chapters.filter((c) => c.available).map((c) => ({ params: { book: b.slug, slug: c.slug } })),
+  );
+}
+
+const { slug } = Astro.params;
+const book = getBook(Astro.params.book!);
+const chapter = book.chapters.find((c) => c.slug === slug)!;
+const path = `../../../content/${book.slug}/${slug}.mdx`;
+const Content = files[path].default;
+const words = raw[path].replace(/<[^>]+>|import .*|[#>*_`-]/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 200));
+---
+<Chapter book={book} chapter={chapter} minutes={minutes}>
+  <Content />
+</Chapter>

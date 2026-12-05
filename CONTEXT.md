@@ -81,3 +81,5 @@ Interacțiunile se inserează în Markdown ca directive, de exemplu `:::same-ran
 3. Facem scheletul Astro, deploy-ul pe Pages și modul `noindex`.
 4. Construim un capitol-pilot complet (text + interacțiune + quiz + întrebări) și îl validăm pe telefon.
 5. Extindem la restul capitolelor, Recap și ghidul pentru lider.
+
+19. **A doua carte: *Prezbiterii bisericii*** (Jeramie Rinne). Aceeași structură, la `/prezbiterii`. Harta cărții, legăturile dintre capitole și planul de interactivitate sunt în `docs/plan-continut-prezbiterii.md`. Paginile sunt comune (`src/pages/[book]/…`). Recap-ul fiecărei cărți rămâne pagină proprie. Legăturile spre cartea-pereche apar în cardul `CrossRef`.

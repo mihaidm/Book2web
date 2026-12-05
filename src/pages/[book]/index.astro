@@ -1,8 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SeriesBar from '../../components/SeriesBar.astro';
-import { getBook, url } from '../../data/books';
-const book = getBook('diaconii');
+import { books, getBook, url } from '../../data/books';
+
+export function getStaticPaths() {
+  return books.map((b) => ({ params: { book: b.slug } }));
+}
+
+const book = getBook(Astro.params.book!);
 const available = book.chapters.filter((c) => c.available).length;
 ---
 <Base title={`${book.title} – companion`} theme={book.theme}>
@@ -13,16 +18,24 @@ const available = book.chapters.filter((c) => c.available).length;
       <p class="sub">{book.subtitle}</p>
       <p class="by">{book.author}</p>
     </div>
-    <img class="sketch" src={url('img/diaconii-ilustratie.jpg')} alt="Schița de pe copertă: un om servește la masă doi oameni așezați" width="1000" height="435" />
+    <img class="sketch" src={url(book.illustration.src)} alt={book.illustration.alt} width="1000" height={book.illustration.height} />
   </header>
 
   <main class="wrap">
     <section class="modes" aria-label="Alege modul">
-      <a class="mode" href={url('diaconii/recap')}>
-        <span class="eyebrow">5 minute</span>
-        <span class="mt">Recap</span>
-        <span class="md">Toată cartea pe scurt, într-o singură pagină.</span>
-      </a>
+      {book.recap ? (
+        <a class="mode" href={url(`${book.slug}/recap`)}>
+          <span class="eyebrow">5 minute</span>
+          <span class="mt">Recap</span>
+          <span class="md">Toată cartea pe scurt, într-o singură pagină.</span>
+        </a>
+      ) : (
+        <div class="mode off">
+          <span class="eyebrow">5 minute</span>
+          <span class="mt">Recap</span>
+          <span class="md">În lucru. Vine după capitole.</span>
+        </div>
+      )}
       <a class="mode" href="#capitole">
         <span class="eyebrow">Pentru studiu în grup</span>
         <span class="mt">Capitol cu capitol</span>
@@ -30,14 +43,14 @@ const available = book.chapters.filter((c) => c.available).length;
       </a>
     </section>
 
-    <section id="capitole">
+    <section id="capitole" data-book={book.slug}>
       <h2>Capitole</h2>
       <p class="progress" data-progress data-total={available}></p>
       <ol class="toc">
         {book.chapters.map((c) => (
           <li class:list={{ off: !c.available }}>
             {c.available ? (
-              <a href={url(`diaconii/capitol/${c.slug}`)} data-chapter={c.slug}>
+              <a href={url(`${book.slug}/capitol/${c.slug}`)} data-chapter={c.slug}>
                 <span class="lab">{c.label}</span>
                 <span class="ttl">{c.title}</span>
                 {c.question && <span class="q">{c.question}</span>}
@@ -62,7 +75,8 @@ const available = book.chapters.filter((c) => c.available).length;
   const links = document.querySelectorAll<HTMLAnchorElement>('[data-chapter]');
   let read = 0;
   links.forEach((a) => {
-    if (isRead('diaconii', a.dataset.chapter!)) {
+    const book = a.closest<HTMLElement>('[data-book]')!.dataset.book!;
+    if (isRead(book, a.dataset.chapter!)) {
       a.classList.add('is-read');
       read++;
     }

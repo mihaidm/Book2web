@@ -1,0 +1,27 @@
+---
+// Trimitere spre cealaltă carte a seriei (sau spre alt capitol). Conținutul vine din slot.
+import { url, getBook } from '../data/books';
+interface Props { book: string; chapter?: string; label?: string }
+const { book, chapter, label } = Astro.props;
+const b = getBook(book);
+const c = chapter ? b.chapters.find((x) => x.slug === chapter) : undefined;
+const href = url(c ? `${b.slug}/capitol/${c.slug}` : b.slug);
+---
+<aside class="xref" style={`--x:${b.theme.book}`}>
+  <p class="eyebrow">{label ?? `Legătură cu „${b.title}”`}</p>
+  <slot />
+  <a href={href}>{c ? `${c.label}: ${c.title}` : b.title} →</a>
+</aside>
+
+<style>
+  .xref {
+    margin: 1.6rem 0;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: var(--radius);
+    background: var(--card);
+    border-left: 5px solid var(--x);
+  }
+  .xref .eyebrow { color: var(--x); margin: 0; }
+  .xref :global(p) { margin: 0.35rem 0 0.5rem; }
+  .xref a { font-family: var(--head); font-weight: 600; color: var(--ink); }
+</style>

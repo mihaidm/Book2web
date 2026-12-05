@@ -12,6 +12,9 @@ export type Book = {
   subtitle: string;
   author: string;
   cover: string;
+  coverHeight: number;
+  illustration: { src: string; alt: string; height: number };
+  recap: boolean;
   theme: { book: string; bookDark: string; ink: string };
   chapters: Chapter[];
 };
@@ -23,6 +26,9 @@ export const books: Book[] = [
     subtitle: 'Slujind și întărind biserica',
     author: 'Matt Smethurst',
     cover: 'img/diaconii-coperta.jpg',
+    coverHeight: 871,
+    illustration: { src: 'img/diaconii-ilustratie.jpg', alt: 'Schița de pe copertă: un om servește la masă doi oameni așezați', height: 435 },
+    recap: true,
     theme: { book: '#6A79BA', bookDark: '#373C64', ink: '#1E2140' },
     chapters: [
       { slug: 'introducere', label: 'Introducere', title: '„În slujba ta”', available: true },
@@ -36,16 +42,32 @@ export const books: Book[] = [
       { slug: 'anexa-2', label: 'Anexa 2', title: 'Întrebări-model pentru potențialii diaconi', available: true },
     ],
   },
-];
-
-export const upcoming = [
   {
+    slug: 'prezbiterii',
     title: 'Prezbiterii bisericii',
     subtitle: 'Cum să păstorim poporul lui Dumnezeu asemenea lui Isus',
     author: 'Jeramie Rinne',
     cover: 'img/prezbiterii-coperta.jpg',
+    coverHeight: 900,
+    illustration: { src: 'img/prezbiterii-ilustratie.jpg', alt: 'Schița de pe copertă: trei oameni stau de vorbă, unul dintre ei aplecat spre ceilalți', height: 428 },
+    recap: false,
+    theme: { book: '#7E5843', bookDark: '#45301F', ink: '#231917' },
+    chapters: [
+      { slug: 'introducere', label: 'Introducere', title: '„Sunt prezbiter. Ce urmează de acum?”', available: true },
+      { slug: '1', label: 'Capitolul 1', title: 'Fără presupuneri', question: 'Cine poate fi prezbiter?', available: false },
+      { slug: '2', label: 'Capitolul 2', title: 'Miros de oi', question: 'Ce este, de fapt, un prezbiter?', available: false },
+      { slug: '3', label: 'Capitolul 3', title: 'Slujește-le oamenilor', question: 'Cum hrănesc prezbiterii turma?', available: false },
+      { slug: '4', label: 'Capitolul 4', title: 'Caută-i pe rătăciți', question: 'Cum veghează prezbiterii asupra turmei?', available: false },
+      { slug: '5', label: 'Capitolul 5', title: 'Cum să conduci fără să stăpânești', question: 'Cum conduc prezbiterii?', available: false },
+      { slug: '6', label: 'Capitolul 6', title: 'Păstorind împreună', question: 'De ce mai mulți prezbiteri?', available: false },
+      { slug: '7', label: 'Capitolul 7', title: 'Fii model în maturitate', question: 'Ce trebuie să fie prezbiterii?', available: false },
+      { slug: '8', label: 'Capitolul 8', title: 'Pledează pentru turmă', question: 'Cum se roagă prezbiterii?', available: false },
+      { slug: 'incheiere', label: 'Încheiere', title: 'Importanța veșnică a păstoririi', available: false },
+    ],
   },
 ];
+
+export const upcoming: { title: string; subtitle: string; author: string; cover: string }[] = [];
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug)!;
 

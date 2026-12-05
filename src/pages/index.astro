@@ -18,15 +18,15 @@ import { books, upcoming, url } from '../data/books';
       {books.map((b) => (
         <li class="book" style={`--book:${b.theme.book};--book-dark:${b.theme.bookDark}`}>
           <a class="cover" href={url(b.slug)}>
-            <img src={url(b.cover)} alt={`Coperta cărții ${b.title}`} width="600" height="871" />
+            <img src={url(b.cover)} alt={`Coperta cărții ${b.title}`} width="600" height={b.coverHeight} />
           </a>
           <div class="info">
             <h2><a href={url(b.slug)}>{b.title}</a></h2>
             <p class="sub">{b.subtitle}</p>
             <p class="by">{b.author}</p>
             <div class="go">
-              <a class="btn" href={url(`${b.slug}/recap`)}>Recap</a>
-              <a class="btn ghost" href={url(`${b.slug}#capitole`)}>Capitole</a>
+              {b.recap && <a class="btn" href={url(`${b.slug}/recap`)}>Recap</a>}
+              <a class:list={['btn', { ghost: b.recap }]} href={url(`${b.slug}#capitole`)}>Capitole</a>
             </div>
           </div>
         </li>

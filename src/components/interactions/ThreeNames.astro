@@ -1,0 +1,100 @@
+---
+// P-intro „Trei nume, o singură slujbă”: în aceleași pasaje, aceiași oameni sunt numiți
+// prezbiteri, episcopi (priveghetori) și păstori. Atinge un nume ca să-l vezi în text.
+// Textele sunt citate în carte (cap. 1, 2, 4, 6); trimiterile vin din nota 2 a introducerii.
+const terms = [
+  { id: 'p', label: 'Prezbiter', sub: 'bătrân' },
+  { id: 'e', label: 'Episcop', sub: 'priveghetor' },
+  { id: 's', label: 'Păstor', sub: 'a păstori' },
+];
+const passages = [
+  {
+    ref: 'Faptele Apostolilor 20:17, 28',
+    html: '„Însă din Milet, Pavel a trimis la Efes, și i-a chemat pe <mark data-t="p">prezbiterii</mark> Bisericii.” … „Luați seama dar la voi înșivă și la toată turma peste care v-a pus Duhul Sfânt <mark data-t="e">episcopi</mark>, ca să <mark data-t="s">păstoriți</mark> Biserica Domnului.”',
+  },
+  {
+    ref: 'Tit 1:5, 7',
+    html: '„…să așezi <mark data-t="p">prezbiteri</mark> în fiecare cetate…” … „Căci <mark data-t="e">episcopul</mark>, ca administrator al lui Dumnezeu, trebuie să fie fără vină…”',
+  },
+  {
+    ref: '1 Petru 5:1-2',
+    html: '„Îi sfătuiesc pe <mark data-t="p">prezbiterii</mark> dintre voi, eu, care sunt un <mark data-t="p">prezbiter</mark> ca și ei… <mark data-t="s">Păstoriți</mark> turma lui Dumnezeu, care este sub paza voastră…”',
+  },
+];
+---
+<section class="play names" data-names>
+  <p class="eyebrow">Exercițiu · Trei nume</p>
+  <h3>Despre câte slujbe vorbesc aceste texte?</h3>
+  <p class="hint">Atinge pe rând fiecare nume și urmărește unde apare.</p>
+
+  <div class="chips" role="group" aria-label="Numele slujbei">
+    {terms.map((t) => (
+      <button type="button" data-term={t.id}><b>{t.label}</b><small>{t.sub}</small></button>
+    ))}
+  </div>
+
+  <ol class="pass">
+    {passages.map((p) => (
+      <li>
+        <p class="txt" set:html={p.html} />
+        <p class="ref">{p.ref}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="end" hidden>
+    <p><strong>O singură slujbă, trei nume.</strong> În același pasaj, aceiași oameni sunt numiți prezbiteri, episcopi (priveghetori) și păstori.</p>
+    <div class="eq">
+      <p><span>„Păstorul”</span> din biserica ta este, biblic vorbind, un <b>prezbiter plătit</b>.</p>
+      <p><span>„Prezbiterul”</span> din biserica ta este un <b>păstor neplătit</b>, laic.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-names]').forEach((root) => {
+    const seen = new Set<string>();
+    const end = root.querySelector<HTMLElement>('.end')!;
+    root.querySelectorAll<HTMLButtonElement>('[data-term]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const t = b.dataset.term!;
+        root.dataset.on = t;
+        root.querySelectorAll('[data-term]').forEach((x) => x.classList.toggle('on', x === b));
+        seen.add(t);
+        b.classList.add('seen');
+        if (seen.size === 3 && end.hidden) {
+          end.hidden = false;
+          requestAnimationFrame(() => end.classList.add('in'));
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0.4rem 0 1rem; }
+  .chips button {
+    display: grid; gap: 2px; padding: 0.6rem 0.3rem; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--paper); color: var(--ink); font: inherit; box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .chips b { font-family: var(--head); font-size: 1.02rem; }
+  .chips small { font-size: 0.78rem; color: var(--muted); }
+  .chips button.seen { box-shadow: inset 0 0 0 1.5px var(--book); }
+  .chips button.on { background: var(--book-dark); color: #fff; box-shadow: none; }
+  .chips button.on small { color: #e6dcd5; }
+
+  .pass { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .pass li { background: var(--paper); border-radius: 10px; padding: 0.75rem 0.9rem; }
+  .txt { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+  .ref { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--muted); font-family: var(--head); letter-spacing: 0.04em; }
+  .txt :global(mark) { background: transparent; color: inherit; border-radius: 3px; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+  [data-on='p'] .txt :global(mark[data-t='p']),
+  [data-on='e'] .txt :global(mark[data-t='e']),
+  [data-on='s'] .txt :global(mark[data-t='s']) { background: var(--book); color: #fff; box-shadow: 0 0 0 2px var(--book); }
+
+  .end { margin-top: 1rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .end.in { opacity: 1; transform: none; }
+  .eq { display: grid; gap: 8px; }
+  .eq p { margin: 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--paper); }
+  .eq span { font-family: var(--head); font-weight: 600; color: var(--book-dark); }
+</style>
