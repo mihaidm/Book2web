@@ -1,0 +1,103 @@
+---
+// Scrollytelling devoțional: Filipeni 2:5-11 ca o coborâre și o înălțare (cap. 6).
+// Un punct de lumină coboară pe o linie până la cruce, apoi urcă mai sus decât a pornit.
+const steps = [
+  { s: 'form', ref: 'Fil. 2:5-6', text: '„Să aveți în voi gândul acesta, care era și în Hristos Isus: El, măcar că avea chipul lui Dumnezeu, totuși n-a crezut ca un lucru de apucat să fie deopotrivă cu Dumnezeu…”', note: 'Avea totul: închinarea îngerilor, dragostea infinită a Tatălui și a Duhului.' },
+  { s: 'empty', ref: 'Fil. 2:7', text: '„…ci S-a dezbrăcat pe sine însuși și a luat un chip de rob, făcându-Se asemenea oamenilor.”', note: 'De la splendoarea Cerului până la sărăcia unui staul, într-un sat neînsemnat numit Betleem.' },
+  { s: 'humble', ref: 'Fil. 2:8a', text: '„La înfățișare a fost găsit ca un om, S-a smerit și S-a făcut ascultător până la moarte…”', note: 'Multe religii au lăudat smerenia. Niciuna n-a îndrăznit să vorbească despre un Dumnezeu smerit.' },
+  { s: 'cross', ref: 'Fil. 2:8b', text: '„…și încă moarte de cruce.”', note: '„Nu este mai mare dragoste decât să-și dea cineva viața pentru prietenii săi” (Ioan 15:13).' },
+  { s: 'exalt', ref: 'Fil. 2:9', text: '„De aceea și Dumnezeu L-a înălțat nespus de mult, și I-a dat Numele care este mai pe sus de orice nume…”', note: 'Robul din Isaia: „Se va sui, Se va ridica, Se va înălța foarte sus” (Isaia 52:13).' },
+  { s: 'knees', ref: 'Fil. 2:10-11', text: '„…pentru ca, în Numele lui Isus, să se plece orice genunchi… și orice limbă să mărturisească, spre slava lui Dumnezeu Tatăl, că Isus Hristos este Domnul.”', note: 'Cântările lui Isaia au fost împlinite, dar ele se vor repeta în curând.' },
+];
+---
+<section class="dsc" data-dsc data-state="form">
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 240 150">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path class="down" d="M40 30 L120 128" pathLength="1" />
+        <path class="up" d="M120 128 L208 14" pathLength="1" />
+        <g class="cross"><path d="M120 104 V140 M110 113 H130" stroke-width="3" /></g>
+        <g class="rays"><path d="M208 2 V-4 M196 6 L192 2 M220 6 L224 2 M190 16 H184 M226 16 H232" stroke-width="2" /></g>
+        <g class="bow" stroke-width="2">
+          <path d="M28 146 c0-8 10-8 10 0" /><circle cx="33" cy="136" r="3" />
+          <path d="M62 146 c0-8 10-8 10 0" /><circle cx="67" cy="136" r="3" />
+          <path d="M150 146 c0-8 10-8 10 0" /><circle cx="155" cy="136" r="3" />
+          <path d="M184 146 c0-8 10-8 10 0" /><circle cx="189" cy="136" r="3" />
+          <path d="M214 146 c0-8 10-8 10 0" /><circle cx="219" cy="136" r="3" />
+        </g>
+      </g>
+      <g class="dot"><circle r="11" class="halo" /><circle r="5" /></g>
+    </svg>
+    <p class="cap"></p>
+  </div>
+  <ol class="steps">
+    {steps.map((x) => (
+      <li data-s={x.s} data-ref={x.ref}>
+        <p class="ref">{x.ref}</p>
+        <p class="vv">{x.text}</p>
+        <p class="nn">{x.note}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dsc]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.steps li')];
+    const cap = root.querySelector<HTMLElement>('.cap')!;
+    const set = (li: HTMLElement) => {
+      root.dataset.state = li.dataset.s;
+      cap.textContent = li.dataset.ref!;
+      items.forEach((x) => x.classList.toggle('on', x === li));
+    };
+    set(items[0]);
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) set(e.target as HTMLElement); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((li) => io.observe(li));
+  });
+</script>
+
+<style>
+  .dsc { margin: 1.6rem -20px 2rem; }
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 0.8rem 20px 0.5rem;
+    background: var(--ink);
+    color: #c9cfee;
+    box-shadow: 0 10px 20px -18px rgba(0, 0, 0, 0.6);
+  }
+  svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; overflow: visible; }
+  .down, .up { stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--ease); opacity: 0.8; }
+  .cross, .rays, .bow { opacity: 0; transition: opacity 0.6s var(--ease); }
+  .dot { fill: #fff; transform: translate(40px, 30px); transition: transform 0.9s var(--ease); }
+  .halo { fill: rgba(255, 255, 255, 0.18); }
+  [data-state='empty'] .dot { transform: translate(64px, 59px); }
+  [data-state='humble'] .dot { transform: translate(96px, 98px); }
+  [data-state='cross'] .dot { transform: translate(120px, 124px); }
+  [data-state='exalt'] .dot, [data-state='knees'] .dot { transform: translate(208px, 14px); }
+  [data-state='empty'] .down { stroke-dashoffset: 0.7; }
+  [data-state='humble'] .down { stroke-dashoffset: 0.3; }
+  [data-state='cross'] .down, [data-state='exalt'] .down, [data-state='knees'] .down { stroke-dashoffset: 0; }
+  [data-state='exalt'] .up, [data-state='knees'] .up { stroke-dashoffset: 0; }
+  [data-state='cross'] .cross, [data-state='exalt'] .cross, [data-state='knees'] .cross { opacity: 1; }
+  [data-state='exalt'] .rays, [data-state='knees'] .rays { opacity: 1; }
+  [data-state='knees'] .bow { opacity: 1; }
+  .cap { margin: 0.3rem 0 0; text-align: center; font-family: var(--head); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #c9cfee; }
+
+  .steps { list-style: none; margin: 0; padding: 0 20px; }
+  .steps li { min-height: 60vh; padding: 2.2rem 0 1rem; opacity: 0.35; transition: opacity 0.4s; }
+  .steps li.on { opacity: 1; }
+  .steps li:last-child { min-height: 40vh; }
+  .ref { font-family: var(--head); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--book); margin: 0; }
+  .vv { font-size: 1.15rem; font-style: italic; line-height: 1.55; margin: 0.4rem 0; color: var(--ink); }
+  .nn { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steps li { opacity: 1; min-height: 0; }
+    .dot, .down, .up { transition: none; }
+  }
+</style>

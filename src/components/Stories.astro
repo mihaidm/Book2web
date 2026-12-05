@@ -1,0 +1,95 @@
+---
+// Explorare cu filtru: o colecție de mărturii scurte, filtrabile după etichete.
+// Fiecare mărturie se deschide la atingere; un contor arată câte ai citit.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  hint?: string;
+  tags: { id: string; label: string }[];
+  items: { title: string; where?: string; body: string; tags: string[] }[];
+}
+const { eyebrow = 'Explorează', title, hint, tags, items } = Astro.props;
+const label = Object.fromEntries(tags.map((t) => [t.id, t.label]));
+---
+<section class="play stories" data-stories>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  {hint && <p class="hint">{hint}</p>}
+  <div class="filters" role="group" aria-label="Filtru">
+    <button type="button" data-f="" class="on">Toate</button>
+    {tags.map((t) => <button type="button" data-f={t.id}>{t.label}</button>)}
+  </div>
+  <p class="count" aria-live="polite"></p>
+  <ul>
+    {items.map((it) => (
+      <li data-tags={it.tags.join(' ')}>
+        <details>
+          <summary>
+            <span class="tt">{it.title}</span>
+            {it.where && <span class="wh">{it.where}</span>}
+          </summary>
+          <div class="bd">
+            <p set:html={it.body} />
+            <p class="tg">{it.tags.map((t) => <span class={`t-${t}`}>{label[t]}</span>)}</p>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ul>
+  <div class="end"><slot /></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stories]').forEach((root) => {
+    const lis = [...root.querySelectorAll<HTMLElement>('li')];
+    const fs = [...root.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const count = root.querySelector<HTMLElement>('.count')!;
+    const read = new Set<HTMLElement>();
+    let f = '';
+    const upd = () => {
+      const vis = lis.filter((li) => !f || li.dataset.tags!.split(' ').includes(f));
+      lis.forEach((li) => (li.hidden = !vis.includes(li)));
+      count.textContent = `${vis.length} mărturii · ai deschis ${read.size} din ${lis.length}`;
+    };
+    fs.forEach((b) => b.addEventListener('click', () => {
+      f = b.dataset.f!;
+      fs.forEach((x) => x.classList.toggle('on', x === b));
+      upd();
+    }));
+    lis.forEach((li) => li.querySelector('details')!.addEventListener('toggle', (e) => {
+      if ((e.currentTarget as HTMLDetailsElement).open) { read.add(li); upd(); }
+    }));
+    upd();
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button {
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .filters button.on { background: var(--book-dark); border-color: var(--book-dark); color: #fff; }
+  .count { margin: 0.6rem 0 0.4rem; font-size: 0.8rem; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  details { border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+  details[open] { border-color: var(--book); background: var(--card); }
+  summary { list-style: none; cursor: pointer; padding: 0.65rem 0.9rem; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  summary::-webkit-details-marker { display: none; }
+  .tt { font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .wh { flex: none; font-family: var(--head); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .bd { padding: 0 0.9rem 0.7rem; }
+  .bd p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+  .tg { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+  .tg span { font-family: var(--head); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(106, 121, 186, 0.15); color: var(--book-dark); }
+  .end { margin-top: 0.8rem; }
+  .end :global(p) { margin: 0.4rem 0; }
+</style>

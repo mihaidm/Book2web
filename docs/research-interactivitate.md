@@ -26,18 +26,20 @@ Contextul: o carte de non-ficțiune creștină, pentru adulți (30+), parcursă 
 
 ## Unde apare fiecare format în carte
 
-| Unde | Ce e deja | Ce adăugăm |
-|---|---|---|
-| Introducere | – | **F7** Clint vs. Tom, cele două săptămâni puse una lângă alta. |
-| Cap. 1 | **F1** ×2 (olandezii, Laurențiu), **F2** (diaconul prin secole), Match (6 personaje), **F4** (de ce s-au temut naziștii) | – |
-| Cap. 2 | **F5** (din cap. 1), **F4** (de ce n-au preluat apostolii ajutoarele), Șapte nume (tip F1), Sequence (ciclul) | – |
-| Cap. 3 | **F5** (din cap. 1–2), Middletown, **F3** (1 Tim. 3:8-10), Efeseni, Același rând | – |
-| Cap. 4 | – | **F5**, **F6** „Conduc · Facilitează · Fac”, **F7** Pittsburgh/Philadelphia, **F3** Efeseni 4:12 |
-| Cap. 5 | – | **F5**, **F8** harta mărturiilor (filtru: nevoi / unitate / sprijin), **F4** principiul Tim Ellis |
-| Cap. 6 | – | **F5**, **F2** Filipeni 2:3-11 (coborârea și înălțarea), **F3** Marcu 10:45 sau Luca 22:27. Fără jocuri: e capitolul devoțional. |
-| Încheiere | – | **F1** Seth, al șaptelea personaj, revine la cele șase din cap. 1 |
-| Recap | Același rând, comutatorul Clint/Tom, cronologia Fapte 6 | **F5** la final, 3 cartonașe din toată cartea |
-| Ghid lider | – | **F9** chestionarul din Anexa 2; notițele **F4** ale cititorului ca punct de plecare |
+Stare: toată cartea e implementată (în afară de Anexa 1, care așteaptă decizia).
+
+| Unde | Formate |
+|---|---|
+| Introducere | **F1** (ce face diferența dintre Clint și Tom), **F7** (săptămânile lui Tom și Clint, una lângă alta) |
+| Cap. 1 | **F1** ×2 (olandezii, Laurențiu), **F2** (diaconul prin secole), Match (6 personaje), **F4** (de ce s-au temut naziștii) |
+| Cap. 2 | **F5** (din cap. 1), **F4** (de ce n-au preluat apostolii ajutoarele), Șapte nume, Sequence (ciclul) |
+| Cap. 3 | **F5** (din cap. 1–2), Middletown, **F3** (1 Tim. 3:8-10), Efeseni, Același rând |
+| Cap. 4 | **F5**, **F1** (Nick, Bill, Craig), **F1** (Pittsburgh), **F6** (Conduc · Facilitează · Fac), **F4** (diaconul pentru parcare) |
+| Cap. 5 | **F5**, **F8** (19 mărturii, filtrate după cele 3 sarcini), **F1** (Principiul Tim Ellis) |
+| Cap. 6 | **F5**, **F3** (Marcu 10:43-45), **F2** (Filipeni 2:5-11, coborârea și înălțarea), **F4** (ce i-ai spune lui Isaac). Fără jocuri. |
+| Încheiere | **F7** (ce spune lumea / ce fac diaconii), **F5** (cei șase din cap. 1), **F1** (Seth) |
+| Anexa 2 | **F9**: chestionarul, reformulat pe teme, cu răspunsuri salvate local |
+| Recap | Același rând, comutatorul Clint/Tom, linia din Fapte 6, **F5** la final |
 
 ## Surse
 - Distill: *Communicating with Interactive Articles*: https://distill.pub/2020/communicating-with-interactive-articles/

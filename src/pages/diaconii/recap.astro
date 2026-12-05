@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SeriesBar from '../../components/SeriesBar.astro';
 import Figure from '../../components/Figure.astro';
+import Recall from '../../components/Recall.astro';
 import { getBook, url } from '../../data/books';
 const book = getBook('diaconii');
 
@@ -131,6 +132,17 @@ const tasks = [
       <h2>Diaconii fac diferența</h2>
       <p class="big">Diaconii fac muncă fizică, dar cu efect spiritual; muncă invizibilă, dar cu efecte palpabile.</p>
       <p>Chemarea lor este nobilă. Slujirea lor este necesară. Iar răsplătirea lor este aproape (1 Tim. 3:13).</p>
+    </section>
+
+    <section class="recall-end">
+      <Recall
+        from="Ce ți-a rămas?"
+        cards={[
+          { q: 'Ce înseamnă cuvântul grecesc diakonos?', a: 'Slujitor.' },
+          { q: 'Ce cer 1 Timotei 3 de la un diacon: abilități sau caracter?', a: 'Caracter. Același caracter ca la prezbiteri, dar roluri diferite.' },
+          { q: 'Prezbiterii conduc lucrarea. Diaconii…? Congregația…?', a: 'Diaconii facilitează lucrarea. Congregația face lucrarea.' },
+        ]}
+      />
       <div class="go">
         <a class="btn" href={url('diaconii#capitole')}>Capitol cu capitol</a>
         <a class="btn ghost" href={url('diaconii')}>Înapoi la carte</a>
@@ -246,6 +258,7 @@ const tasks = [
 
   .end .big { font-family: var(--head); font-size: 1.5rem; line-height: 1.25; color: var(--ink); }
   .go { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .recall-end { margin: 0 0 3rem; }
 
   @media (prefers-reduced-motion: reduce) {
     [data-reveal] > * { opacity: 1; transform: none; }

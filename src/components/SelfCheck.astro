@@ -1,0 +1,90 @@
+---
+// Autoevaluare privată: întrebări grupate pe teme; răspunsurile rămân doar în browser.
+// Butoane: copiază tot (pentru discuția cu un prezbiter) și șterge tot.
+interface Props {
+  id: string;
+  book: string;
+  groups: { title: string; ref?: string; qs: string[] }[];
+}
+const { id, book, groups } = Astro.props;
+const prefix = `b2w:${book}:self:${id}:`;
+let n = 0;
+---
+<section class="selfcheck" data-self data-prefix={prefix}>
+  <p class="lock">Răspunsurile tale rămân doar pe acest dispozitiv. Nu sunt trimise nicăieri.</p>
+  {groups.map((g) => (
+    <details class="grp">
+      <summary>
+        <span class="t">{g.title}</span>
+        {g.ref && <span class="r">{g.ref}</span>}
+        <span class="c" data-count></span>
+      </summary>
+      <ol>
+        {g.qs.map((q) => {
+          n++;
+          return (
+            <li>
+              <label for={`${id}-${n}`}>{q}</label>
+              <textarea id={`${id}-${n}`} data-k={String(n)} rows="2"></textarea>
+            </li>
+          );
+        })}
+      </ol>
+    </details>
+  ))}
+  <div class="tools">
+    <button type="button" class="btn copy">Copiază răspunsurile</button>
+    <button type="button" class="btn ghost clear">Șterge tot</button>
+    <p class="msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-self]').forEach((root) => {
+    const pre = root.dataset.prefix!;
+    const tas = [...root.querySelectorAll<HTMLTextAreaElement>('textarea')];
+    const msg = root.querySelector<HTMLElement>('.msg')!;
+    const counts = () => root.querySelectorAll<HTMLElement>('.grp').forEach((g) => {
+      const t = [...g.querySelectorAll('textarea')];
+      g.querySelector<HTMLElement>('[data-count]')!.textContent = `${t.filter((x) => x.value.trim()).length}/${t.length}`;
+    });
+    tas.forEach((ta) => {
+      try { ta.value = localStorage.getItem(pre + ta.dataset.k) ?? ''; } catch {}
+      let t: number | undefined;
+      ta.addEventListener('input', () => {
+        clearTimeout(t);
+        t = window.setTimeout(() => { try { localStorage.setItem(pre + ta.dataset.k, ta.value); } catch {} counts(); }, 300);
+      });
+    });
+    counts();
+    root.querySelector('.copy')!.addEventListener('click', async () => {
+      const text = tas.map((ta) => `${root.querySelector(`label[for="${ta.id}"]`)!.textContent}\n${ta.value.trim() || '—'}`).join('\n\n');
+      try { await navigator.clipboard.writeText(text); msg.textContent = 'Copiat. Poți lipi textul într-un mesaj sau într-o notiță.'; }
+      catch { msg.textContent = 'Nu am putut copia automat pe acest dispozitiv.'; }
+    });
+    root.querySelector('.clear')!.addEventListener('click', () => {
+      if (!confirm('Ștergi toate răspunsurile de pe acest dispozitiv?')) return;
+      tas.forEach((ta) => { ta.value = ''; try { localStorage.removeItem(pre + ta.dataset.k); } catch {} });
+      counts();
+      msg.textContent = 'Răspunsurile au fost șterse.';
+    });
+  });
+</script>
+
+<style>
+  .lock { font-size: 0.85rem; color: var(--muted); padding: 0.6rem 0.8rem; border: 1px dashed var(--line); border-radius: 10px; }
+  .grp { border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); margin: 0.6rem 0; }
+  .grp[open] { border-color: var(--book); }
+  summary { list-style: none; cursor: pointer; padding: 0.8rem 1rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  summary::-webkit-details-marker { display: none; }
+  .t { font-family: var(--head); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  .r { font-size: 0.8rem; color: var(--muted); }
+  .c { margin-left: auto; font-family: var(--head); font-size: 0.8rem; color: var(--book-dark); }
+  ol { margin: 0; padding: 0 1rem 0.8rem 2.2rem; }
+  li { margin: 0.6rem 0; }
+  label { display: block; margin-bottom: 0.3rem; line-height: 1.4; }
+  textarea { width: 100%; box-sizing: border-box; padding: 0.6rem 0.7rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; font-size: 0.95rem; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--book); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 1rem; }
+  .msg { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--book-dark); }
+</style>

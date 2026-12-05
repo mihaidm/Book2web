@@ -1,0 +1,74 @@
+import SelfCheck from '../../components/SelfCheck.astro';
+
+<div class="summary">
+  <p class="eyebrow">Anexa pe scurt</p>
+  <p>În biserica autorului, prezbiterii le dau potențialilor diaconi un chestionar de 18 întrebări. Mai jos sunt temele lui, reformulate pe scurt, ca instrument de autoevaluare. Formularea completă e în carte, la Anexa 2.</p>
+</div>
+
+## De ce un chestionar?
+
+Diaconii fac una dintre cele două slujiri din biserică descrise în Scriptură. De aceea, biserica autorului tratează desemnarea lor cu mare seriozitate. Chestionarul face parte din procesul descris în capitolul 2: prezbiterii aleg un candidat, îi trimit întrebările, apoi îl propun congregației.
+
+Întrebările urmăresc îndeaproape 1 Timotei 3:8-13. Le poți folosi în trei feluri:
+
+- **dacă ești candidat:** ca pregătire, înainte de discuția cu prezbiterii;
+- **dacă ești diacon:** ca verificare personală, după câțiva ani de slujire;
+- **dacă ești prezbiter sau lider de grup:** ca punct de plecare pentru o discuție.
+
+Notă: răspunsurile tale se salvează doar în acest browser. Le poți copia, de exemplu ca să le trimiți unui prezbiter, sau le poți șterge oricând.
+
+## Autoevaluare
+
+<SelfCheck
+  id="anexa2"
+  book="diaconii"
+  groups={[
+    {
+      title: 'Credința și dorința',
+      qs: [
+        'De cât timp ești creștin? Cum ai ajuns la credință?',
+        'Îți dorești să slujești ca diacon?',
+        'Crezi cu sinceritate și cu tărie în Isus Hristos ca Domn și Mântuitor? („taina credinței într-un cuget curat”)',
+      ],
+    },
+    {
+      title: 'Caracterul',
+      ref: '1 Tim. 3:8-9',
+      qs: [
+        'Privind la 1 Timotei 3:8-13, crezi că împlinești cerințele lui Pavel?',
+        'Ești vrednic de cinste? Ce crezi că înseamnă asta?',
+        'Ești om cu două fețe? Ce ar însemna asta concret?',
+        'Ești caracterizat de lăcomie?',
+        'Ai tendința să-i vorbești pe alții de rău sau să bârfești?',
+        'Îți păstrezi cumpătul în situații dificile? Poți „absorbi șocurile” în viața bisericii?',
+      ],
+    },
+    {
+      title: 'O viață verificată',
+      ref: '1 Tim. 3:10',
+      qs: [
+        'În ce lucrări din biserică ai mai slujit?',
+        'Ai fost „testat” în viața bisericii? Cum, și care a fost rezultatul?',
+        'Duci la bun sfârșit, la timp, ce îți asumi? Ai tendința să amâni?',
+      ],
+    },
+    {
+      title: 'Familia',
+      ref: '1 Tim. 3:11-12',
+      qs: [
+        'Dacă ești căsătorit, ce crede soțul sau soția ta despre această slujire?',
+        'Cum te descurci ca soț sau soție? Dar ca părinte?',
+      ],
+    },
+    {
+      title: 'Slujirea concretă',
+      ref: '1 Tim. 3:13',
+      qs: [
+        'Crezi că ai experiența și abilitățile cerute de lucrarea pentru care ești luat în considerare?',
+        'Ce ar însemna, în situația ta, să „slujești bine ca diacon”? Cum ai putea crește în îndrăzneala credinței?',
+        'Cum se aplică descrierea lui Pavel la felul în care ești prezent pe rețelele sociale?',
+        'Cunoști statutul bisericii tale? Ai fi bucuros să-l respecți, să-l aperi și să-l explici altora?',
+      ],
+    },
+  ]}
+/>

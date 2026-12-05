@@ -1,0 +1,125 @@
+---
+// Sortare pe categorii: câte un cartonaș o dată; cititorul alege categoria.
+// Greșit → o explicație scurtă și încă o încercare. Corect → cartonașul intră în categorie.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  hint?: string;
+  bins: { id: string; label: string; sub?: string }[];
+  items: { t: string; bin: string; why?: string }[];
+}
+const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.props;
+---
+<section class="play sort" data-sort data-items={JSON.stringify(items)}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  {hint && <p class="hint">{hint}</p>}
+  <div class="deck">
+    <p class="count"></p>
+    <p class="card"></p>
+    <p class="msg" aria-live="polite"></p>
+  </div>
+  <div class="bins">
+    {bins.map((b) => (
+      <div class="bin" data-bin={b.id}>
+        <button type="button" data-bin={b.id}>
+          <span class="l">{b.label}</span>
+          {b.sub && <span class="s">{b.sub}</span>}
+        </button>
+        <ul></ul>
+      </div>
+    ))}
+  </div>
+  <div class="end" hidden>
+    <slot />
+    <button type="button" class="btn ghost again">Reia</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sort]').forEach((root) => {
+    const items: { t: string; bin: string; why?: string }[] = JSON.parse(root.dataset.items!);
+    const card = root.querySelector<HTMLElement>('.card')!;
+    const count = root.querySelector<HTMLElement>('.count')!;
+    const msg = root.querySelector<HTMLElement>('.msg')!;
+    const deck = root.querySelector<HTMLElement>('.deck')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.bins button')];
+    let i = 0;
+    let misses = 0;
+    const show = () => {
+      msg.textContent = '';
+      msg.className = 'msg';
+      if (i >= items.length) {
+        deck.hidden = true;
+        btns.forEach((b) => (b.disabled = true));
+        end.hidden = false;
+        return;
+      }
+      count.textContent = `${i + 1} din ${items.length}`;
+      card.textContent = items[i].t;
+    };
+    const reset = () => {
+      i = 0; misses = 0;
+      root.querySelectorAll('.bins ul').forEach((u) => (u.innerHTML = ''));
+      deck.hidden = false; end.hidden = true;
+      btns.forEach((b) => (b.disabled = false));
+      show();
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const it = items[i];
+      if (!it) return;
+      if (b.dataset.bin === it.bin) {
+        const li = document.createElement('li');
+        li.textContent = it.t;
+        root.querySelector(`.bin[data-bin="${it.bin}"] ul`)!.append(li);
+        i++;
+        show();
+      } else {
+        misses++;
+        msg.textContent = it.why ? `Nu chiar. ${it.why}` : 'Nu chiar. Mai încearcă.';
+        msg.className = 'msg no';
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      }
+    }));
+    root.querySelector('.again')!.addEventListener('click', reset);
+    reset();
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .deck { min-height: 7.5rem; }
+  .count { margin: 0; font-family: var(--head); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); }
+  .card {
+    margin: 0.3rem 0 0.4rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .card.shake { animation: shake 0.35s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .msg { margin: 0 0 0.4rem; font-size: 0.9rem; min-height: 1.2em; }
+  .msg.no { color: var(--no); }
+  .bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bins button {
+    width: 100%;
+    min-height: 58px;
+    padding: 0.4rem;
+    border: 1.5px solid var(--book-dark);
+    background: var(--card);
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--book-dark);
+  }
+  .bins button:disabled { cursor: default; }
+  .l { display: block; font-family: var(--head); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .s { display: block; font-size: 0.75rem; color: var(--muted); }
+  .bins ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 4px; }
+  .bins li { font-size: 0.78rem; line-height: 1.3; padding: 0.35rem 0.45rem; background: var(--ok-bg); color: var(--ok); border-radius: 6px; }
+  .end { margin-top: 1rem; }
+  .end :global(p) { margin: 0.4rem 0; }
+</style>

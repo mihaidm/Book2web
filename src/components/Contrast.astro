@@ -1,0 +1,82 @@
+---
+// Cazuri în contrast: două situații puse una lângă alta (simultan), rând cu rând.
+// Coloana din stânga e vizibilă; cea din dreapta se dezvăluie la atingere.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  hint?: string;
+  left: string;
+  right: string;
+  rows: { topic: string; a: string; b: string }[];
+}
+const { eyebrow = 'Exercițiu · Față în față', title, hint, left, right, rows } = Astro.props;
+---
+<section class="play contrast" data-contrast>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  {hint && <p class="hint">{hint}</p>}
+  <div class="head"><span>{left}</span><span>{right}</span></div>
+  <ol>
+    {rows.map((r) => (
+      <li>
+        <p class="topic">{r.topic}</p>
+        <div class="pair">
+          <p class="a">{r.a}</p>
+          <button type="button" class="b" aria-label={`Arată: ${right}`}>
+            <span class="q">Și {right}?</span>
+            <span class="t">{r.b}</span>
+          </button>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="end" hidden><slot /></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-contrast]').forEach((root) => {
+    const bs = [...root.querySelectorAll<HTMLButtonElement>('.b')];
+    const end = root.querySelector<HTMLElement>('.end')!;
+    bs.forEach((b) => b.addEventListener('click', () => {
+      b.classList.add('open');
+      b.disabled = true;
+      if (bs.every((x) => x.classList.contains('open'))) {
+        end.hidden = false;
+        requestAnimationFrame(() => end.classList.add('in'));
+      }
+    }));
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .head, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .head span { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: var(--book-dark); }
+  .head span:last-child { color: var(--book); }
+  ol { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 10px; }
+  .topic { margin: 0 0 0.3rem; font-family: var(--head); font-size: 0.85rem; color: var(--muted); }
+  .a, .b {
+    margin: 0;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .a { background: var(--paper); border: 1.5px solid var(--line); color: var(--text); }
+  .b {
+    border: 1.5px dashed var(--book);
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    color: var(--book-dark);
+    cursor: pointer;
+  }
+  .b .t { display: none; }
+  .b.open { border-style: solid; background: rgba(106, 121, 186, 0.12); color: var(--text); cursor: default; }
+  .b.open .q { display: none; }
+  .b.open .t { display: block; }
+  .end { margin-top: 1rem; opacity: 0; transition: opacity 0.5s var(--ease); }
+  .end.in { opacity: 1; }
+  .end :global(p) { margin: 0.4rem 0; }
+</style>
