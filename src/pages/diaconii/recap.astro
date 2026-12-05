@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeriesBar from '../../components/SeriesBar.astro';
+import { getBook, url } from '../../data/books';
+const book = getBook('diaconii');
+---
+<Base title={`Recap – ${book.title}`} theme={book.theme}>
+  <header class="wrap top"><SeriesBar href="diaconii" /></header>
+  <main class="wrap">
+    <p class="eyebrow">Recap · 5 minute</p>
+    <h1>În lucru</h1>
+    <p>Recap-ul se scrie după ce validăm capitolul-model. Până atunci, poți începe cu
+      <a href={url('diaconii/capitol/3')}>Capitolul 3: Lucrurile elementare</a>.</p>
+    <p><a class="btn ghost" href={url('diaconii')}>Înapoi la carte</a></p>
+  </main>
+</Base>
+
+<style>
+  .top { padding: 18px 20px 28px; }
+</style>

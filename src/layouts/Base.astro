@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import { url } from '../data/books';
+
+interface Props {
+  title: string;
+  theme?: { book: string; bookDark: string; ink: string };
+}
+const { title, theme } = Astro.props;
+const vars = theme ? `--book:${theme.book};--book-dark:${theme.bookDark};--ink:${theme.ink};` : '';
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Site nelistat: nu apare în motoarele de căutare -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={theme?.book ?? '#373C64'} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body style={vars}>
+    <slot />
+  </body>
+</html>

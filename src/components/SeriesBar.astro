@@ -1,0 +1,40 @@
+---
+import { url } from '../data/books';
+interface Props { href?: string; light?: boolean }
+const { href = '', light = false } = Astro.props;
+---
+<a class:list={['series', { light }]} href={url(href)} aria-label="9Semne – toate cărțile">
+  <span class="ix">IX</span>
+  <span class="name">9Semne</span>
+  <span class="tag">Zidind biserici sănătoase</span>
+</a>
+
+<style>
+  .series {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .series.light { color: #fff; }
+  .ix {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #1c1c1e;
+    color: #fff;
+    font: 700 0.95rem/1 Arial, sans-serif;
+  }
+  .light .ix { background: var(--book-dark); }
+  .name { font: 700 1.15rem/1 Arial, sans-serif; letter-spacing: -0.01em; }
+  .tag {
+    font-family: var(--head);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+  }
+  @media (max-width: 380px) { .tag { display: none; } }
+</style>

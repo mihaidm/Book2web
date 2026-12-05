@@ -1,0 +1,113 @@
+---
+// I-3c: cerințele pentru diaconi apar deja în epistola către Efeseni, adresată tuturor membrilor.
+const pairs = [
+  { id: 'a', req: 'Nu cu două fețe', ref: '4:29', hint: 'Vorbirea care zidește' },
+  { id: 'b', req: 'Nu băutor de mult vin', ref: '5:18', hint: 'Nu vă îmbătați de vin' },
+  { id: 'c', req: 'Nu doritor de câștig mârșav', ref: '4:28; 5:5', hint: 'Munca cinstită, nu lăcomia' },
+  { id: 'd', req: 'Păstrează taina credinței', ref: '3:1-10', hint: 'Taina lui Hristos descoperită' },
+  { id: 'e', req: 'Credincios în căsnicie', ref: '5:22-33', hint: 'Soți și soții' },
+  { id: 'f', req: 'Își cârmuiește bine copiii', ref: '6:1-4', hint: 'Copii și părinți' },
+];
+const right = ['d', 'f', 'b', 'e', 'a', 'c'].map((id) => pairs.find((p) => p.id === id)!);
+---
+<section class="play match" data-eph-match>
+  <p class="eyebrow">Exercițiu · Ai mai auzit asta?</p>
+  <h3>Potrivește cerința cu Efeseni</h3>
+  <p class="hint">Atinge o cerință din stânga, apoi pasajul din Efeseni care îi corespunde.</p>
+
+  <div class="cols">
+    <ul class="left">
+      {pairs.map((p) => <li><button type="button" data-l={p.id}>{p.req}</button></li>)}
+    </ul>
+    <ul class="right">
+      {right.map((p) => (
+        <li><button type="button" data-r={p.id}><span class="ref">Efes. {p.ref}</span><span class="h">{p.hint}</span></button></li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="status" aria-live="polite"></p>
+  <div class="end" hidden>
+    <p>Toate cerințele pentru diaconi apar deja în epistola către Efeseni, scrisă pentru <em>toată</em> biserica. Diaconii nu au un caracter „special”. Au caracterul normal al unui creștin, dar trăit <strong>exemplar</strong>. Ar trebui să poți spune despre ei: „Vrei să vezi cum arată slujirea? Uită-te la ei.”</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eph-match]').forEach((root) => {
+    const L = [...root.querySelectorAll<HTMLButtonElement>('[data-l]')];
+    const R = [...root.querySelectorAll<HTMLButtonElement>('[data-r]')];
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    let sel: HTMLButtonElement | null = null;
+    let n = 0;
+
+    L.forEach((b) => b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      sel = b;
+      L.forEach((x) => x.classList.toggle('sel', x === b));
+      status.textContent = 'Acum alege pasajul din Efeseni.';
+    }));
+
+    R.forEach((b) => b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      if (!sel) { status.textContent = 'Alege întâi o cerință din stânga.'; return; }
+      if (sel.dataset.l === b.dataset.r) {
+        n++;
+        sel.classList.remove('sel');
+        sel.classList.add('ok');
+        b.classList.add('ok');
+        sel.dataset.n = b.dataset.n = String(n);
+        sel = null;
+        status.textContent = n < L.length ? `Corect. ${n} din ${L.length}.` : '';
+        if (n === L.length) end.hidden = false;
+      } else {
+        b.classList.add('bad');
+        setTimeout(() => b.classList.remove('bad'), 450);
+        status.textContent = 'Nu chiar. Mai încearcă.';
+      }
+    }));
+  });
+</script>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+  button {
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.45rem 0.6rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font: inherit;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ref { display: block; font-family: var(--head); font-weight: 600; letter-spacing: 0.03em; color: var(--ink); }
+  .h { display: block; font-size: 0.78rem; color: var(--muted); }
+  button.sel { border-color: var(--book-dark); background: #fff; box-shadow: 0 0 0 2px var(--book-dark) inset; }
+  button.ok { border-color: var(--ok); background: var(--ok-bg); cursor: default; }
+  button.ok::after {
+    content: attr(data-n);
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ok);
+    color: #fff;
+    font: 600 0.72rem/20px var(--head);
+    text-align: center;
+  }
+  button.bad { animation: shake 0.4s; border-color: var(--no); }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .status { min-height: 1.4em; font-size: 0.9rem; color: var(--muted); margin: 0.7rem 0 0; }
+  .end { margin-top: 0.6rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper); font-size: 0.98rem; }
+  .end p { margin: 0; }
+</style>

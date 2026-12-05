@@ -1,0 +1,81 @@
+---
+import Base from './Base.astro';
+import SeriesBar from '../components/SeriesBar.astro';
+import { url, type Book, type Chapter } from '../data/books';
+
+interface Props {
+  book: Book;
+  chapter: Chapter;
+  minutes: number;
+}
+const { book, chapter, minutes } = Astro.props;
+const list = book.chapters.filter((c) => c.available);
+const i = list.findIndex((c) => c.slug === chapter.slug);
+const prev = list[i - 1];
+const next = list[i + 1];
+---
+<Base title={`${chapter.label}: ${chapter.title} – ${book.title}`} theme={book.theme}>
+  <div class="bar" data-readbar><span></span></div>
+  <header class="head">
+    <div class="wrap">
+      <SeriesBar href={book.slug} light />
+      <p class="eyebrow">{chapter.label} · {minutes} min de citit</p>
+      <h1>{chapter.title}</h1>
+      {chapter.question && <p class="q">{chapter.question}</p>}
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <slot />
+
+    <section class="finish" data-finish data-book={book.slug} data-chapter={chapter.slug}>
+      <button class="btn" type="button" data-mark>Am terminat capitolul</button>
+      <p class="saved" hidden>✓ Marcat ca citit pe acest dispozitiv.</p>
+    </section>
+
+    <nav class="pager">
+      {prev ? <a href={url(`${book.slug}/capitol/${prev.slug}`)}>← {prev.label}</a> : <span></span>}
+      <a href={url(book.slug)}>Cuprins</a>
+      {next ? <a href={url(`${book.slug}/capitol/${next.slug}`)}>{next.label} →</a> : <span></span>}
+    </nav>
+  </main>
+</Base>
+
+<script>
+  import { isRead, markRead } from '../scripts/progress';
+
+  // Bara de progres a lecturii
+  const bar = document.querySelector<HTMLElement>('[data-readbar] span');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, p)})`;
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Marcare „citit”
+  const fin = document.querySelector<HTMLElement>('[data-finish]');
+  if (fin) {
+    const { book, chapter } = fin.dataset as { book: string; chapter: string };
+    const btn = fin.querySelector<HTMLButtonElement>('[data-mark]')!;
+    const saved = fin.querySelector<HTMLElement>('.saved')!;
+    const show = () => { btn.hidden = true; saved.hidden = false; };
+    if (isRead(book, chapter)) show();
+    btn.addEventListener('click', () => { markRead(book, chapter); show(); });
+  }
+</script>
+
+<style>
+  .bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10; background: transparent; }
+  .bar span { display: block; height: 100%; background: var(--book-dark); transform-origin: 0 50%; transform: scaleX(0); }
+  .head { background: var(--book); color: #fff; padding: 18px 0 2rem; }
+  .head .eyebrow { color: #e4e7f6; margin: 1.8rem 0 0.2rem; }
+  .head h1 { color: #fff; }
+  .q { margin: 0; font-family: var(--body); font-style: italic; color: #fff; opacity: 0.92; }
+  .prose { padding-top: 0.4rem; }
+  .finish { margin: 3rem 0 1rem; text-align: center; }
+  .saved { color: var(--ok); }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0 4rem; border-top: 1px solid var(--line); font-family: var(--head); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; }
+  .pager a { text-decoration: none; }
+</style>

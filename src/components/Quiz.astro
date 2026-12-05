@@ -1,0 +1,83 @@
+---
+// Quiz generic: o întrebare cu variante, explicație după răspuns, scor salvat local.
+interface Q { q: string; options: string[]; answer: number; why: string }
+interface Props { id: string; book: string; questions: Q[] }
+const { id, book, questions } = Astro.props;
+---
+<section class="play quiz" data-quiz data-id={id} data-book={book} data-total={questions.length}>
+  <p class="eyebrow">Verifică-te · {questions.length} întrebări</p>
+  <h3>Quiz</h3>
+  <p class="prev" hidden></p>
+  <ol class="qs">
+    {questions.map((q, i) => (
+      <li class="qq" data-answer={q.answer}>
+        <p class="qt">{q.q}</p>
+        <div class="opts">
+          {q.options.map((o, j) => <button type="button" data-i={j}>{o}</button>)}
+        </div>
+        <p class="feedback" hidden data-why={q.why}></p>
+      </li>
+    ))}
+  </ol>
+  <p class="score" hidden></p>
+</section>
+
+<script>
+  import { getScore, saveScore } from '../scripts/progress';
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const { id, book } = root.dataset as { id: string; book: string };
+    const total = Number(root.dataset.total);
+    const prev = getScore(book, id);
+    const prevEl = root.querySelector<HTMLElement>('.prev')!;
+    if (prev) { prevEl.textContent = `Data trecută: ${prev.score} din ${prev.total}.`; prevEl.hidden = false; }
+
+    let answered = 0, score = 0;
+    root.querySelectorAll<HTMLElement>('.qq').forEach((qq) => {
+      const right = Number(qq.dataset.answer);
+      const fb = qq.querySelector<HTMLElement>('.feedback')!;
+      const btns = [...qq.querySelectorAll<HTMLButtonElement>('button')];
+      btns.forEach((b) => b.addEventListener('click', () => {
+        if (qq.dataset.done) return;
+        qq.dataset.done = '1';
+        const ok = Number(b.dataset.i) === right;
+        if (ok) score++;
+        btns.forEach((x, j) => { x.disabled = true; if (j === right) x.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        fb.textContent = (ok ? 'Corect. ' : 'Nu chiar. ') + fb.dataset.why;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+        fb.hidden = false;
+        if (++answered === total) {
+          saveScore(book, id, score, total);
+          const s = root.querySelector<HTMLElement>('.score')!;
+          s.textContent = `Scor: ${score} din ${total}.`;
+          s.hidden = false;
+        }
+      }));
+    });
+  });
+</script>
+
+<style>
+  .qs { margin: 0; padding: 0 0 0 1.2rem; }
+  .qq { margin-bottom: 1.3rem; }
+  .qt { margin: 0 0 0.5rem; font-weight: 600; line-height: 1.4; }
+  .opts { display: grid; gap: 6px; }
+  .opts button {
+    min-height: 46px;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .opts button:disabled { cursor: default; }
+  .opts button.right { border-color: var(--ok); background: var(--ok-bg); }
+  .opts button.wrong { border-color: var(--no); background: var(--no-bg); }
+  .score { font-family: var(--head); font-size: 1.2rem; text-transform: uppercase; color: var(--ink); margin: 0; }
+  .prev { color: var(--muted); font-size: 0.9rem; margin-top: -0.4rem; }
+</style>

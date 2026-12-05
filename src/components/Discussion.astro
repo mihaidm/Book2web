@@ -1,0 +1,15 @@
+---
+// Întrebări de discuție pentru grup (lista se scrie în slot, ca <ol>).
+---
+<section class="disc">
+  <p class="eyebrow">Pentru grup</p>
+  <h2>Întrebări de discuție</h2>
+  <slot />
+</section>
+
+<style>
+  .disc { margin-top: 3rem; padding: 1.3rem 1.2rem 0.6rem; border-radius: var(--radius); border: 2px solid var(--book); }
+  .disc h2 { margin-top: 0.2rem; }
+  .disc :global(ol) { padding-left: 1.2rem; }
+  .disc :global(li) { margin-bottom: 0.9rem; }
+</style>

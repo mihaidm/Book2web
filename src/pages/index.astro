@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import SeriesBar from '../components/SeriesBar.astro';
+import { books, upcoming, url } from '../data/books';
+---
+<Base title="9Semne – companion de studiu">
+  <header class="wrap top"><SeriesBar /></header>
+  <main class="wrap">
+    <p class="eyebrow">Companion pentru studiu în grup</p>
+    <h1>Cărțile seriei</h1>
+    <p class="lead">Rezumate, recenzii pe capitole și exerciții scurte, ca să parcurgeți cartea împreună în grup.</p>
+
+    <ul class="shelf">
+      {books.map((b) => (
+        <li>
+          <a href={url(b.slug)} style={`--book:${b.theme.book}`}>
+            <img src={url(b.cover)} alt={`Coperta cărții ${b.title}`} width="600" height="871" />
+            <span class="t">{b.title}</span>
+            <span class="a">{b.author}</span>
+          </a>
+        </li>
+      ))}
+      {upcoming.map((b) => (
+        <li class="soon">
+          <div>
+            <img src={url(b.cover)} alt={`Coperta cărții ${b.title}`} width="600" height="900" />
+            <span class="t">{b.title}</span>
+            <span class="a">În curând</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
+
+<style>
+  .top { padding-top: 18px; padding-bottom: 28px; }
+  .lead { color: var(--muted); margin-top: 0; }
+  .shelf {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 4rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .shelf a, .shelf .soon > div { display: block; text-decoration: none; color: var(--text); }
+  .shelf img { border-radius: 6px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45); margin-bottom: 0.6rem; aspect-ratio: 600 / 871; object-fit: cover; }
+  .t { display: block; font-family: var(--head); font-weight: 600; text-transform: uppercase; font-size: 1.05rem; color: var(--ink); }
+  .a { display: block; font-size: 0.88rem; color: var(--muted); }
+  .soon img { filter: grayscale(0.6); opacity: 0.6; }
+</style>

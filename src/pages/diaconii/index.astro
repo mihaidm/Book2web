@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeriesBar from '../../components/SeriesBar.astro';
+import { getBook, url } from '../../data/books';
+const book = getBook('diaconii');
+const available = book.chapters.filter((c) => c.available).length;
+---
+<Base title={`${book.title} – companion`} theme={book.theme}>
+  <header class="hero">
+    <div class="wrap">
+      <SeriesBar light />
+      <h1>{book.title}</h1>
+      <p class="sub">{book.subtitle}</p>
+      <p class="by">{book.author}</p>
+    </div>
+    <img class="sketch" src={url('img/diaconii-ilustratie.jpg')} alt="Schița de pe copertă: un om servește la masă doi oameni așezați" width="1000" height="435" />
+  </header>
+
+  <main class="wrap">
+    <section class="modes" aria-label="Alege modul">
+      <a class="mode" href={url('diaconii/recap')}>
+        <span class="eyebrow">5 minute</span>
+        <span class="mt">Recap</span>
+        <span class="md">Toată cartea pe scurt, într-o singură pagină.</span>
+      </a>
+      <a class="mode" href="#capitole">
+        <span class="eyebrow">Pentru studiu în grup</span>
+        <span class="mt">Capitol cu capitol</span>
+        <span class="md">Recenzii mai lungi, exerciții, quiz și întrebări de discuție.</span>
+      </a>
+    </section>
+
+    <section id="capitole">
+      <h2>Capitole</h2>
+      <p class="progress" data-progress data-total={available}></p>
+      <ol class="toc">
+        {book.chapters.map((c) => (
+          <li class:list={{ off: !c.available }}>
+            {c.available ? (
+              <a href={url(`diaconii/capitol/${c.slug}`)} data-chapter={c.slug}>
+                <span class="lab">{c.label}</span>
+                <span class="ttl">{c.title}</span>
+                {c.question && <span class="q">{c.question}</span>}
+                <span class="done" aria-hidden="true">✓</span>
+              </a>
+            ) : (
+              <div>
+                <span class="lab">{c.label}</span>
+                <span class="ttl">{c.title}</span>
+                <span class="q">În lucru</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { isRead } from '../../scripts/progress';
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-chapter]');
+  let read = 0;
+  links.forEach((a) => {
+    if (isRead('diaconii', a.dataset.chapter!)) {
+      a.classList.add('is-read');
+      read++;
+    }
+  });
+  const p = document.querySelector<HTMLElement>('[data-progress]');
+  if (p && read > 0) p.textContent = `Ai citit ${read} din ${p.dataset.total} capitole disponibile.`;
+</script>
+
+<style>
+  .hero { background: var(--book); color: #fff; padding-top: 18px; overflow: hidden; }
+  .hero h1 { color: #fff; font-size: 3rem; margin: 1.6rem 0 0.2rem; }
+  .sub { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+  .by { margin: 0.3rem 0 0; opacity: 0.85; font-size: 0.95rem; }
+  .sketch { width: 100%; max-width: 760px; margin: 0.6rem auto 0; }
+
+  .modes { display: grid; gap: 14px; margin: -28px 0 0; position: relative; }
+  .mode {
+    display: block;
+    padding: 1.1rem 1.2rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 10px 30px -18px rgba(30, 33, 64, 0.45);
+  }
+  .mode .eyebrow { color: var(--book); }
+  .mt { display: block; font-family: var(--head); font-weight: 600; font-size: 1.5rem; text-transform: uppercase; color: var(--ink); }
+  .md { display: block; color: var(--muted); font-size: 0.95rem; }
+
+  .progress { color: var(--muted); font-size: 0.95rem; margin-top: -0.4rem; }
+  .toc { list-style: none; padding: 0; margin: 0 0 4rem; }
+  .toc li { border-top: 1px solid var(--line); }
+  .toc a, .toc li > div { display: grid; grid-template-columns: 1fr auto; padding: 0.9rem 0; text-decoration: none; color: var(--text); }
+  .lab { grid-column: 1; font-family: var(--head); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--book); }
+  .ttl { grid-column: 1; font-family: var(--head); font-weight: 600; font-size: 1.2rem; color: var(--ink); }
+  .q { grid-column: 1; font-size: 0.92rem; color: var(--muted); }
+  .done { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: transparent; font-weight: 700; }
+  .is-read .done { background: var(--book-dark); color: #fff; }
+  .off { opacity: 0.5; }
+</style>

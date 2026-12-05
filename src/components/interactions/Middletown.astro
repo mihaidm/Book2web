@@ -1,0 +1,77 @@
+---
+// I-3b „Middletown”: cinci membri respectați. E vreunul calificat să fie diacon?
+const people = [
+  { n: 'Leroy', k: 'cel mai de succes om de afaceri din biserică', f: 'Experiența în afaceri e un atu real, dar nu spune nimic despre caracter. (Amintește-ți de Cliff, „corporatistul”, din capitolul 1.)' },
+  { n: 'Shelby', k: 'cel mai generos membru', f: 'Generozitatea e un semn frumos. Dar Pavel cere mai mult: vorbire curată, stăpânire de sine, credință trăită, o familie bine condusă și un timp de verificare.' },
+  { n: 'Keith', k: 'poate să repare orice', f: 'Biserica are nevoie de oameni pricepuți. Dar cartea întreabă: se descurcă la fel de bine în Biblie cum se descurcă în magazinul de bricolaj?' },
+  { n: 'Alex', k: 'membru de aproape 40 de ani', f: 'Vechimea nu se află pe lista lui Pavel. Întrebarea este cum trăiește Alex acum.' },
+  { n: 'Juan', k: 'speră să ajungă cândva prezbiter', f: 'Diaconia nu este o treaptă spre prezbiteriat. Juan ar putea fi un diacon bun, dar nu din acest motiv.' },
+];
+---
+<section class="play mt" data-middletown>
+  <p class="eyebrow">Exercițiu · Middletown</p>
+  <h3>Pe cine ai face diacon?</h3>
+  <p class="hint">Ai cinci membri respectați ai unei biserici obișnuite. Pentru fiecare, alege un răspuns.</p>
+
+  <ul class="cards">
+    {people.map((p) => (
+      <li class="card" data-card>
+        <p class="who"><span class="name">{p.n}</span> {p.k}</p>
+        <div class="opts" role="group" aria-label={`E ${p.n} calificat?`}>
+          <button type="button" data-a="yes">Da</button>
+          <button type="button" data-a="wait">Încă nu știm</button>
+          <button type="button" data-a="no">Nu</button>
+        </div>
+        <p class="feedback" hidden data-f={p.f}></p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="end" hidden>
+    <p><strong>Ce măsoară Pavel?</strong> Nimic din ce știm despre ei nu-i califică și nici nu-i descalifică. Abilitățile, generozitatea și vechimea sunt lucruri bune. Măsura pentru un diacon rămâne însă viața lui, citită prin 1 Timotei 3:8-13. <em>Lui Dumnezeu Îi pasă mai mult de caracter decât de daruri.</em></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-middletown]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    const end = root.querySelector<HTMLElement>('.end')!;
+    const lead = { yes: 'Nu încă. ', no: 'Prea repede. ', wait: 'Exact. ' } as const;
+
+    cards.forEach((card) => {
+      const fb = card.querySelector<HTMLElement>('.feedback')!;
+      card.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          const a = b.dataset.a as keyof typeof lead;
+          card.querySelectorAll('button').forEach((x) => x.classList.toggle('picked', x === b));
+          fb.textContent = lead[a] + fb.dataset.f;
+          fb.className = 'feedback ' + (a === 'wait' ? 'ok' : 'no');
+          fb.hidden = false;
+          card.dataset.done = '1';
+          if (cards.every((c) => c.dataset.done)) end.hidden = false;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 0.9rem; }
+  .who { margin: 0 0 0.6rem; font-size: 0.98rem; line-height: 1.4; }
+  .name { font-family: var(--head); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin-right: 0.25rem; }
+  .opts { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 6px; }
+  .opts button {
+    min-height: 42px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .opts button.picked { border-color: var(--book-dark); background: var(--book-dark); color: #fff; }
+  .end { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper); font-size: 0.98rem; }
+  .end p { margin: 0; }
+</style>

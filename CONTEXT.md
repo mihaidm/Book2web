@@ -49,8 +49,8 @@ Nu e o protecție reală: oricine primește linkul poate vedea site-ul.
 13. **Seria**: site-ul are aspectul seriei 9Semne (vezi `docs/design.md`). Cartea despre **prezbiteri** (Jeramie Rinne) e carte-pereche: o folosim acum ca referință, iar mai târziu primește propriul companion pe aceeași structură. Arhitectura trebuie să permită mai multe cărți.
 14. **Textul cărților nu intră în repo.** EPUB-urile și textul extras rămân în afara git. În site intră doar rezumatele scrise de noi și citate scurte.
 
-### Problemă deschisă: Pages + repo privat
-Repo-ul `mihaidm/book2web` este **privat**. GitHub Pages dintr-un repo privat cere un cont plătit (GitHub Pro). Variante posibile: GitHub Pro, repo public (conține doar rezumatele noastre), sau Cloudflare Pages.
+15. **Repo public** (din decembrie 2026). Asta rezolvă problema cu Pages. Publicarea se face prin GitHub Action, la fiecare push pe branch-ul implicit.
+16. **Capitolul-pilot**: cap. 3, cu interacțiunile I-3a (Același rând), I-3b (Middletown), I-3c (Efeseni), quiz și întrebări de discuție. Așteaptă recenzia utilizatorului.
 12. **Tehnologie**: Astro, cu conținutul în fișiere Markdown. Interacțiunile sunt componente separate. Publicarea pe Pages se face printr-un GitHub Action.
 
 ## Arhitectură propusă
