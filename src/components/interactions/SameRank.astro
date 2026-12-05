@@ -6,7 +6,7 @@ type Level = 'main' | 'side' | 'none';
 
 const character = [
   { t: 'Vrednic de respect', d: '„cinstiți” (3:8)', e: '„fără prihană”, „vrednic de cinste” (3:2)' },
-  { t: 'Stăpân pe sine în ce privește vinul', d: '„nu băutori de mult vin” (3:8)', e: '„nu dedat la băutură” (3:3)' },
+  { t: 'Stăpân pe sine în ce privește vinul', d: '„nu băutori de mult vin” (3:8)', e: '„să nu fie bețiv” (3:3)' },
   { t: 'Nu iubește banii', d: '„nu doritori de câștig mârșav” (3:8)', e: '„nu iubitor de bani” (3:3)' },
   { t: 'Credincios în căsnicie', d: '„bărbați ai unei singure neveste” (3:12)', e: '„bărbatul unei singure neveste” (3:2)' },
   { t: 'Își conduce bine familia', d: '„să-și cârmuiască bine copiii și casele” (3:12)', e: '„să-și cârmuiască bine casa” (3:4-5)' },
@@ -24,7 +24,7 @@ const roles: { t: string; dl: Level; el: Level; d: string; e: string }[] = [
     t: 'Conducerea și supravegherea bisericii',
     el: 'main', dl: 'side',
     e: 'Păstoresc și supraveghează turma (F.A. 20:28; 1 Pet. 5:2). Membrii sunt chemați să-i asculte (Evr. 13:17).',
-    d: 'Conduc în aria lor de slujire („conduc prin slujire”), dar nu au autoritate peste toată biserica. Membrii îi imită, dar nu li se cere să-i asculte.',
+    d: 'Conduc în aria lor de slujire („conduc prin slujire”), dar nu au autoritate spirituală peste toată biserica. Membrii îi imită, dar nu li se cere să-i asculte.',
   },
   {
     t: 'Nevoile practice ale bisericii',
@@ -35,14 +35,20 @@ const roles: { t: string; dl: Level; el: Level; d: string; e: string }[] = [
   {
     t: 'Grija pentru cei săraci și vulnerabili',
     dl: 'main', el: 'side',
-    d: 'Văduvele din Fapte 6 și 2.000 de ani de lucrare de binefacere.',
-    e: 'Se pot ocupa de ea (într-o biserică din Irak, prezbiterii luau toate deciziile), dar asta le consumă timpul de la Cuvânt și rugăciune.',
+    d: 'Văduvele din Fapte 6 și secole de lucrare de binefacere.',
+    e: 'Se pot ocupa de ea. Într-o biserică din Irak (cap. 5), prezbiterii luau toate deciziile; era o lucrare importantă, dar le consuma timpul.',
   },
   {
-    t: 'Organizarea slujirii membrilor',
+    t: 'Coordonarea practică a lucrărilor',
     dl: 'main', el: 'side',
-    d: '„Facilitează lucrarea”: mobilizează voluntari, coordonează lucrări concrete.',
-    e: '„Conduc lucrarea”: stabilesc direcția, pe care diaconii o pun în aplicare, și îi echipează pe sfinți pentru lucrare (Efes. 4:12).',
+    d: '„Facilitează lucrarea”: mobilizează voluntari, coordonează lucrări concrete, pun în aplicare viziunea prezbiterilor.',
+    e: 'Nu coordonează ei înșiși lucrările practice. Ei conduc lucrarea și îi echipează pe sfinți (Efes. 4:12), iar diaconii o facilitează.',
+  },
+  {
+    t: 'Ocrotirea unității bisericii',
+    dl: 'main', el: 'side',
+    d: '„Absorb șocurile”: liniștesc tensiunile înainte să dezbine biserica (F.A. 6:1-6; cap. 2 și 4).',
+    e: 'În Fapte 6, apostolii adună biserica și propun soluția; cei șapte o pun în practică.',
   },
   {
     t: 'Sprijinirea lucrării prezbiterilor',
@@ -99,7 +105,7 @@ const aria = { main: 'principal', side: 'secundar', none: 'nu este rolul lui' };
   </div>
 
   <div class="verdict" hidden>
-    <p><strong>Același caracter, roluri diferite și complementare.</strong> Pavel le cere diaconilor aproape același caracter ca prezbiterilor. Diferența ține de rol. Doar pentru prezbiteri învățătura e o cerință, și doar ei au autoritate peste toată biserica. Diaconii pot și ei să învețe, iar în aria lor de slujire conduc. Sarcina lor principală sunt nevoile practice, grija pentru cei vulnerabili și organizarea slujirii, ca prezbiterii să rămână liberi pentru Cuvânt și rugăciune.</p>
+    <p><strong>Același caracter, roluri diferite și complementare.</strong> Pavel le cere diaconilor aproape același caracter ca prezbiterilor. Diferența ține de rol. Doar pentru prezbiteri învățătura e o cerință, și doar ei au autoritate spirituală peste toată biserica. Diaconii pot și ei să învețe, iar în aria lor de slujire conduc. Sarcinile lor principale sunt împlinirea nevoilor practice, ocrotirea unității bisericii și sprijinirea prezbiterilor, ca aceștia să rămână liberi pentru Cuvânt și rugăciune.</p>
     <p class="q">„Prezbiterii au nevoie de diaconi ca să slujească practic, iar diaconii au nevoie de prezbiteri ca să conducă spiritual.” <span>Mark Dever și Paul Alexander, citați în cap. 2</span></p>
   </div>
 

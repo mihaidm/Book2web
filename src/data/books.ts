@@ -33,7 +33,7 @@ export const books: Book[] = [
       { slug: '5', label: 'Capitolul 5', title: 'Beneficiile', question: 'Ce aduc bun diaconii?', available: true },
       { slug: '6', label: 'Capitolul 6', title: 'Frumusețea', question: 'Pe cine reflectă diaconii?', available: true },
       { slug: 'incheiere', label: 'Încheiere', title: 'Diaconii fac diferența', available: true },
-      { slug: 'anexa-2', label: 'Anexa 2', title: 'Întrebări pentru potențialii diaconi', available: true },
+      { slug: 'anexa-2', label: 'Anexa 2', title: 'Întrebări-model pentru potențialii diaconi', available: true },
     ],
   },
 ];
