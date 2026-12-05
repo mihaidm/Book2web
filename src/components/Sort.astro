@@ -6,7 +6,7 @@ interface Props {
   title: string;
   hint?: string;
   bins: { id: string; label: string; sub?: string }[];
-  items: { t: string; bin: string; why?: string }[];
+  items: { t: string; bin: string; why?: string; ok?: string }[];
 }
 const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.props;
 ---
@@ -18,8 +18,9 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
     <p class="count"></p>
     <p class="card"></p>
     <p class="msg" aria-live="polite"></p>
+    <button type="button" class="btn ghost next" hidden>Mai departe</button>
   </div>
-  <div class="bins" style={`grid-template-columns: repeat(${bins.length}, 1fr)`}>
+  <div class="bins" style={`grid-template-columns: repeat(${Math.min(bins.length, 3)}, 1fr)`}>
     {bins.map((b) => (
       <div class="bin" data-bin={b.id}>
         <button type="button" data-bin={b.id}>
@@ -38,13 +39,14 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-sort]').forEach((root) => {
-    const items: { t: string; bin: string; why?: string }[] = JSON.parse(root.dataset.items!);
+    const items: { t: string; bin: string; why?: string; ok?: string }[] = JSON.parse(root.dataset.items!);
     const card = root.querySelector<HTMLElement>('.card')!;
     const count = root.querySelector<HTMLElement>('.count')!;
     const msg = root.querySelector<HTMLElement>('.msg')!;
     const deck = root.querySelector<HTMLElement>('.deck')!;
     const end = root.querySelector<HTMLElement>('.end')!;
     const btns = [...root.querySelectorAll<HTMLButtonElement>('.bins button')];
+    const next = root.querySelector<HTMLButtonElement>('.next')!;
     let i = 0;
     let misses = 0;
     const show = () => {
@@ -74,7 +76,13 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
         li.textContent = it.t;
         root.querySelector(`.bin[data-bin="${it.bin}"] ul`)!.append(li);
         i++;
-        show();
+        if (it.ok) {
+          msg.textContent = `✓ ${it.ok}`;
+          msg.className = 'msg yes';
+          btns.forEach((x) => (x.disabled = true));
+          next.hidden = false;
+          next.focus();
+        } else show();
       } else {
         misses++;
         msg.textContent = it.why ? `Nu chiar. ${it.why}` : 'Nu chiar. Mai încearcă.';
@@ -82,6 +90,11 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
         card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       }
     }));
+    next.addEventListener('click', () => {
+      next.hidden = true;
+      btns.forEach((x) => (x.disabled = false));
+      show();
+    });
     root.querySelector('.again')!.addEventListener('click', reset);
     reset();
   });
@@ -104,6 +117,8 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
   @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .msg { margin: 0 0 0.4rem; font-size: 0.9rem; min-height: 1.2em; }
   .msg.no { color: var(--no); }
+  .msg.yes { color: var(--ok); }
+  .next { margin: 0 0 0.6rem; }
   .bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .bins button {
     width: 100%;
@@ -119,7 +134,7 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
   .l { display: block; font-family: var(--head); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .s { display: block; font-size: 0.75rem; color: var(--muted); }
   .bins ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 4px; }
-  .bins li { font-size: 0.78rem; line-height: 1.3; padding: 0.35rem 0.45rem; background: var(--ok-bg); color: var(--ok); border-radius: 6px; }
+  .bins :global(li) { font-size: 0.78rem; line-height: 1.3; padding: 0.35rem 0.45rem; background: var(--ok-bg); color: var(--ok); border-radius: 6px; }
   .end { margin-top: 1rem; }
   .end :global(p) { margin: 0.4rem 0; }
 </style>
