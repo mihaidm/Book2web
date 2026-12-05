@@ -1,0 +1,201 @@
+import Recall from '../../components/Recall.astro';
+import Predict from '../../components/Predict.astro';
+import Contrast from '../../components/Contrast.astro';
+import Cloze from '../../components/Cloze.astro';
+import Match from '../../components/Match.astro';
+import Reflect from '../../components/Reflect.astro';
+import CrossRef from '../../components/CrossRef.astro';
+import Quiz from '../../components/Quiz.astro';
+import Discussion from '../../components/Discussion.astro';
+
+<div class="summary">
+  <p class="eyebrow">Capitolul în 30 de secunde</p>
+  <p>Prezbiterii au primit de la Dumnezeu autoritatea de a conduce biserica, iar membrii sunt chemați să-i cinstească și să li se supună. Prezbiterii pândesc două pericole: să se ascundă de responsabilitate, ca Saul între bagaje, sau să stăpânească, ca Saul cu sulița. Isus a redefinit autoritatea ca slujire smerită. Autorul propune șase obiceiuri care ajută o biserică să trăiască astfel. Iar prezbiterul nu uită niciodată că e și el o oaie.</p>
+</div>
+
+<Recall
+  from="Din capitolele anterioare"
+  cards={[
+    { tag: 'Cap. 4', q: 'Ce face un prezbiter când o oaie „mușcă”, adică îl critică dur chiar pe el?', a: 'Cere ajutorul altor prezbiteri, își păzește inima de mânie și indiferență și ascultă atent.' },
+    { tag: 'Cap. 1', q: 'Ce trăsături din listă privesc felul în care prezbiterul se poartă cu oamenii?', a: 'Printre altele, să fie „blând, nu gâlcevitor” (1 Tim. 3:3) și „nu încăpățânat, nici mânios” (Tit 1:7).' },
+    { tag: 'Cap. 3', q: 'De ce trebuie prezbiterii să-și formeze înlocuitori?', a: 'Ca lucrarea de predicare să continue: „ce ai auzit de la mine… încredințează la oameni de încredere” (2 Tim. 2:2).' },
+  ]}
+/>
+
+## Prezbiteri paralizați
+
+Un păstor asociat i-a povestit autorului situația din biserica lui. El și păstorul senior nu mai erau de acord asupra unor lucruri importante, inclusiv de teologie și de abordarea lucrării. Diferențele se vedeau acum în predici și se revărsau în congregație, iar biserica începea să se fractureze.
+
+<Predict
+  question="Biserica avea prezbiteri. Ce făceau ei pentru a rezolva conflictul?"
+  options={[
+    'L-au rezolvat repede, de partea păstorului senior',
+    'Trimiteau semnale confuze și păreau paralizați',
+    'Au cerut congregației să voteze',
+  ]}
+  answer={1}
+>
+  <p>„Asta-i partea frustrantă: ei nu știu ce să facă.” Uneori spuneau că vor ca păstorul asociat să rămână. Alteori păreau să creadă că diferențele sunt prea mari.</p>
+  <p>Autorul are compasiune pentru ei. Probabil erau oameni buni, prinși într-o dispută explozivă între doi păstori pe care voiau să-i cinstească pe amândoi. Dar tocmai de asta aveau nevoie păstorii și biserica: de **prezbiteri dornici să se implice într-o situație complicată și să preia conducerea**.</p>
+</Predict>
+
+## „Cine zice asta?”
+
+Pare evident că prezbiterii conduc. Dar evidentul se pierde ușor din vedere când lucrurile o iau razna. Autorul aude trei voci care pun la îndoială conducerea prezbiterilor:
+
+- **Prezbiterul însuși:** „Nu am studii teologice. Nu sunt instruit în conducerea bisericii. Nu mai am timp. Nu sunt decât un banal membru în comitet.”
+- **Membrul care cârtește** când prezbiterii iau o direcție care nu-i place: „Cine se crede el? Am fost în același grup de studiu biblic zece ani. Nu e cu nimic mai bun decât mine.”
+- **Cultura din jur:** în Occident, oamenii privesc liderii cu suspiciune. Autoritatea s-a mutat de la instituții la intuiții, și fiecare a devenit propriul său suveran. Cine e un prezbiter să-i spună cuiva cum să trăiască?
+
+## Autorizați să conducă
+
+Toate cele trei nume ale slujbei (vezi introducerea și capitolul 2) conțin ideea de autoritate:
+
+- **Prezbiter:** înțelepciune și experiență. La el mergi după sfat, iar când vorbește, oamenii ascultă.
+- **Păstor:** e responsabil de turmă și o conduce dintr-un loc în altul.
+- **Priveghetor:** veghează asupra unor oameni sau lucruri.
+
+Iar pasajele deja studiate presupun toate același lucru: prezbiterii conduc, iar membrii cinstesc această conducere și i se supun.
+
+<blockquote>
+  „Prezbiterii care cârmuiesc bine, să fie învredniciți de îndoită cinste…”
+  <cite>1 Timotei 5:17</cite>
+</blockquote>
+
+<blockquote>
+  „Ascultați de mai marii voștri, și fiți-le supuși, căci ei priveghează asupra sufletelor voastre, ca unii care au să dea socoteală de ele.”
+  <cite>Evrei 13:17</cite>
+</blockquote>
+
+Vezi și 1 Timotei 3:5 și 1 Tesaloniceni 5:12-13. Pe scurt: **prezbiterii conduc, gestionează, mustră și veghează. Membrii îi recunosc, îi prețuiesc și ascultă de ei.** Bisericile se organizează diferit: congregațional, ca a autorului, prezbiterian sau anglican. Dar toate ar trebui să fie de acord că Dumnezeu le-a delegat prezbiterilor o măsură de autoritate în congregațiile locale.
+
+## Cei doi Saul
+
+Regele Saul ilustrează, în două momente din viața lui, cele două ispite ale prezbiterului.
+
+<Contrast
+  eyebrow="Două ispite"
+  title="Saul între bagaje sau Saul cu sulița?"
+  hint="Citește coloana din stânga, apoi atinge căsuța din dreapta."
+  left="Saul între bagaje"
+  right="Saul cu sulița"
+  rows={[
+    { topic: 'Momentul', a: 'Începutul domniei. Dumnezeu l-a ales și l-a uns prin Samuel, dar la prezentarea în fața poporului Saul s-a ascuns. „Iată că este ascuns între vase” (1 Sam. 10:22).', b: 'Mai târziu în domnie. Mânat de o frică geloasă că David i-ar putea lua coroana, Saul aruncă sulița spre el (1 Sam. 18:9-11).' },
+    { topic: 'Ispita', a: 'Pasivitatea: prezbiterul care se simte depășit și nu preia conducerea.', b: 'Tirania: prezbiterul care stăpânește în loc să slujească.' },
+    { topic: 'Din experiența autorului', a: 'Prezbiterii paralizați din povestea de la începutul capitolului.', b: 'Un tânăr care voia să slujească într-o biserică mică s-a izbit de un prezbiter fondator, unul dintre „boșii” adunării, care nu era fan al schimbărilor. Tânărul a plecat în tăcere, rănit și dezamăgit.' },
+    { topic: 'Antidotul', a: 'Ieși de după bagaje și ia-ți locul în cabina pilotului. Nu trebuie să ai toate răspunsurile. Dar Isus te-a trimis să-I călăuzești turma.', b: 'Conducerea pe care a definit-o Isus: slujire smerită și jertfitoare. Despre ea e restul capitolului.' },
+  ]}
+>
+  <p>Autorul își amintește și de prezbiterii laici curajoși din biserica lui. John a condus revizuirea constituției, după o dezbinare dureroasă, iar adunarea a votat-o unanim. Tim a rezolvat cu răbdare și calm, în întâlniri tensionate, conflicte dintre membri. Matt a adus unitate explicând clar nevoia de a extinde clădirea. Rick și Clay au condus căutarea unui păstor asociat. Eric i-a provocat neobosit pe prezbiteri să fie păstori pentru membri. Bill își folosește timpul liber și expertiza ca să-l ajute pe autor să păstorească personalul bisericii. „Autoritatea folosită de bărbați evlavioși și iubitori aduce viață, unitate și rodnicie în bisericile locale.”</p>
+</Contrast>
+
+Un singur episod de felul celui cu sulița poate face pe cineva sceptic față de expresii ca „autoritate pastorală” sau „supraveghere spirituală”. Nu sunt oare cuvintele pe care le folosesc liderii sectelor ca să-și țină oamenii sub control?
+
+## Isus redefinește autoritatea
+
+Isus și apostolii au împărtășit această îngrijorare. Ei nu doar i-au autorizat pe prezbiteri să conducă, ci au și redefinit conducerea ca slujire smerită și jertfitoare. În aceeași propoziție în care le cere prezbiterilor să păstorească și să privegheze, Petru adaugă: „Nu ca și cum ați stăpâni peste cei ce v-au căzut la împărțeală, ci făcându-vă pilde turmei” (1 Petru 5:3). Poate că își amintea ce îi învățase Isus. Cuvântul grecesc tradus „a stăpâni” e același în ambele pasaje:
+
+<Cloze
+  title="Între voi să nu fie așa"
+  text="Știți că domnitorii Neamurilor domnesc peste ele, și mai marii lor le poruncesc cu [[stăpânire]]. Între voi să nu fie așa. Ci oricare va vrea să fie [[mare]] între voi, să fie [[slujitorul]] vostru; și oricare va vrea să fie cel dintâi între voi, să vă fie [[rob]]. Pentru că nici Fiul omului n-a venit să I se slujească, ci El să slujească și să-Și dea [[viața]] ca răscumpărare pentru mulți."
+  cite="Matei 20:25-28"
+  extra={['conducătorul', 'putere', 'cinstea']}
+/>
+
+La Cina cea de Taină, Isus le-a spălat picioarele ucenicilor și le-a spus: „V-am dat o pildă, ca și voi să faceți cum am făcut Eu” (Ioan 13:15). În acea seară, S-a încins și a spălat cu mâinile Lui murdăria de pe picioarele lor. A doua zi, aceleași mâini au fost țintuite pe cruce, ca să spele păcatul din sufletele lor. **Cei iertați la piciorul crucii privesc conducerea și măreția într-un fel complet schimbat, care scandalizează lumea.**
+
+## Șase obiceiuri pentru o conducere smerită
+
+Pericolul abuzului nu poate fi eliminat complet. Mândria pândește la ușa inimii, iar fiecare prezbiter trebuie să-și răstignească zilnic eul, prin puterea Duhului Sfânt. Dar o biserică își poate organiza viața așa încât conducerea slujitoare să pară normală, iar stăpânirea să iasă în evidență ca nepotrivită. Autorul propune șase obiceiuri.
+
+<Match
+  eyebrow="Exercițiu · Șase obiceiuri"
+  title="Ce aduce fiecare obicei?"
+  hint="Atinge un obicei din stânga, apoi ce spune autorul despre el."
+  pairs={[
+    { id: 's', left: 'Alege prezbiteri smeriți', right: 'Smerenia, smerenia, smerenia', sub: 'bărbați care vorbesc deschis, dar se supun cu bucurie echipei' },
+    { id: 'd', left: 'Deleagă către diaconi', right: 'Autoritatea se lărgește în congregație', sub: 'și prezbiterii rămân liberi să predice, să se roage și să păstorească' },
+    { id: 'c', left: 'Continuă să dai socoteală', right: 'Nimeni nu e scutit pentru că e prezbiter', sub: '„să nu faci nimic cu părtinire” (1 Tim. 5:21)' },
+    { id: 'w', left: 'Onorează Cuvântul', right: 'Pun în aplicare, nu fac legi', sub: 'doar Biblia are autoritate absolută în biserică' },
+    { id: 'm', left: 'Multiplică-te', right: 'E greu să acumulezi putere când o dai mai departe', sub: 'formarea succesorilor păstrează smerenia' },
+    { id: 'g', left: 'Încrede-te în congregație', right: 'Deciziile majore ajung înaintea bisericii', sub: 'prezbiterii comunică mai mult și se roagă mai mult' },
+  ]}
+  order={['w', 'g', 's', 'm', 'c', 'd']}
+>
+  <p>Fiecare obicei, pe scurt:</p>
+  <ol>
+    <li><strong>Alege prezbiteri smeriți.</strong> E cel mai simplu și mai eficient lucru. Un păstor spunea că cea mai importantă trăsătură a unui lider e smerenia, a doua tot smerenia, iar a treia o poți ghici. Caută bărbați cu o istorie de slujire fermă, dar cu mână blândă. Pe cel dominator și încăpățânat nu-l face prezbiter, oricâte talente ar avea: „Să nu-ți pui mâinile peste nimeni cu grabă” (1 Tim. 5:22).</li>
+    <li><strong>Deleagă către diaconi</strong> ospitalitatea, creșa, întreținerea clădirilor, contabilitatea, facerea de bine, echipamentele. Prezbiterii rămân responsabili în ultimă instanță, dar delegarea comunică o încredere smerită și îi eliberează pentru Cuvânt, rugăciune și păstorire, ca în Fapte 6.</li>
+    <li><strong>Continuă să dai socoteală.</strong> Pavel cere ca prezbiterii să fie prețuiți (1 Tim. 5:17-18), dar și ca cei care păcătuiesc să fie mustrați înaintea tuturor, pe baza a doi sau trei martori (1 Tim. 5:19-20).</li>
+    <li><strong>Onorează Cuvântul.</strong> Prezbiterul se pune el însuși sub autoritatea Bibliei, în învățătură, în închinare și în lucrare. Așa le amintește tuturor că autoritatea lui e limitată. „Când prezbiterii înalță Biblia, simultan ei se smeresc pe ei înșiși.”</li>
+    <li><strong>Multiplică-te.</strong> Formarea înlocuitorilor (capitolul 3) asigură viitorul conducerii și îi ține pe prezbiteri smeriți.</li>
+    <li><strong>Încrede-te în congregație.</strong> Autorul e congregaționalist, dar spune că nu scrie cartea ca să argumenteze pentru asta. Totuși, observă că autoritatea finală a congregației în anumite decizii e cea mai bună protecție structurală împotriva tiraniei prezbiterilor. Procesul e mai lent și nu duce mereu unde ar vrea el, dar a ajuns să-l aprecieze.</li>
+  </ol>
+</Match>
+
+<CrossRef book="diaconii" chapter="2">
+  <p>Cartea despre diaconi arată, în capitolul 2, ce s-a întâmplat în Fapte 6. Apostolii au delegat problema văduvelor nu pentru că era mică, ci tocmai pentru că era importantă: amenința unitatea bisericii.</p>
+</CrossRef>
+
+## Păstori și oi
+
+Autorul insistă față de colegii lui prezbiteri: „de dragul bisericii, de dragul Evangheliei și pentru gloria lui Dumnezeu, conduceți congregațiile voastre!” Prezbiterii pasivi lasă problemele să crească.
+
+Dar adaugă un adevăr complementar: **și voi sunteți oi.** E marele paradox al fiecărui prezbiter. E în același timp păstor și oaie, lider al ucenicilor lui Isus și ucenic al Lui, priveghetor al bisericii locale și parte dependentă din ea. E un om păcătos, mântuit prin har, care merge după Bunul Păstor. Și dintr-o dată Isus se întoarce spre el, îi pune toiagul în mână și îi spune: „Paște mielușeii Mei!” (Ioan 21:15).
+
+<Reflect
+  id="p-cap5-paradox"
+  book="prezbiterii"
+  question="Cum rezolvă un prezbiter tensiunea dintre a fi păstor și a fi oaie?"
+>
+  <p>Răspunsul autorului: **nu o rezolvă, doar o recunoaște.** Răspunde chemării de a păstori și își declară în același timp dependența totală de Domnul. Spune: „Haideți să mergem pe această cale!”, și strigă împreună cu ceilalți: „Doamne, călăuzește-ne!” Își ațintește privirea la Isus și, prin harul Lui, conduce fără să stăpânească.</p>
+</Reflect>
+
+Capitolul 6 duce paradoxul mai departe. Pentru că prezbiterii sunt și ei oi, Dumnezeu nu lasă păstorirea unei biserici pe umerii unui singur om.
+
+<Quiz
+  id="p-cap5"
+  book="prezbiterii"
+  questions={[
+    {
+      q: 'Ce le lipsea bisericii din povestea de deschidere?',
+      options: ['Un păstor mai bun la predicare', 'Prezbiteri dispuși să se implice și să preia conducerea', 'O constituție mai clară', 'Un mediator din altă biserică'],
+      answer: 1,
+      why: 'Prezbiterii erau probabil oameni buni, dar paralizați. Tocmai de asta aveau nevoie păstorii și biserica: de prezbiteri care să preia conducerea.'
+    },
+    {
+      q: 'Ce ilustrează Saul ascuns „între vase” (1 Sam. 10:22)?',
+      options: ['Smerenia potrivită a unui lider', 'Pasivitatea prezbiterului care nu preia conducerea', 'Tirania prezbiterului', 'Frica de oameni a membrilor'],
+      answer: 1,
+      why: 'Autorul îndeamnă: „Frate prezbiter, nu te ascunde când biserica are nevoie de conducători.”'
+    },
+    {
+      q: 'Ce legătură observă autorul între 1 Petru 5:3 și Matei 20:25?',
+      options: ['Amândouă vorbesc despre diaconi', 'Folosesc același cuvânt grecesc pentru „a stăpâni”', 'Sunt scrise de același autor', 'Amândouă interzic orice autoritate în biserică'],
+      answer: 1,
+      why: 'Petru și-a amintit, probabil, ce îi învățase Isus: „Între voi să nu fie așa.”'
+    },
+    {
+      q: 'Ce înseamnă că prezbiterii „pun în aplicare, nu fac legi”?',
+      options: ['Că nu au nicio autoritate', 'Că ei aplică doar regulile votate de congregație', 'Că autoritatea lor depinde de cât de fideli sunt Cuvântului lui Isus', 'Că predicarea nu e treaba lor'],
+      answer: 2,
+      why: 'Prezbiterii au autoritate doar în măsura în care predică, ascultă și pun în aplicare Cuvântul lui Isus. Doar Biblia are autoritate absolută.'
+    },
+    {
+      q: 'Cum rezolvă prezbiterul tensiunea de a fi în același timp păstor și oaie?',
+      options: ['Lasă păstorirea pe seama păstorului plătit', 'Nu o rezolvă, ci o recunoaște și depinde de Domnul', 'Se concentrează pe conducere și lasă smerenia pentru mai târziu', 'Se retrage din conducere'],
+      answer: 1,
+      why: '„Haideți să mergem pe această cale!” și, în același timp, „Doamne, călăuzește-ne!”'
+    }
+  ]}
+/>
+
+<Discussion>
+  <ol>
+    <li>Care dintre cele trei voci care pun la îndoială conducerea prezbiterilor (a prezbiterului, a membrului, a culturii) se aude cel mai tare în jurul nostru?</li>
+    <li>Membrii sunt chemați să-i cinstească pe prezbiteri și să li se supună (Evrei 13:17). Ce ne face greu acest lucru? Ce ne-ar ajuta?</li>
+    <li>Saul între bagaje sau Saul cu sulița: spre care ispită credeți că sunt mai înclinați liderii din biserica noastră? Dar noi, în rolurile pe care le avem?</li>
+    <li>Isus a spălat picioarele ucenicilor. Cum arată conducerea slujitoare în lucrurile mărunte din viața bisericii?</li>
+    <li>Care dintre cele șase obiceiuri e cel mai prezent în biserica noastră? Care lipsește cel mai mult?</li>
+  </ol>
+</Discussion>
