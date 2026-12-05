@@ -26,8 +26,8 @@ export const books: Book[] = [
     theme: { book: '#6A79BA', bookDark: '#373C64', ink: '#1E2140' },
     chapters: [
       { slug: 'introducere', label: 'Introducere', title: '„În slujba ta”', available: false },
-      { slug: '1', label: 'Capitolul 1', title: 'Preistoria și greșelile', question: 'Cum au fost diaconii în trecut?', available: false },
-      { slug: '2', label: 'Capitolul 2', title: 'Modelul', question: 'Cum au apărut diaconii?', available: false },
+      { slug: '1', label: 'Capitolul 1', title: 'Preistoria și greșelile', question: 'Cum au fost diaconii în trecut?', available: true },
+      { slug: '2', label: 'Capitolul 2', title: 'Modelul', question: 'Cum au apărut diaconii?', available: true },
       { slug: '3', label: 'Capitolul 3', title: 'Lucrurile elementare', question: 'Ce trebuie să fie diaconii?', available: true },
       { slug: '4', label: 'Capitolul 4', title: 'Detaliile', question: 'Ce trebuie să facă diaconii?', available: false },
       { slug: '5', label: 'Capitolul 5', title: 'Beneficiile', question: 'Ce aduc bun diaconii?', available: false },

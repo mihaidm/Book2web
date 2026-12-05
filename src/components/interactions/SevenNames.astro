@@ -1,0 +1,77 @@
+---
+// I-2a: cele șapte nume din Fapte 6:5. Ce au în comun?
+const names = ['Ștefan', 'Filip', 'Prohor', 'Nicanor', 'Timon', 'Parmena', 'Nicolae'];
+const options = [
+  { t: 'Toți erau apostoli', ok: false },
+  { t: 'Toți erau din Ierusalim', ok: false },
+  { t: 'Toate sunt nume grecești', ok: true },
+  { t: 'Toți fuseseră preoți', ok: false },
+];
+---
+<section class="play names" data-seven>
+  <p class="eyebrow">Exercițiu · Cele șapte nume</p>
+  <h3>Ce au în comun?</h3>
+  <p class="hint">Biserica din Ierusalim, majoritar evreiască, i-a ales pe acești șapte bărbați (Fapte 6:5). De ce s-a obosit Luca să le scrie numele?</p>
+
+  <ul class="list">
+    {names.map((n, i) => <li style={`--d:${i * 70}ms`}>{n}{n === 'Nicolae' && <small>prozelit din Antiohia</small>}</li>)}
+  </ul>
+
+  <div class="opts">
+    {options.map((o) => <button type="button" data-ok={o.ok ? '1' : ''}>{o.t}</button>)}
+  </div>
+  <p class="feedback" hidden></p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-seven]').forEach((root) => {
+    const fb = root.querySelector<HTMLElement>('.feedback')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.opts button')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.ok) {
+        btns.forEach((x) => { x.disabled = true; x.classList.toggle('right', x === b); });
+        root.classList.add('revealed');
+        fb.className = 'feedback ok';
+        fb.innerHTML = 'Cel mai probabil, da: toate sunt nume grecești. Tocmai grupul care simțise nedreptatea, eleniștii, primește glas și responsabilitate în numele întregii biserici. Evreii din biserică și-au încredințat <em>propriile</em> văduve în grija acestor frați dintr-o cultură greacă, nefamiliară lor. Nu a fost corectitudine politică, ci „întâietatea” dată altora în cinste (Rom. 12:10).';
+      } else {
+        b.classList.add('wrong');
+        b.disabled = true;
+        fb.className = 'feedback no';
+        fb.textContent = 'Nu. Uită-te la sunetul numelor.';
+      }
+      fb.hidden = false;
+    }));
+  });
+</script>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 8px; }
+  .list li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--paper);
+    font-family: var(--head);
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    transition: background 0.4s var(--d) var(--ease), color 0.4s var(--d);
+  }
+  .list small { font-family: var(--body); font-size: 0.75rem; color: var(--muted); margin-left: 0.35rem; }
+  .revealed .list li { background: var(--book-dark); color: #fff; }
+  .revealed .list small { color: #cfd3ee; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .opts button {
+    min-height: 48px;
+    padding: 0.45rem 0.6rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .opts button.right { border-color: var(--ok); background: var(--ok-bg); }
+  .opts button.wrong { border-color: var(--no); background: var(--no-bg); }
+  .opts button:disabled { cursor: default; }
+</style>

@@ -1,0 +1,101 @@
+---
+// Joc de ordonare: atinge pașii în ordinea corectă.
+interface Props { eyebrow: string; title: string; hint: string; steps: string[]; order: number[] }
+const { eyebrow, title, hint, steps, order } = Astro.props;
+---
+<section class="play seq" data-sequence data-total={steps.length}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  <p class="hint">{hint}</p>
+  <ol class="done" aria-label="Ordinea ta"></ol>
+  <div class="pool">
+    {order.map((i) => <button type="button" data-i={i}>{steps[i]}</button>)}
+  </div>
+  <p class="status" aria-live="polite"></p>
+  <div class="end" hidden><slot /></div>
+  <button class="btn ghost again" type="button" hidden>Reia</button>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sequence]').forEach((root) => {
+    const total = Number(root.dataset.total);
+    const done = root.querySelector<HTMLElement>('.done')!;
+    const pool = root.querySelector<HTMLElement>('.pool')!;
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    const again = root.querySelector<HTMLButtonElement>('.again')!;
+    const btns = [...pool.querySelectorAll<HTMLButtonElement>('button')];
+    let next = 0;
+
+    btns.forEach((b) => b.addEventListener('click', () => {
+      if (Number(b.dataset.i) === next) {
+        const li = document.createElement('li');
+        li.textContent = b.textContent;
+        done.appendChild(li);
+        b.hidden = true;
+        next++;
+        status.textContent = next < total ? `Corect. Pasul ${next + 1}?` : '';
+        if (next === total) { end.hidden = false; again.hidden = false; }
+      } else {
+        b.classList.add('bad');
+        setTimeout(() => b.classList.remove('bad'), 450);
+        status.textContent = 'Nu acesta urmează. Mai încearcă.';
+      }
+    }));
+    again.addEventListener('click', () => {
+      done.innerHTML = '';
+      btns.forEach((b) => (b.hidden = false));
+      next = 0;
+      status.textContent = '';
+      end.hidden = again.hidden = true;
+    });
+  });
+</script>
+
+<style>
+  .done { margin: 0 0 0.6rem; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; }
+  .done :global(li) {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 0.95rem;
+    animation: pop 0.3s var(--ease);
+  }
+  .done :global(li)::before {
+    content: counter(s);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ok);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font: 600 0.8rem var(--head);
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } }
+  .pool { display: grid; gap: 6px; }
+  .pool button {
+    min-height: 46px;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    border: 1.5px dashed var(--book);
+    background: var(--paper);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pool button.bad { animation: shake 0.4s; border-color: var(--no); border-style: solid; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .status { min-height: 1.4em; font-size: 0.9rem; color: var(--muted); margin: 0.6rem 0 0; }
+  .end { margin-top: 0.4rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper); font-size: 0.98rem; }
+  .end :global(p) { margin: 0; }
+  .again { margin-top: 0.8rem; }
+</style>

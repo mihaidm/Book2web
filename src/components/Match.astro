@@ -1,0 +1,112 @@
+---
+// Joc generic de potrivire: atinge un element din stânga, apoi perechea lui din dreapta.
+export interface Pair { id: string; left: string; right: string; sub?: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  hint: string;
+  pairs: Pair[];
+  order: string[]; // ordinea coloanei din dreapta
+}
+const { eyebrow, title, hint, pairs, order } = Astro.props;
+const right = order.map((id) => pairs.find((p) => p.id === id)!);
+---
+<section class="play match" data-match>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  <p class="hint">{hint}</p>
+
+  <div class="cols">
+    <ul>
+      {pairs.map((p) => <li><button type="button" data-l={p.id}>{p.left}</button></li>)}
+    </ul>
+    <ul>
+      {right.map((p) => (
+        <li><button type="button" data-r={p.id}><span class="ref">{p.right}</span>{p.sub && <span class="h">{p.sub}</span>}</button></li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="status" aria-live="polite"></p>
+  <div class="end" hidden><slot /></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-match]').forEach((root) => {
+    const L = [...root.querySelectorAll<HTMLButtonElement>('[data-l]')];
+    const R = [...root.querySelectorAll<HTMLButtonElement>('[data-r]')];
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    let sel: HTMLButtonElement | null = null;
+    let n = 0;
+
+    L.forEach((b) => b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      sel = b;
+      L.forEach((x) => x.classList.toggle('sel', x === b));
+      status.textContent = 'Acum alege perechea din dreapta.';
+    }));
+
+    R.forEach((b) => b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      if (!sel) { status.textContent = 'Alege întâi un element din stânga.'; return; }
+      if (sel.dataset.l === b.dataset.r) {
+        n++;
+        sel.classList.remove('sel');
+        sel.classList.add('ok');
+        b.classList.add('ok');
+        sel.dataset.n = b.dataset.n = String(n);
+        sel = null;
+        status.textContent = n < L.length ? `Corect. ${n} din ${L.length}.` : '';
+        if (n === L.length) end.hidden = false;
+      } else {
+        b.classList.add('bad');
+        setTimeout(() => b.classList.remove('bad'), 450);
+        status.textContent = 'Nu chiar. Mai încearcă.';
+      }
+    }));
+  });
+</script>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+  button {
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.45rem 0.6rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font: inherit;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ref { display: block; }
+  .h { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  button.sel { border-color: var(--book-dark); background: #fff; box-shadow: 0 0 0 2px var(--book-dark) inset; }
+  button.ok { border-color: var(--ok); background: var(--ok-bg); cursor: default; }
+  button.ok::after {
+    content: attr(data-n);
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ok);
+    color: #fff;
+    font: 600 0.72rem/20px var(--head);
+    text-align: center;
+  }
+  button.bad { animation: shake 0.4s; border-color: var(--no); }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .status { min-height: 1.4em; font-size: 0.9rem; color: var(--muted); margin: 0.7rem 0 0; }
+  .end { margin-top: 0.6rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper); font-size: 0.98rem; }
+  .end :global(p) { margin: 0; }
+</style>

@@ -51,7 +51,7 @@ Nu e o protecție reală: oricine primește linkul poate vedea site-ul.
 
 15. **Repo public** (din decembrie 2026). Asta rezolvă problema cu Pages. Publicarea se face prin GitHub Action, la fiecare push pe branch-ul implicit.
 17. **Regula de conținut**: nu includem nimic ce nu e în carte sau în Biblie. Site-ul nu e un studiu exhaustiv al temei. Se limitează la ce spune cartea. Întrebările de discuție și quiz-urile sunt formulate de noi, dar trebuie să se sprijine doar pe carte și pe textul biblic.
-16. **Capitolul-pilot**: cap. 3, cu interacțiunile I-3a (Același rând), I-3b (Middletown), I-3c (Efeseni), quiz și întrebări de discuție. Așteaptă recenzia utilizatorului.
+16. **Capitole gata pentru recenzie**: 1, 2, 3. Fiecare are rezumat de 30 de secunde, recenzie, exerciții, quiz și întrebări de discuție.
 12. **Tehnologie**: Astro, cu conținutul în fișiere Markdown. Interacțiunile sunt componente separate. Publicarea pe Pages se face printr-un GitHub Action.
 
 ## Arhitectură propusă
