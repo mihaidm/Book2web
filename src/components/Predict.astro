@@ -1,0 +1,63 @@
+---
+// Predicție înainte de dezvăluire (efectul pre-testării): cititorul ghicește, apoi află ce s-a întâmplat.
+// Orice alegere dezvăluie răspunsul; nu se „pierde”, contează încercarea.
+interface Props { eyebrow?: string; question: string; options: string[]; answer: number }
+const { eyebrow = 'Ghicește întâi', question, options, answer } = Astro.props;
+---
+<section class="play predict" data-predict data-answer={answer}>
+  <p class="eyebrow">{eyebrow}</p>
+  <p class="qq">{question}</p>
+  <div class="opts">
+    {options.map((o, i) => <button type="button" data-i={i}>{o}</button>)}
+  </div>
+  <div class="reveal" hidden>
+    <p class="verdict"></p>
+    <slot />
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-predict]').forEach((root) => {
+    const right = Number(root.dataset.answer);
+    const reveal = root.querySelector<HTMLElement>('.reveal')!;
+    const verdict = root.querySelector<HTMLElement>('.verdict')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.opts button')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i);
+      btns.forEach((x, j) => {
+        x.disabled = true;
+        x.classList.toggle('picked', x === b);
+        x.classList.toggle('right', j === right);
+      });
+      verdict.textContent = i === right ? 'Ai ghicit. Iată povestea:' : 'Nu chiar. Iată ce s-a întâmplat:';
+      reveal.hidden = false;
+      requestAnimationFrame(() => reveal.classList.add('in'));
+    }));
+  });
+</script>
+
+<style>
+  .qq { font-family: var(--head); font-size: 1.25rem; line-height: 1.3; color: var(--ink); margin: 0.2rem 0 0.9rem; }
+  .opts { display: grid; gap: 6px; }
+  .opts button {
+    min-height: 46px;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .opts button:disabled { cursor: default; opacity: 0.55; }
+  .opts button.picked { opacity: 1; border-color: var(--book-dark); }
+  .opts button.right { opacity: 1; border-color: var(--ok); background: var(--ok-bg); }
+  .reveal { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); opacity: 0; transform: translateY(6px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .verdict { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--book); margin: 0 0 0.4rem; }
+  .reveal :global(p) { margin: 0.4rem 0; }
+  .reveal :global(blockquote) { margin: 0.8rem 0; }
+</style>

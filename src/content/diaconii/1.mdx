@@ -1,4 +1,5 @@
-import Timeline from '../../components/Timeline.astro';
+import Predict from '../../components/Predict.astro';
+import DeaconThroughTime from '../../components/interactions/DeaconThroughTime.astro';
 import Match from '../../components/Match.astro';
 import Quiz from '../../components/Quiz.astro';
 import Discussion from '../../components/Discussion.astro';
@@ -10,60 +11,49 @@ import Discussion from '../../components/Discussion.astro';
 
 ## Diaconii pe care naziștii nu-i voiau
 
-Capitolul începe în Olanda ocupată de Germania. În 1940, diaconii din Biserica Reformată Olandeză s-au mobilizat să-i ajute pe cei asupriți politic: le dădeau hrană și refugii secrete. Germanii au decretat desființarea slujirii de diacon. Sinodul General a răspuns pe 17 iulie 1941:
+Capitolul începe în Olanda ocupată de Germania. În 1940, diaconii din Biserica Reformată Olandeză s-au mobilizat să-i ajute pe cei asupriți politic: le dădeau hrană și refugii secrete. Germanii și-au dat seama ce se petrece și au decretat ca slujirea de diacon să fie eliminată.
 
-<blockquote>
-  „Oricine se atinge de diakonia, se atinge de închinare!”
-</blockquote>
+<Predict
+  question="Ce crezi că a urmat?"
+  options={[
+    'Biserica a renunțat la diaconi până la sfârșitul războiului',
+    'Diaconii au continuat în ascuns, fără numele de diacon',
+    'Sinodul a refuzat, iar germanii au dat înapoi',
+  ]}
+  answer={2}
+>
+  <p>Sinodul General, întrunit pe 17 iulie 1941, a răspuns:</p>
+  <blockquote>„Oricine se atinge de diakonia, se atinge de închinare!”</blockquote>
+  <p>Germanii au trebuit să renunțe.</p>
+</Predict>
 
-Germanii au trebuit să renunțe. Majoritatea poveștilor cu diaconi sunt mai puțin răsunătoare, spune autorul, dar rareori mai puțin frumoase. Iar istoria creștinismului nu e un subiect plictisitor: dacă ești ucenic al lui Isus, e un album de familie.
+Majoritatea poveștilor cu diaconi sunt mai puțin răsunătoare, spune autorul, dar rareori mai puțin frumoase. Iar istoria creștinismului nu e un subiect plictisitor: dacă ești ucenic al lui Isus, e un album de familie.
+
+## Comoara bisericii
+
+Roma, anul 258. Împăratul Valerian a cerut ca toți episcopii, preoții și diaconii să fie uciși. Laurențiu, unul dintre cei șapte diaconi ai bisericii din Roma, avea grijă de colecte și de ajutoarele pentru săraci. Magistratul îi face o ofertă: predă comoara bisericii și vei fi eliberat. Laurențiu cere trei zile.
+
+<Predict
+  question="Ce crezi că a adus Laurențiu în fața magistratului după cele trei zile?"
+  options={[
+    'Banii bisericii, ca să-și salveze viața',
+    'Nimic. A folosit timpul ca să fugă',
+    'Pe bolnavii, bătrânii, săracii, văduvele și orfanii bisericii',
+  ]}
+  answer={2}
+>
+  <p>Laurențiu a pus banii la adăpost, apoi i-a strâns pe cei bolnavi, bătrâni, săraci, văduvi și orfani și s-a întors cu ei în tribunal. „Domnule, am adus ce mi-ai cerut.” Și, arătând spre ei:</p>
+  <blockquote>„Ei sunt comoara bisericii.”</blockquote>
+  <p>A murit ca martir, iar curajul lui a dus la multe convertiri în Roma.</p>
+</Predict>
 
 ## Un zbor rapid peste istorie
 
-<Timeline
-  eyebrow="Exercițiu · Cronologie"
-  title="Diaconii de-a lungul secolelor"
-  hint="Atinge fiecare oprire ca s-o deschizi."
-  stops={[
-    {
-      when: 'Primele secole',
-      title: 'Grija pentru cei vulnerabili',
-      body: '<p>Pe baza precedentului din Fapte 6, diaconii se ocupau de nevoile „fizice” ale bisericii. Îi vizitau pe martirii din temniță, îi îngropau pe cei morți, aveau grijă de văduve și orfani. În timpul molimei din Alexandria, în anul 259, un martor spune că diaconii „îi vizitau fără teamă pe cei bolnavi”.</p><p>Tertulian nota ce spuneau păgânii despre creștini: „Iată cum se iubesc ei unii pe alții!”</p>',
-    },
-    {
-      when: 'Roma, 258',
-      title: 'Laurențiu: „Ei sunt comoara bisericii”',
-      body: '<p>Laurențiu, unul dintre cei șapte diaconi ai bisericii din Roma, avea grijă de colecte și de ajutoarele pentru săraci. Când împăratul Valerian a cerut moartea episcopilor, preoților și diaconilor, magistratul i-a promis libertatea dacă predă comoara bisericii. Laurențiu a cerut trei zile, a pus banii la adăpost și s-a întors cu bolnavii, bătrânii, săracii, văduvele și orfanii: „Ei sunt comoara bisericii.” A murit ca martir, iar curajul lui a dus la multe convertiri.</p>',
-    },
-    {
-      when: 'Telzeha, cca. 70 de ani mai târziu',
-      title: 'Habib, diaconul fără teamă',
-      body: '<p>Sub persecuția lui Licinius, diaconul Habib mergea în taină prin bisericile din sate. Citea Scriptura și îi îndemna pe credincioși să nu se teamă. A fost ars pe rug.</p>',
-    },
-    {
-      when: 'Biserica imperială',
-      title: 'Diaconii devin secretarii episcopului',
-      body: '<p>Odată cu apariția ierarhiei (episcopi, prezbiteri, diaconi) și a „episcopatului monarhic”, diaconii au trecut de la lucrarea de binefacere la rolul de secretari și persoane de legătură ale episcopului. Au apărut arhidiaconii, iar unii au ajuns bogați. Cei chemați să slujească altora au ajuns să-și slujească propriile dorințe.</p>',
-    },
-    {
-      when: 'Evul Mediu',
-      title: 'Treaptă spre preoție',
-      body: '<p>Diaconia a fost redusă la o simplă treaptă spre preoție. Mai grav, dărnicia față de săraci a ajuns un mijloc de a câștiga mântuirea sau de a scurta purgatoriul. În final, diaconii au încetat să mai acționeze în vreun fel biblic.</p>',
-    },
-    {
-      when: 'Geneva, 1541',
-      title: 'Calvin restaurează diaconia',
-      body: '<p>Primul act oficial al lui Calvin la întoarcerea în Geneva a fost un plan de ordine a bisericii, cu diaconi alături de păstori, învățători și prezbiteri. Diaconii aveau grija săracilor. Calvin s-a opus ideii că diaconia e primul pas spre preoție: era „o slujire foarte onorabilă” în sine.</p>',
-    },
-    {
-      when: 'De la Reformă până azi',
-      title: 'Trei tradiții protestante',
-      body: '<p><b>Prezbiterieni și reformați:</b> diaconii au grijă de cei nevoiași și ajută adesea la finanțe.</p><p><b>Anglicani:</b> diaconi „tranziționali” (spre preoție) sau „vocaționali”. Orice preot începe ca diacon.</p><p><b>Baptiști și congregaționaliști:</b> pluralitate de prezbiteri și diaconi până la începutul secolului XX, apoi modelul „un singur păstor și un comitet de diaconi”. În ultimii ani apare o întoarcere la viziunea mai veche: diaconii coordonează lucrări în sprijinul prezbiterilor.</p>',
-    },
-  ]}
->
-  <p>Mărturia istoriei e clară: o congregație fără diaconi biblici e sărăcită, iar una cu diaconi biblici e „incalculabil de bogată”.</p>
-</Timeline>
+Derulează încet. Diaconul rămâne același; se schimbă doar ce ține în mâini.
+
+<DeaconThroughTime />
+
+Mărturia istoriei e clară: o congregație fără diaconi biblici e sărăcită, iar una cu diaconi biblici e „incalculabil de bogată”.
 
 ## Șase idei greșite
 

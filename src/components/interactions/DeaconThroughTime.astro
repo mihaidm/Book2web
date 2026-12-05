@@ -1,0 +1,150 @@
+---
+// Scrollytelling: „Diaconul de-a lungul secolelor” (cap. 1).
+// Silueta rămâne fixă sus; la fiecare epocă se schimbă ce ține în mâini.
+const steps = [
+  {
+    s: 'serve', when: 'Primele secole', title: 'Grija pentru cei vulnerabili',
+    body: 'Pe baza precedentului din Fapte 6, diaconii se ocupau de nevoile „fizice” ale bisericii. Îi vizitau pe martirii din temniță, îi îngropau pe cei morți, aveau grijă de văduve și orfani. În timpul molimei din Alexandria, în 259, „îi vizitau fără teamă pe cei bolnavi”. Păgânii ziceau: „Iată cum se iubesc ei unii pe alții!”',
+  },
+  {
+    s: 'treasure', when: 'Roma, 258', title: 'Laurențiu și comoara bisericii',
+    body: 'Diaconul care a adus în fața magistratului săracii, bolnavii, văduvele și orfanii: „Ei sunt comoara bisericii.”',
+  },
+  {
+    s: 'scripture', when: 'Telzeha, cca. 70 de ani mai târziu', title: 'Habib, diaconul fără teamă',
+    body: 'Sub persecuția lui Licinius, diaconul Habib mergea în taină prin bisericile din sate, citea Scriptura și îi îndemna pe credincioși să nu se teamă. A fost ars pe rug.',
+  },
+  {
+    s: 'secretary', when: 'Biserica imperială', title: 'Secretarii episcopului',
+    body: 'Odată cu ierarhia și „episcopatul monarhic”, diaconii trec de la lucrarea de binefacere la rolul de secretari și persoane de legătură ale episcopului. Apar arhidiaconii, iar unii ajung bogați. Cei chemați să slujească ajung să-și slujească propriile dorințe.',
+  },
+  {
+    s: 'ladder', when: 'Evul Mediu', title: 'O simplă treaptă',
+    body: 'Diaconia devine prima treaptă spre preoție. Dărnicia față de săraci ajunge un mijloc de a câștiga mântuirea. În final, diaconii încetează să mai acționeze în vreun fel biblic.',
+  },
+  {
+    s: 'restore', when: 'Geneva, 1541', title: 'Calvin restaurează diaconia',
+    body: 'Primul act oficial al lui Calvin la întoarcerea în Geneva: un plan de ordine a bisericii, cu diaconi alături de păstori, învățători și prezbiteri. Diaconii au grija săracilor. Se opune ideii de diaconie ca treaptă spre preoție: e „o slujire foarte onorabilă” în sine.',
+  },
+  {
+    s: 'today', when: 'De la Reformă până azi', title: 'Trei tradiții protestante',
+    body: 'Prezbiterieni și reformați: diaconii au grija celor nevoiași și ajută adesea la finanțe. Anglicani: diaconi „tranziționali” sau „vocaționali”. Baptiști și congregaționaliști: prezbiteri și diaconi până la începutul secolului XX, apoi „un singur păstor și un comitet de diaconi”. În ultimii ani: o întoarcere la diaconi care coordonează lucrări în sprijinul prezbiterilor.',
+  },
+];
+const fid = 'rough-dtt';
+---
+<section class="dtt" data-dtt data-state="serve">
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 240 150">
+      <defs>
+        <filter id={fid}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2" />
+        </filter>
+      </defs>
+      <g filter={`url(#${fid})`} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="6" y1="138" x2="234" y2="138" class="ground" />
+
+        <!-- treaptă spre preoție -->
+        <g class="p ladder">
+          <path d="M104 138 V118 H140 V98 H176 V78 H212 V58 H234" />
+        </g>
+
+        <!-- diaconul -->
+        <g class="who" transform="translate(84 26) scale(0.8)">
+          <ellipse cx="50" cy="31" rx="16" ry="20" />
+          <path d="M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136" />
+          <path d="M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136" />
+          <path d="M41 53 C45 59 55 59 59 53" />
+          <path d="M26 90 L27 136 M74 90 L73 136" />
+          <g class="p plate"><ellipse cx="50" cy="96" rx="26" ry="6" /><path d="M28 98 C36 104 64 104 72 98" /></g>
+          <g class="p book"><path d="M50 88 L50 112 M50 88 C42 84 32 84 26 87 L26 111 C32 108 42 108 50 112 C58 108 68 108 74 111 L74 87 C68 84 58 84 50 88 Z" /></g>
+          <g class="p doc"><path d="M34 82 H64 V114 H34 Z M40 90 H58 M40 97 H58 M40 104 H52" /><path d="M66 78 L78 108" /></g>
+        </g>
+
+        <!-- „comoara bisericii” -->
+        <g class="p crowd">
+          <g transform="translate(14 84) scale(0.38)"><ellipse cx="50" cy="31" rx="16" ry="20" /><path d="M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136" /></g>
+          <g transform="translate(44 88) scale(0.36)"><ellipse cx="50" cy="31" rx="16" ry="20" /><path d="M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136" /></g>
+          <g transform="translate(166 86) scale(0.37)"><ellipse cx="50" cy="31" rx="16" ry="20" /><path d="M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136" /></g>
+          <g transform="translate(196 90) scale(0.34)"><ellipse cx="50" cy="31" rx="16" ry="20" /><path d="M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136" /></g>
+        </g>
+      </g>
+    </svg>
+    <p class="cap"><span class="cw"></span><span class="ct"></span></p>
+  </div>
+
+  <ol class="steps">
+    {steps.map((x) => (
+      <li data-s={x.s} data-when={x.when} data-title={x.title}>
+        <p class="when">{x.when}</p>
+        <h3>{x.title}</h3>
+        <p>{x.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dtt]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.steps li')];
+    const cw = root.querySelector<HTMLElement>('.cw')!;
+    const ct = root.querySelector<HTMLElement>('.ct')!;
+    const set = (li: HTMLElement) => {
+      root.dataset.state = li.dataset.s;
+      cw.textContent = li.dataset.when!;
+      ct.textContent = li.dataset.title!;
+      items.forEach((x) => x.classList.toggle('on', x === li));
+    };
+    set(items[0]);
+    if (!('IntersectionObserver' in window)) return;
+    // Pasul activ = cel care trece prin zona de sub imagine
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) set(e.target as HTMLElement); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((li) => io.observe(li));
+  });
+</script>
+
+<style>
+  .dtt { margin: 1.6rem -20px 2rem; }
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 0.6rem 20px 0.5rem;
+    background: var(--book);
+    color: var(--ink);
+    box-shadow: 0 10px 20px -18px rgba(0, 0, 0, 0.6);
+  }
+  svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  .ground { opacity: 0.6; }
+  .cap { margin: 0.2rem 0 0; text-align: center; color: #fff; line-height: 1.25; min-height: 2.6em; }
+  .cw { display: block; font-family: var(--head); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e4e7f6; }
+  .ct { display: block; font-family: var(--head); font-weight: 600; font-size: 1.05rem; }
+
+  .p { opacity: 0; transition: opacity 0.5s var(--ease); }
+  .who { transition: transform 0.6s var(--ease); }
+  [data-state='serve'] .plate,
+  [data-state='restore'] .plate,
+  [data-state='today'] .plate,
+  [data-state='treasure'] .crowd,
+  [data-state='today'] .crowd,
+  [data-state='scripture'] .book,
+  [data-state='secretary'] .doc,
+  [data-state='ladder'] .ladder { opacity: 1; }
+  /* În Evul Mediu, diaconul urcă pe prima treaptă */
+  [data-state='ladder'] .who { transform: translate(105px, 43px) scale(0.55); }
+
+  .steps { list-style: none; margin: 0; padding: 0 20px; }
+  .steps li { min-height: 62vh; padding: 2.2rem 0 1rem; opacity: 0.35; transition: opacity 0.4s; }
+  .steps li.on { opacity: 1; }
+  .steps li:last-child { min-height: 40vh; }
+  .when { font-family: var(--head); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--book); margin: 0; }
+  .steps h3 { margin-top: 0.2rem; }
+  .steps p { margin: 0.4rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steps li { opacity: 1; min-height: 0; }
+  }
+</style>
