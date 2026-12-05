@@ -1,0 +1,193 @@
+import Recall from '../../components/Recall.astro';
+import Predict from '../../components/Predict.astro';
+import OneMany from '../../components/interactions/OneMany.astro';
+import Match from '../../components/Match.astro';
+import Contrast from '../../components/Contrast.astro';
+import CrossRef from '../../components/CrossRef.astro';
+import Quiz from '../../components/Quiz.astro';
+import Discussion from '../../components/Discussion.astro';
+
+<div class="summary">
+  <p class="eyebrow">Capitolul în 30 de secunde</p>
+  <p>Tot ce cere Biblia de la prezbiteri pare copleșitor, mai ales pentru un voluntar cu slujbă și familie. Pe lângă dăruirea fiecăruia, mai e un factor care face posibilă păstorirea laică: Dumnezeu a pus în fiecare biserică mai mulți prezbiteri. Păstorirea e un sport de echipă. Pluralitatea împarte munca, adună daruri diferite, le dă păstorilor păstori, îi ține pe prezbiteri smeriți și face lucrarea mai bucuroasă.</p>
+</div>
+
+<Recall
+  from="Din capitolele anterioare"
+  cards={[
+    { tag: 'Cap. 5', q: 'Care e „marele paradox” cu care se confruntă orice prezbiter?', a: 'E în același timp păstor și oaie: lider al ucenicilor lui Isus și ucenic al Lui.' },
+    { tag: 'Cap. 4', q: 'Ce face prezbiterul când o oaie „mușcă”, adică îl critică dur chiar pe el?', a: 'Printre altele, cere ajutorul altor prezbiteri și se supune evaluării lor.' },
+    { tag: 'Cap. 2', q: 'Ce pas mic au făcut prezbiterii din biserica autorului spre o păstorire mai relațională?', a: 'Și-au împărțit lista de membri, ca să petreacă timp cu fiecare membru cel puțin o dată pe an.' },
+  ]}
+/>
+
+## Încă mai citești?
+
+Autorul se bucură că cititorul n-a abandonat cartea. Se temea că lista din capitolul 1 l-ar fi putut descuraja: un caracter cristic, o familie bine condusă, capacitatea de a predica și apăra adevărul, „fără reproș”. Chiar și el se întreba, scriind: „Sunt oare calificat să fiu prezbiter, darămite să scriu un capitol despre trăsăturile prezbiterului?”
+
+Iar capitolele 2–5 au adăugat îndatoririle. Autorul le rezumă așa:
+
+- păstoresc o turmă (cap. 2);
+- predică doctrina și resping eroarea (cap. 3);
+- hrănesc membrii cu scopul maturizării (cap. 2–3);
+- îi urmăresc și îi aduc înapoi pe cei rătăciți (cap. 4);
+- conduc și călăuzesc (cap. 5);
+- sting conflicte.
+
+„Și încă mai avem trei capitole până la final.” Pe autor, un păstor plătit, această descriere îl copleșește uneori. Cum ar putea un prezbiter laic, cu slujbă, navetă, familie și casă de întreținut, să ducă așa ceva? Crede că se poate. O parte din răspuns e dăruirea. Alexander Strauch observă că mulți oameni dedică ore întregi cluburilor sau sportului, iar sectele trăiesc din timpul voluntar al membrilor. Credincioșii riscă să devină „leneși, moi, care nu fac nimic fără să fie plătiți”.
+
+Dar mai e un factor, unul care l-a ținut pe autor puternic de-a lungul anilor: **Dumnezeu a pus în biserica locală o pluralitate de prezbiteri. Păstorirea e un sport de echipă.**
+
+## Păstorirea la plural
+
+Când Noul Testament îi descrie pe prezbiteri în biserici, vorbește despre ei la plural. Verifică singur:
+
+<OneMany />
+
+Pluralitatea e extrem de importantă pentru o păstorire sustenabilă. Autorul arată cinci motive.
+
+## 1. Împarte munca
+
+Când biserica autorului creștea și nevoile pastorale se înmulțeau, un membru l-a întrebat cum să se roage pentru el. Autorul a răspuns cu o întrebare pe care o credea retorică: „Cum să slujesc eficient unei turme în creștere?”
+
+<Predict
+  question="Ce i-a răspuns membrul, zâmbind și ridicând din umeri?"
+  options={[
+    '„Roagă-te mai mult.”',
+    '„Mai mulți păstori.”',
+    '„Lucrează mai puțin.”',
+  ]}
+  answer={1}
+>
+  <p>„Evident: mai mulți păstori. Nu-mi venea să cred că nu mă gândisem la această soluție.”</p>
+  <p>Autorul se consolează: și Moise a ratat ce era evident. Socrul lui, Ietro, l-a văzut judecând poporul de dimineața până seara și i-a spus: „Ce faci tu nu este bine… lucrul este mai pe sus de puterile tale și nu-l vei putea face singur” (Exod 18:17-18). Soluția lui Ietro: alege „oameni destoinici, temători de Dumnezeu”, care să poarte sarcina „împreună cu tine” (Exod 18:21-22).</p>
+</Predict>
+
+Când sunt mai mulți prezbiteri, greutatea lucrării se împarte pe mai mulți umeri. Practic:
+
+- spune-le colegilor care sunt „punctele fierbinți” din biserică și coordonați-vă eforturile;
+- dacă ești copleșit, nu trudi în tăcere: **ridică stegulețul** și cheamă-ți frații în ajutor;
+- împărțiți lucrarea intenționat. Prezbiterii autorului și-au împărțit lista de membri (capitolul 2), dar nu e singura cale.
+
+## 2. Prezbiterii „Swiss Army”
+
+Autorul își amintește primul lui briceag Swiss Army, primit în copilărie: un cuțit lung, unul scurt, șurubelnițe, unghieră, forfecuță și, desigur, tirbușonul. Retrăiește aceeași bucurie în fiecare an, când noi prezbiteri intră în echipă. Toți au aceleași responsabilități și câteva daruri de bază comune, ca darul de a conduce și cel de a învăța. Dar fiecare aduce și ceva propriu.
+
+<Match
+  eyebrow="Exercițiu · Briceagul"
+  title="Ce aduce fiecare prezbiter în echipă?"
+  hint="Atinge un nume din stânga, apoi darul lui din dreapta."
+  pairs={[
+    { id: 'mark', left: 'Mark', right: 'Predicarea', sub: 'profesor la un seminar local, cunoaște bine Noul Testament' },
+    { id: 'kent', left: 'Kent', right: 'Finanțele', sub: 'își folosește cariera ca să ajute cu contabilitatea bisericii' },
+    { id: 'john', left: 'John', right: 'Rugăciunea', sub: 'aduce înapoi pe genunchi o echipă cam pragmatică' },
+    { id: 'herb', left: 'Herb', right: 'Bunul-simț', sub: 'pune întrebări profunde, care duc la miezul problemei' },
+  ]}
+  order={['john', 'herb', 'mark', 'kent']}
+>
+  <p>Îndemnul autorului: învață cât mai mult despre colegii tăi și descoperă ce daruri au. Iar când te frustrează felul diferit în care rezolvă probleme sau stabilesc priorități, nu te lăsa deranjat. Privește-i ca pe un set de instrumente rânduit de Dumnezeu pentru congregația ta.</p>
+</Match>
+
+## 3. Păstorește păstorii
+
+Capitolul 5 s-a încheiat cu paradoxul păstor-oaie. De aici, întrebarea: **dacă păstorii sunt și oi, cine îi păstorește pe păstori?** Prezbiterii pot cădea în ispită, în depresie sau în conflicte, se pot plictisi de lucrare sau pot pierde pe cineva drag. Și au nevoie să se maturizeze, ca orice membru (capitolul 2). Răspunsul e tot pluralitatea: **păstorii îi păstoresc pe păstori.**
+
+Când un frate a devenit prezbiter, autorul i-a spus soției lui, pe jumătate în glumă: „Ești gata pentru încercări?” A avut dreptate mai mult decât credea. Fratele și-a pierdut slujba și a rămas șomer mai bine de un an. În acest timp, ceilalți prezbiteri l-au înconjurat cu rugăciune și încurajări, iar el a ieșit din încercare mai puternic.
+
+Dar ca să poți fi păstorit, trebuie să fii deschis. „Ceilalți prezbiteri nu pot să te păstorească bine, dacă tu pretinzi că ești Superman.” Prezbiterii autorului se întâlnesc de două ori pe lună, iar una dintre întâlniri e dedicată rugăciunii. Acolo se întreabă unii pe alții cum să se roage. La o astfel de întâlnire, un prezbiter și-a dat jos masca și a vorbit despre o criză în afacerea și finanțele lui. A fost greu, dar s-a deschis o ușă: alți prezbiteri și-au mărturisit nevoile din căsnicie. „Timpul nostru de rugăciune din acea seară a fost orice altceva, dar nu o plictiseală.”
+
+## 4. Fierul ascute fierul
+
+Capitolul 5 a arătat că prezbiterii trebuie să conducă fără să stăpânească. Pluralitatea îi ajută și aici: „După cum fierul ascute fierul, tot astfel și omul însuși îl face mai ager pe semenul său” (Proverbe 27:17, NTR). Într-o echipă sănătoasă, e greu ca vederile unuia singur să domine, pentru că prezbiterii se echilibrează unii pe alții.
+
+<Contrast
+  eyebrow="Echilibrul echipei"
+  title="Cine pe cine echilibrează?"
+  hint="Citește tendința, apoi atinge căsuța din dreapta."
+  left="Tendința"
+  right="Contrapondere"
+  rows={[
+    { topic: 'Temperament', a: 'Prezbiterii mai aspri.', b: 'Prezbiterii mai blânzi îi temperează.' },
+    { topic: 'Ritm', a: 'Prezbiterii mai analitici.', b: 'Activiștii îi mobilizează spre decizii realiste.' },
+    { topic: 'Prudență', a: 'Deciziile riscă să devină doar un exercițiu de conservatorism fiscal și management al riscului.', b: 'Prezbiterii cu o credință mai puternică.' },
+    { topic: 'Viziune', a: 'Visătorii și vizionarii, care ar putea face lucruri nechibzuite sub pretextul „credinței în Dumnezeu”.', b: 'Prezbiterii cu spirit practic.' },
+  ]}
+>
+  <p>Acest echilibru creează o atmosferă pe care oamenii plini de sine o tolerează greu. Și, mai direct, pluralitatea dă o structură în care prezbiterii se pot corecta unii pe alții când unul se abate.</p>
+</Contrast>
+
+Ședințele prezbiterilor din biserica autorului ajung uneori „încinse”: biserica are lideri puternici, cu opinii ferme. Dar după aceea prezbiterii își cer scuze, se văd la o cafea ca să-și discute diferențele sau se corectează unii pe alții. Prezbiterii tineri i-au abordat cu grijă pe veterani când aceștia dominau discuțiile. Unii prezbiteri și-au cerut chiar scuze înaintea congregației pentru tonul lor.
+
+<Predict
+  question="Un prezbiter e foarte franc. Ajută echipa să nu cadă în „gândirea de turmă”, dar uneori creează fricțiuni. Ce obicei are după ședințe?"
+  options={[
+    'Trimite tuturor argumentele lui în scris',
+    'Îl sună pe autor să întrebe dacă a depășit limitele',
+    'Evită să mai vorbească despre subiect',
+  ]}
+  answer={1}
+>
+  <p>Îl întreabă pe autor dacă n-a depășit limitele sau dacă trebuie să-și ceară scuze. Dacă autorul spune „da, cred că ai fost un pic cam aspru”, prezbiterul face imediat ce trebuie ca să îndrepte lucrurile.</p>
+  <p>Iar autorul, care tinde să evite conflictele, a ajuns să-l aprecieze tot mai mult. De-a lungul anilor, l-a văzut devenind mai blând, cu mai mult tact, fără să-și piardă darul de a vorbi deschis. Fierul ascute fierul în ambele direcții.</p>
+</Predict>
+
+## 5. Bucură-te de călătoria împreună
+
+E mai frumos și mai interesant să păstorești în echipă decât singur. După mai bine de 15 ani de lucrare, autorul spune că una dintre cele mai mari bucurii a fost să slujească alături de prezbiterii laici: au împărțit bucurii și lacrimi, au sărbătorit victorii și s-au rugat în conflicte aparent fără ieșire.
+
+<blockquote>
+  „De multe ori, i-am condus bine. Alteori, m-au ridicat și m-au dus ei până în locul de unde puteam să conduc iarăși.”
+</blockquote>
+
+De aceea, dacă ești într-o biserică fără prezbiteri, cu un singur păstor plătit, autorul te roagă să-ți folosești influența pentru a o îndrepta spre modelul prezbiterilor laici. Păstorirea de unul singur nu are susținere biblică. Mai mult, lipsește păstorul de sprijin și de bucuria slujirii, îi lipsește pe membri de grija pastorală și pe bărbații din biserică de șansa de a crește ca lideri. „Ai nevoie de prezbiteri (la plural).”
+
+<CrossRef book="diaconii" chapter="5">
+  <p>Cartea despre diaconi povestește, în capitolul 5, cum o biserică a trecut de la un singur păstor și un comitet de diaconi la o pluralitate de prezbiteri și diaconi. Doi diaconi, Dave și Hank, au avut un rol-cheie în această tranziție.</p>
+</CrossRef>
+
+<Quiz
+  id="p-cap6"
+  book="prezbiterii"
+  questions={[
+    {
+      q: 'Ce tipar observă autorul în versetele despre prezbiteri din Noul Testament?',
+      options: ['Fiecare biserică are un singur prezbiter', 'În fiecare biserică (singular) sunt prezbiteri (plural)', 'Prezbiterii conduc mai multe biserici dintr-o regiune', 'Prezbiterii apar doar în Faptele Apostolilor'],
+      answer: 1,
+      why: 'Fiecare congregație are propria echipă pastorală. E o observație elementară, dar schimbă totul când o pui în practică.'
+    },
+    {
+      q: 'Ce episod biblic folosește autorul pentru împărțirea muncii?',
+      options: ['Alegerea celor șapte (Fapte 6)', 'Sfatul lui Ietro pentru Moise (Exod 18)', 'Trimiterea celor 70 (Luca 10)', 'Pavel și Barnaba'],
+      answer: 1,
+      why: 'Moise se istovea judecând singur poporul, iar Ietro l-a sfătuit să aleagă oameni destoinici care să poarte sarcina împreună cu el.'
+    },
+    {
+      q: 'Ce ilustrează briceagul Swiss Army?',
+      options: ['Că prezbiterii trebuie să știe să facă de toate', 'Că fiecare prezbiter aduce daruri diferite în echipă', 'Că prezbiterii au responsabilități diferite', 'Că biserica are nevoie de prezbiteri cu meserii practice'],
+      answer: 1,
+      why: 'Toți prezbiterii au aceleași responsabilități, dar aduc talente și experiențe diferite, ca uneltele unui briceag.'
+    },
+    {
+      q: 'Ce condiție pune autorul ca un prezbiter să poată fi păstorit de colegii lui?',
+      options: ['Să fie cel mai nou în echipă', 'Să fie deschis cu ei și să nu pretindă că e Superman', 'Să aibă un mentor din afara bisericii', 'Să nu aibă probleme în familie'],
+      answer: 1,
+      why: 'Fii deschis cu rănile, temerile, luptele și păcatele tale, și cere-le să se roage pentru nevoile tale.'
+    },
+    {
+      q: 'Cum ajută pluralitatea împotriva tendinței de a stăpâni (capitolul 5)?',
+      options: ['Prezbiterii votează mereu în unanimitate', 'Prezbiterii se echilibrează și se corectează reciproc', 'Păstorul plătit are ultimul cuvânt', 'Congregația decide totul'],
+      answer: 1,
+      why: '„Fierul ascute fierul” (Prov. 27:17). Într-o echipă sănătoasă e greu ca vederile unuia singur să domine.'
+    }
+  ]}
+/>
+
+<Discussion>
+  <ol>
+    <li>Care dintre îndatoririle prezbiterilor din capitolele 2–5 ți se pare cea mai grea pentru un singur om? Cum o face pluralitatea posibilă?</li>
+    <li>Cum arată, concret, „ridicarea stegulețului” într-o echipă de slujire? Ce ne oprește să cerem ajutor?</li>
+    <li>Gândiți-vă la oamenii cu care slujiți: ce „unealtă” aduce fiecare? Ce diferențe dintre voi vă frustrează și cum le-ați putea privi altfel?</li>
+    <li>Cine îi păstorește pe păstorii noștri? Cum ne putem ruga mai concret pentru prezbiterii bisericii?</li>
+    <li>Cum putem fi „fier care ascute fierul” unii pentru alții, cu franchețe, dar și cu blândețe?</li>
+  </ol>
+</Discussion>

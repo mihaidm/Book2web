@@ -1,0 +1,97 @@
+---
+// P-cap6 „O biserică, mai mulți prezbiteri”: în versetele citate de autor, cititorul
+// marchează pe rând biserica (singular) și conducătorii ei (plural) și descoperă tiparul.
+// Textele sunt cele citate în capitolul 6 al cărții.
+const terms = [
+  { id: 'c', label: 'Biserica', sub: 'câte sunt?' },
+  { id: 'e', label: 'Conducătorii', sub: 'câți sunt?' },
+];
+const passages = [
+  { ref: 'Faptele Apostolilor 15:4', c: 'o biserică', e: 'mai mulți', html: '„Când au ajuns la Ierusalim, au fost primiți de <mark data-t="c">Biserică</mark>, de apostoli și de <mark data-t="e">prezbiteri</mark>…”' },
+  { ref: 'Faptele Apostolilor 14:23', c: 'fiecare biserică', e: 'mai mulți', html: '„Au rânduit <mark data-t="e">prezbiteri</mark> în <mark data-t="c">fiecare Biserică</mark>…”' },
+  { ref: 'Faptele Apostolilor 20:17', c: 'o biserică', e: 'mai mulți', html: '„Însă din Milet, Pavel a trimis la Efes, și i-a chemat pe <mark data-t="e">prezbiterii</mark> <mark data-t="c">Bisericii</mark>.”' },
+  { ref: 'Filipeni 1:1', c: 'o biserică', e: 'mai mulți', html: '„…către toți <mark data-t="c">sfinții în Hristos Isus, care sunt în Filipi</mark>, împreună cu <mark data-t="e">episcopii</mark> și diaconii.”' },
+  { ref: 'Tit 1:5', c: 'fiecare cetate', e: 'mai mulți', html: '„…să așezi <mark data-t="e">prezbiteri</mark> în <mark data-t="c">fiecare cetate</mark>, după cum ți-am poruncit.”' },
+  { ref: '1 Petru 5:1', c: 'o biserică', e: 'mai mulți', html: '„Sfătuiesc pe <mark data-t="e">prezbiterii</mark> <mark data-t="c">dintre voi</mark>, eu, care sunt un prezbiter ca și ei…”' },
+  { ref: 'Iacov 5:14', c: 'o biserică', e: 'mai mulți', html: '„Este vreunul printre voi bolnav? Să-i cheme pe <mark data-t="e">prezbiterii</mark> <mark data-t="c">Bisericii</mark>…”' },
+];
+---
+<section class="play onemany" data-onemany>
+  <p class="eyebrow">Exercițiu · Observă tiparul</p>
+  <h3>Câte biserici? Câți prezbiteri?</h3>
+  <p class="hint">Atinge pe rând cele două butoane și urmărește versetele.</p>
+
+  <div class="chips" role="group" aria-label="Ce urmărești">
+    {terms.map((t) => (
+      <button type="button" data-term={t.id}><b>{t.label}</b><small>{t.sub}</small></button>
+    ))}
+  </div>
+
+  <ol class="pass">
+    {passages.map((p) => (
+      <li>
+        <p class="txt" set:html={p.html} />
+        <p class="ref">
+          <span>{p.ref}</span>
+          <span class="tag" data-tag="c">{p.c}</span>
+          <span class="tag" data-tag="e">{p.e}</span>
+        </p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="end" hidden>
+    <p class="big">În fiecare <b>biserică</b> (singular), <b>prezbiteri</b> (plural).</p>
+    <p>Fiecare congregație are propria echipă pastorală. „Aceasta este o observație elementară, dar schimbă totul atunci când o pui în practică.”</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-onemany]').forEach((root) => {
+    const seen = new Set<string>();
+    const end = root.querySelector<HTMLElement>('.end')!;
+    root.querySelectorAll<HTMLButtonElement>('[data-term]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const t = b.dataset.term!;
+        root.dataset.on = t;
+        root.querySelectorAll('[data-term]').forEach((x) => x.classList.toggle('on', x === b));
+        seen.add(t);
+        b.classList.add('seen');
+        if (seen.size === 2 && end.hidden) {
+          end.hidden = false;
+          requestAnimationFrame(() => end.classList.add('in'));
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0.4rem 0 1rem; }
+  .chips button {
+    display: grid; gap: 2px; padding: 0.6rem 0.3rem; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--paper); color: var(--ink); font: inherit; box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .chips b { font-family: var(--head); font-size: 1.02rem; }
+  .chips small { font-size: 0.78rem; color: var(--muted); }
+  .chips button.seen { box-shadow: inset 0 0 0 1.5px var(--book); }
+  .chips button.on { background: var(--book-dark); color: #fff; box-shadow: none; }
+  .chips button.on small { color: #e6dcd5; }
+
+  .pass { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .pass li { background: var(--paper); border-radius: 10px; padding: 0.75rem 0.9rem; }
+  .txt { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+  .ref { display: flex; align-items: center; gap: 8px; margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--muted); font-family: var(--head); letter-spacing: 0.04em; }
+  .ref span:first-child { flex: 1; }
+  .tag { display: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--book); color: #fff; letter-spacing: 0.02em; }
+  [data-on='c'] .tag[data-tag='c'], [data-on='e'] .tag[data-tag='e'] { display: inline-block; }
+  .txt :global(mark) { background: transparent; color: inherit; border-radius: 3px; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+  [data-on='c'] .txt :global(mark[data-t='c']),
+  [data-on='e'] .txt :global(mark[data-t='e']) { background: var(--book); color: #fff; box-shadow: 0 0 0 2px var(--book); }
+
+  .end { margin-top: 1rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .end.in { opacity: 1; transform: none; }
+  .end p { margin: 0 0 0.5rem; }
+  .big { font-family: var(--head); font-size: 1.15rem; color: var(--book-dark); }
+</style>
