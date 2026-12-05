@@ -83,3 +83,5 @@ Interacțiunile se inserează în Markdown ca directive, de exemplu `:::same-ran
 5. Extindem la restul capitolelor, Recap și ghidul pentru lider.
 
 19. **A doua carte: *Prezbiterii bisericii*** (Jeramie Rinne). Aceeași structură, la `/prezbiterii`. Harta cărții, legăturile dintre capitole și planul de interactivitate sunt în `docs/plan-continut-prezbiterii.md`. Paginile sunt comune (`src/pages/[book]/…`). Recap-ul fiecărei cărți rămâne pagină proprie. Legăturile spre cartea-pereche apar în cardul `CrossRef`.
+
+20. **Prezbiterii, gata (decembrie 2026).** Introducere, capitolele 1–8, încheiere și recap. Fiecare pagină a trecut printr-o verificare față de textul cărții. Exerciții create special pentru această carte: `ThreeNames` (intro), `OneMany` (cap. 6, „o biserică, mai mulți prezbiteri”), `Pearls` (cap. 7, „lănțișorul de perle”). Fiecare capitol începe cu un `Recall` din capitolele anterioare și trimite, prin `CrossRef`, la capitolul potrivit din *Diaconii*.
