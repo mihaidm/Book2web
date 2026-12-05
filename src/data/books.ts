@@ -56,7 +56,7 @@ export const books: Book[] = [
       { slug: 'introducere', label: 'Introducere', title: '„Sunt prezbiter. Ce urmează de acum?”', available: true },
       { slug: '1', label: 'Capitolul 1', title: 'Fără presupuneri', question: 'Cine poate fi prezbiter?', available: true },
       { slug: '2', label: 'Capitolul 2', title: 'Miros de oi', question: 'Ce este, de fapt, un prezbiter?', available: true },
-      { slug: '3', label: 'Capitolul 3', title: 'Slujește-le oamenilor', question: 'Cum hrănesc prezbiterii turma?', available: false },
+      { slug: '3', label: 'Capitolul 3', title: 'Slujește-le oamenilor', question: 'Cum hrănesc prezbiterii turma?', available: true },
       { slug: '4', label: 'Capitolul 4', title: 'Caută-i pe rătăciți', question: 'Cum veghează prezbiterii asupra turmei?', available: false },
       { slug: '5', label: 'Capitolul 5', title: 'Cum să conduci fără să stăpânești', question: 'Cum conduc prezbiterii?', available: false },
       { slug: '6', label: 'Capitolul 6', title: 'Păstorind împreună', question: 'De ce mai mulți prezbiteri?', available: false },
