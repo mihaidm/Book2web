@@ -1,0 +1,69 @@
+---
+// Cap. 5: „Cei doi Saul”, ca poveste cu derulare. Cele două momente din viața lui Saul
+// (1 Sam. 10:22 și 18:9-11) și cele două ispite ale prezbiterului, după carte.
+import ScrollStory from '../ScrollStory.astro';
+const steps = [
+  { s: 'anointed', when: '1 Samuel 10', title: 'Ales și uns',
+    body: '<p>Dumnezeu l-a ales pe Saul și, prin Samuel, l-a uns rege peste Israel.</p>' },
+  { s: 'hidden', when: '1 Samuel 10:22', title: 'Ascuns între vase',
+    body: '<p>Când a venit momentul să fie prezentat în fața întregului popor, Saul se ascundea printre bagaje. Trebuie să fi fost un loc foarte bun, pentru că oamenii au trebuit să-L întrebe pe Domnul unde era. „Domnul a zis: ‚Iată că este ascuns între vase.’”</p>' },
+  { s: 'passive', when: 'Prima ispită', title: 'Pasivitatea',
+    body: '<p>Așa sunt prezbiterii paralizați din povestea de la începutul capitolului: se simt depășiți și nu preiau conducerea.</p><p>„Frate prezbiter, nu te ascunde când biserica are nevoie de conducători.” Ieși de după bagaje și ia-ți locul în cabina pilotului. Nu trebuie să ai toate răspunsurile. Dar Isus te-a trimis să-I călăuzești turma.</p>' },
+  { s: 'spear', when: '1 Samuel 18:9-11', title: 'Sulița',
+    body: '<p>Mai târziu în domnie, Saul aruncă sulița spre David, mânat de o frică geloasă că băiatul din Betleem i-ar putea submina coroana.</p>' },
+  { s: 'tyrant', when: 'A doua ispită', title: 'Tirania',
+    body: '<p>Poate că, în experiența ta, problema nu e timiditatea prezbiterilor, ci tirania lor. Un tânăr care voia să slujească într-o biserică mică s-a izbit de un prezbiter fondator, unul dintre „boșii” adunării, care nu era fan al schimbărilor. Tânărul a plecat în tăcere, rănit și dezamăgit.</p>' },
+  { s: 'servant', when: 'Antidotul', title: 'Conducerea pe care a definit-o Isus',
+    body: '<p>Nici ascuns între bagaje, nici cu sulița în mână: slujire smerită și jertfitoare. Despre ea e restul capitolului.</p>' },
+];
+const body = 'M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136 M26 90 L27 136 M74 90 L73 136';
+---
+<ScrollStory steps={steps} label="Cei doi Saul">
+  <svg slot="stage" class="sl" viewBox="0 0 240 150">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="6" y1="138" x2="234" y2="138" opacity="0.6" />
+      <!-- Saul -->
+      <g class="saul">
+        <ellipse cx="50" cy="31" rx="16" ry="20" /><path d={body} />
+        <path class="p crown" d="M36 14 L39 2 L45 9 L50 0 L55 9 L61 2 L64 14 Z" />
+        <g class="p arm"><path d="M70 64 L104 44" /></g>
+        <g class="p basin"><ellipse cx="50" cy="104" rx="26" ry="6" /><path d="M28 106 C36 112 64 112 72 106" /></g>
+      </g>
+      <!-- vasele / bagajele -->
+      <g class="p jars" fill="var(--book)">
+        <path d="M58 138 C50 120 54 104 64 100 H80 C90 104 94 120 86 138 Z M64 100 V94 H80 V100" />
+        <path d="M92 138 C86 124 88 112 96 108 H108 C116 112 118 124 112 138 Z M97 108 V103 H107 V108" />
+        <path d="M30 138 V112 H56 V138 M30 112 L36 104 H62 L56 112" />
+      </g>
+      <!-- sulița -->
+      <path class="p spear" d="M130 42 L196 74 M196 74 L186 73 M196 74 L191 65" stroke-width="2.6" />
+      <!-- David / tânărul -->
+      <g class="p other"><g transform="translate(196 72) scale(0.45)"><ellipse cx="50" cy="31" rx="16" ry="20" /><path d={body} /></g></g>
+    </g>
+  </svg>
+</ScrollStory>
+
+<style>
+  .sl .saul { transform: translate(84px, 4px) scale(0.84); transform-origin: 0 0; transition: transform 0.7s var(--ease); }
+  :global([data-state='anointed']) .sl .crown,
+  :global([data-state='spear']) .sl .crown,
+  :global([data-state='tyrant']) .sl .crown,
+  :global([data-state='hidden']) .sl .jars,
+  :global([data-state='passive']) .sl .jars,
+  :global([data-state='spear']) .sl .spear,
+  :global([data-state='spear']) .sl .other,
+  :global([data-state='tyrant']) .sl .other,
+  :global([data-state='spear']) .sl .arm,
+  :global([data-state='tyrant']) .sl .arm,
+  :global([data-state='servant']) .sl .basin { opacity: 1; }
+  /* ascuns: coboară în spatele vaselor */
+  :global([data-state='hidden']) .sl .saul,
+  :global([data-state='passive']) .sl .saul { transform: translate(40px, 70px) scale(0.6); }
+  :global([data-state='spear']) .sl .saul,
+  :global([data-state='tyrant']) .sl .saul { transform: translate(40px, 4px) scale(0.84); }
+  /* tânărul pleacă */
+  .sl .other { transition: opacity 0.5s, transform 0.8s var(--ease); }
+  :global([data-state='tyrant']) .sl .other { transform: translateX(14px); opacity: 0.45; }
+  :global([data-state='tyrant']) .sl .spear { opacity: 0.4; }
+  :global([data-state='servant']) .sl .saul { transform: translate(84px, 4px) scale(0.84); }
+</style>

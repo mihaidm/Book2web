@@ -1,0 +1,72 @@
+---
+// Poveste cu derulare (scrollytelling) generică: imaginea din slotul „stage” rămâne fixă sus,
+// pașii trec pe dedesubt. Rădăcina primește data-state = pasul activ și data-i = indexul lui,
+// ca desenul din slot să se schimbe din CSS.
+interface Step { s: string; when: string; title: string; body: string }
+interface Props { steps: Step[]; label?: string }
+const { steps, label } = Astro.props;
+---
+<section class="ss" data-ss data-state={steps[0].s} data-i="0" aria-label={label}>
+  <div class="stage" aria-hidden="true">
+    <slot name="stage" />
+    <p class="cap"><span class="cw"></span><span class="ct"></span></p>
+  </div>
+  <ol class="steps">
+    {steps.map((x, i) => (
+      <li data-s={x.s} data-i={i} data-when={x.when} data-title={x.title}>
+        <p class="when">{x.when}</p>
+        <h3>{x.title}</h3>
+        <Fragment set:html={x.body} />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ss]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.steps li')];
+    const cw = root.querySelector<HTMLElement>('.cw')!;
+    const ct = root.querySelector<HTMLElement>('.ct')!;
+    const stage = [...root.querySelectorAll<SVGElement>('.stage [data-k]')];
+    const set = (li: HTMLElement) => {
+      root.dataset.state = li.dataset.s;
+      root.dataset.i = li.dataset.i;
+      cw.textContent = li.dataset.when!;
+      ct.textContent = li.dataset.title!;
+      items.forEach((x) => x.classList.toggle('on', x === li));
+      // Elementele din imagine marcate cu data-k se aprind progresiv (k ≤ pasul curent).
+      const i = Number(li.dataset.i);
+      stage.forEach((el) => { const k = Number(el.dataset.k); el.classList.toggle('lit', k <= i); el.classList.toggle('cur', k === i); });
+    };
+    set(items[0]);
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) set(e.target as HTMLElement); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((li) => io.observe(li));
+  });
+</script>
+
+<style>
+  .ss { margin: 1.6rem -20px 2rem; }
+  .stage {
+    position: sticky; top: 0; z-index: 3;
+    padding: 0.6rem 20px 0.5rem;
+    background: var(--book); color: var(--ink);
+    box-shadow: 0 10px 20px -18px rgba(0, 0, 0, 0.6);
+  }
+  .stage :global(svg) { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  .stage :global(.p) { opacity: 0; transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
+  .cap { margin: 0.2rem 0 0; text-align: center; color: #fff; line-height: 1.25; min-height: 2.6em; }
+  .cw { display: block; font-family: var(--head); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
+  .ct { display: block; font-family: var(--head); font-weight: 600; font-size: 1.05rem; }
+  .steps { list-style: none; margin: 0; padding: 0 20px; }
+  .steps li { min-height: 62vh; padding: 2.2rem 0 1rem; opacity: 0.35; transition: opacity 0.4s; }
+  .steps li.on { opacity: 1; }
+  .steps li:last-child { min-height: 40vh; }
+  .when { font-family: var(--head); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--book); margin: 0; }
+  .steps h3 { margin-top: 0.2rem; }
+  .steps :global(p) { margin: 0.4rem 0; }
+  .steps :global(blockquote) { margin: 0.6rem 0; }
+  @media (prefers-reduced-motion: reduce) { .steps li { opacity: 1; min-height: 0; } }
+</style>

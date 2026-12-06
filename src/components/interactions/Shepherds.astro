@@ -1,0 +1,73 @@
+---
+// Introducere: păstorii pe care i-a dat Dumnezeu, ca poveste cu derulare.
+// Conținut: Introducerea cărții (Moise… David… regii… „noul David”… Isus… apostoli și prezbiteri) + textele biblice.
+import ScrollStory from '../ScrollStory.astro';
+const steps = [
+  { s: 'moses', when: 'Exodul și judecătorii', title: 'Moise, Samuel, judecătorii',
+    body: '<p>Dumnezeu a rânduit întotdeauna păstori peste poporul Lui. „Tu ai povățuit pe poporul Tău ca pe o turmă, prin mâna lui Moise și a lui Aaron” (Ps. 77:20). Apoi i-a dat pe judecătorii Israelului și pe Samuel.</p>' },
+  { s: 'david', when: 'Regatul', title: 'David, păstorul prin excelență',
+    body: '<p>„A ales pe robul Său David, și l-a luat de la staulele oilor… ca să pască pe Iacov, poporul Său” (Ps. 78:70-71).</p><p>Și totuși, toți acești bărbați, inclusiv David, au eșuat într-un fel sau altul.</p>' },
+  { s: 'kings', when: 'Regii de după David', title: 'Păstori care se pasc pe ei înșiși',
+    body: '<p>Regii de după David au condus turma lui Dumnezeu tot mai mult în idolatrie și nedreptate. Ezechiel a profețit împotriva lor: „Vai de păstorii lui Israel, care se pasc pe ei înșiși! Nu trebuie păstorii să pască turma?” (Ezec. 34:2).</p>' },
+  { s: 'promise', when: 'Profeții', title: 'Promisiunea unui „nou David”',
+    body: '<p>Așa că profeții au început să vorbească despre un Păstor care avea să vină (Isaia 9:1-7; Ezec. 34:20-24): „Voi pune peste ele un singur păstor, care le va paște, și anume pe Robul Meu David” (Ezec. 34:23).</p>' },
+  { s: 'jesus', when: 'Evangheliile', title: 'Bunul Păstor',
+    body: '<p>Dumnezeu Și-a împlinit promisiunea trimițându-L pe Isus, Fiul lui David. „Eu sunt Păstorul cel bun. Păstorul cel bun își dă viața pentru oi” (Ioan 10:11). Și-a dat viața și a înviat.</p>' },
+  { s: 'elders', when: 'Până la revenirea Lui', title: 'Apostoli, apoi prezbiteri',
+    body: '<p>Dar lucrurile nu s-au oprit aici. Isus a dat apostoli și apoi prezbiteri care să îngrijească de turma Lui, până ce El va reveni (Efes. 4:7-13; 1 Petru 5:1-4). „Păstoriți turma lui Dumnezeu” (1 Petru 5:2).</p><p><strong>Prezbiterii sunt ajutoarele lui Isus în păstorirea bisericilor Lui.</strong></p>' },
+];
+const sheep = 'M0 0 C-2 -9 8 -12 14 -9 C20 -13 30 -9 28 -1 C30 6 22 9 14 7 C8 10 -2 7 0 0 Z M28 -5 C33 -8 38 -5 37 0 C36 4 31 4 29 2 M6 7 V14 M22 7 V14';
+---
+<ScrollStory steps={steps} label="Păstorii pe care i-a dat Dumnezeu">
+  <svg slot="stage" class="shp" viewBox="0 0 240 150">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="6" y1="138" x2="234" y2="138" opacity="0.6" />
+      <!-- crucea (Isus) -->
+      <g class="p cross"><path d="M176 138 V52 M156 74 H196" stroke-width="3" /></g>
+      <!-- sulul profeților -->
+      <g class="p scroll"><path d="M172 40 H220 M172 40 C166 40 166 52 172 52 H220 C226 52 226 40 220 40 M172 52 V84 H220 V52 M180 62 H212 M180 70 H206" /></g>
+      <!-- coroana -->
+      <g class="p crown"><path d="M108 34 L112 20 L120 30 L128 18 L136 30 L144 20 L148 34 Z" /></g>
+      <!-- toiagul -->
+      <g class="staff"><path class="whole" d="M128 138 V64 C128 42 152 42 152 60" stroke-width="3" />
+        <path class="p broken" d="M128 138 V100 M131 94 L138 62 C142 44 160 48 158 62" stroke-width="3" /></g>
+      <!-- toiag promis (punctat) -->
+      <path class="p ghost" d="M128 138 V64 C128 42 152 42 152 60" stroke-width="2" stroke-dasharray="4 6" />
+      <!-- alți păstori (prezbiterii) -->
+      <g class="p more">
+        <path d="M170 138 V92 C170 78 184 78 184 88" /><path d="M196 138 V96 C196 84 208 84 208 92" /><path d="M220 138 V100 C220 88 232 88 232 96" />
+      </g>
+      <!-- oile -->
+      <g class="flock">
+        <path class="sh s1" d={sheep} />
+        <path class="sh s2" d={sheep} />
+        <path class="sh s3" d={sheep} />
+      </g>
+    </g>
+  </svg>
+</ScrollStory>
+
+<style>
+  .shp .sh { transition: transform 0.7s var(--ease), opacity 0.5s; }
+  .shp .s1 { transform: translate(10px, 124px) scale(0.85); }
+  .shp .s2 { transform: translate(46px, 125px) scale(0.85); }
+  .shp .s3 { transform: translate(82px, 123px) scale(0.85); }
+  .shp .whole { transition: opacity 0.5s; }
+  :global([data-state='david']) .shp .crown,
+  :global([data-state='kings']) .shp .crown,
+  :global([data-state='promise']) .shp .scroll,
+  :global([data-state='promise']) .shp .ghost,
+  :global([data-state='jesus']) .shp .cross,
+  :global([data-state='elders']) .shp .more,
+  :global([data-state='kings']) .shp .broken { opacity: 1; }
+  :global([data-state='kings']) .shp .whole,
+  :global([data-state='promise']) .shp .whole { opacity: 0; }
+  :global([data-state='kings']) .shp .crown { transform: translate(-6px, 6px) rotate(-14deg); transform-origin: 128px 26px; }
+  /* turma se risipește sub regii răi și rămâne risipită până vine Păstorul */
+  :global([data-state='kings']) .shp .s1,
+  :global([data-state='promise']) .shp .s1 { transform: translate(4px, 124px) rotate(-8deg); opacity: 0.6; }
+  :global([data-state='kings']) .shp .s3,
+  :global([data-state='promise']) .shp .s3 { transform: translate(196px, 122px) rotate(6deg); opacity: 0.6; }
+  :global([data-state='kings']) .shp .s2,
+  :global([data-state='promise']) .shp .s2 { transform: translate(62px, 126px); opacity: 0.6; }
+</style>

@@ -1,0 +1,45 @@
+---
+// Cap. 8: momentele de rugăciune ale lui Isus în scrierile lui Luca, ca poveste cu derulare.
+// Opririle sunt cele din carte (Luca 3–22, apoi Faptele 1 și 6).
+import ScrollStory from '../ScrollStory.astro';
+const steps = [
+  { s: 'baptism', when: 'Luca 3', title: 'La botez', body: '<p>Isus S-a rugat, cerurile s-au deschis, Duhul Sfânt S-a pogorât, iar Tatăl a vorbit (3:21-22).</p>' },
+  { s: 'morning', when: 'Luca 4', title: 'Înaintea unei zile aglomerate', body: '<p>În Capernaum, Și-a început ziua mergând într-un loc pustiu, cel mai probabil ca să Se roage (4:42; cf. 5:16).</p>' },
+  { s: 'night', when: 'Luca 6', title: 'O noapte întreagă', body: '<p>Și-a petrecut toată noaptea rugându-Se, înainte să-i aleagă pe cei doisprezece apostoli (6:12).</p>' },
+  { s: 'disciples', when: 'Luca 9', title: 'Cu ucenicii', body: '<p>S-a rugat în privat alături de ucenici (9:18). I-a luat pe Petru, Iacov și Ioan pe munte să Se roage, și acolo L-au văzut schimbat la față (9:28).</p>' },
+  { s: 'teach', when: 'Luca 11', title: '„Învață-ne să ne rugăm”', body: '<p>Exemplul Lui i-a făcut pe ucenici să-I ceară să-i învețe să se roage (11:1). Atunci i-a învățat rugăciunea „Tatăl nostru”.</p>' },
+  { s: 'widow', when: 'Luca 18', title: 'Văduva insistentă', body: '<p>A spus pilda ca să-i îndemne să „se roage necurmat, și să nu se lase” (18:1).</p>' },
+  { s: 'garden', when: 'Luca 22', title: 'Ghetsimani', body: '<p>Cu câteva ceasuri înainte de răstignire, a respins ispita rugându-Se înaintea Tatălui (22:39-44).</p>' },
+  { s: 'apostles', when: 'Faptele 1 și 6', title: 'Apostolii continuă', body: '<p>După înălțare, „toți aceștia stăruiau cu un cuget în rugăciune și în cereri” (F.A. 1:14). Iar când nevoile practice le mâncau timpul de rugăciune, apostolii au propus alegerea celor șapte: „noi vom stărui necurmat în rugăciune și în propovăduirea Cuvântului” (F.A. 6:4).</p>' },
+];
+// Opririle de pe drum
+const pts = [[18, 112], [46, 92], [76, 104], [104, 80], [134, 92], [162, 70], [192, 84], [222, 58]];
+const labels = ['3', '4', '6', '9', '11', '18', '22', 'F.A.'];
+const road = 'M8 122 C30 118 34 96 46 92 S66 108 76 104 S94 78 104 80 S124 96 134 92 S152 66 162 70 S182 90 192 84 S214 60 232 50';
+---
+<ScrollStory steps={steps} label="Când S-a rugat Isus, în Luca">
+  <svg slot="stage" class="lk" viewBox="0 0 240 150">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d={road} stroke-width="2" opacity="0.35" stroke-dasharray="2 5" />
+      {pts.map(([x, y], i) => (
+        <g data-k={i} class="stop">
+          <circle class="halo" cx={x} cy={y} r="11" />
+          <circle class="dot" cx={x} cy={y} r="5.5" stroke-width="2" />
+          <text x={x} y={y + 24} text-anchor="middle">{labels[i]}</text>
+        </g>
+      ))}
+    </g>
+    <text class="tl" x="8" y="26">Luca</text>
+  </svg>
+</ScrollStory>
+
+<style>
+  .lk .dot { fill: transparent; transition: fill 0.4s; }
+  .lk .halo { stroke: #fff; stroke-width: 1.5; opacity: 0; transition: opacity 0.4s; }
+  .lk text { fill: currentColor; stroke: none; font-family: var(--head); font-size: 10px; opacity: 0.55; }
+  .lk .tl { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; fill: #fff; opacity: 0.8; }
+  .lk :global(.lit) .dot { fill: currentColor; }
+  .lk :global(.lit) text { opacity: 1; }
+  .lk :global(.cur) .halo { opacity: 1; }
+  .lk :global(.cur) .dot { fill: #fff; stroke: #fff; }
+</style>
