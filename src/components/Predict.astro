@@ -2,7 +2,9 @@
 // Predicție înainte de dezvăluire (efectul pre-testării): cititorul ghicește, apoi află ce s-a întâmplat.
 // Orice alegere dezvăluie răspunsul; nu se „pierde”, contează încercarea.
 interface Props { eyebrow?: string; question: string; options: string[]; answer: number }
-const { eyebrow = 'Ghicește întâi', question, options, answer } = Astro.props;
+import { shuffleOptions } from '../lib/shuffle';
+const { eyebrow = 'Ghicește întâi', question } = Astro.props;
+const { options, answer } = shuffleOptions(question, Astro.props.options, Astro.props.answer);
 ---
 <section class="play predict" data-predict data-answer={answer}>
   <p class="eyebrow">{eyebrow}</p>

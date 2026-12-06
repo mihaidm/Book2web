@@ -32,6 +32,17 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
     ))}
   </div>
   <div class="end" hidden>
+    {items.some((it) => it.ok) && (
+      <div class="key">
+        <p class="kt">Pe scurt</p>
+        {bins.filter((b) => items.some((it) => it.bin === b.id && it.ok)).map((b) => (
+          <div class="kb">
+            <p class="kl">{b.label}</p>
+            <ul>{items.filter((it) => it.bin === b.id && it.ok).map((it) => <li>{it.ok}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    )}
     <slot />
     <button type="button" class="btn ghost again">Reia</button>
   </div>
@@ -136,5 +147,11 @@ const { eyebrow = 'Exercițiu · Sortează', title, hint, bins, items } = Astro.
   .bins ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 4px; }
   .bins :global(li) { font-size: 0.78rem; line-height: 1.3; padding: 0.35rem 0.45rem; background: var(--ok-bg); color: var(--ok); border-radius: 6px; }
   .end { margin-top: 1rem; }
+  .key { background: var(--paper); border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.8rem; }
+  .kt { margin: 0 0 0.4rem !important; font-family: var(--head); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .kb + .kb { margin-top: 0.6rem; }
+  .kl { margin: 0 !important; font-family: var(--head); color: var(--book-dark); }
+  .key ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+  .key li { font-size: 0.92rem; line-height: 1.45; margin: 0.15rem 0; }
   .end :global(p) { margin: 0.4rem 0; }
 </style>

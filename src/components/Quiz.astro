@@ -2,7 +2,9 @@
 // Quiz generic: o întrebare cu variante, explicație după răspuns, scor salvat local.
 interface Q { q: string; options: string[]; answer: number; why: string }
 interface Props { id: string; book: string; questions: Q[] }
-const { id, book, questions } = Astro.props;
+import { shuffleOptions } from '../lib/shuffle';
+const { id, book } = Astro.props;
+const questions = Astro.props.questions.map((q) => ({ ...q, ...shuffleOptions(q.q, q.options, q.answer) }));
 ---
 <section class="play quiz" data-quiz data-id={id} data-book={book} data-total={questions.length}>
   <p class="eyebrow">Verifică-te · {questions.length} întrebări</p>
