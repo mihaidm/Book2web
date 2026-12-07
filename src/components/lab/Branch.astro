@@ -1,0 +1,63 @@
+---
+// Scenariu cu ramificații: o situație, alegeri, consecințe după carte. Se poate relua oricând.
+interface Choice { label: string; to: string }
+interface Node { id: string; text: string; choices?: Choice[]; tone?: 'good' | 'warn' }
+interface Props { eyebrow?: string; title: string; hint?: string; start: string; nodes: Node[] }
+const { eyebrow = 'Scenariu · Tu ce faci?', title, hint, start, nodes } = Astro.props;
+---
+<section class="play branch" data-branch data-start={start}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  {hint && <p class="hint">{hint}</p>}
+  <ol class="path" aria-live="polite"></ol>
+  {nodes.map((n) => (
+    <template data-node={n.id} data-tone={n.tone ?? ''}>
+      <div class="txt" set:html={n.text} />
+      {n.choices && (
+        <div class="ch">
+          {n.choices.map((c) => <button type="button" data-to={c.to}>{c.label}</button>)}
+        </div>
+      )}
+    </template>
+  ))}
+  <button type="button" class="btn ghost again" hidden>Ia-o de la capăt</button>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-branch]').forEach((root) => {
+    const path = root.querySelector<HTMLOListElement>('.path')!;
+    const again = root.querySelector<HTMLButtonElement>('.again')!;
+    const go = (id: string, picked?: string) => {
+      const last = path.lastElementChild;
+      if (last && picked) {
+        last.querySelectorAll('button').forEach((b) => { b.disabled = true; b.classList.toggle('pk', b.textContent === picked); });
+      }
+      const tpl = root.querySelector<HTMLTemplateElement>(`template[data-node="${id}"]`)!;
+      const li = document.createElement('li');
+      li.className = 'nd ' + (tpl.dataset.tone || '');
+      li.append(tpl.content.cloneNode(true));
+      li.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach((b) => b.addEventListener('click', () => go(b.dataset.to!, b.textContent!)));
+      path.append(li);
+      if (picked) li.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      again.hidden = path.children.length < 2;
+    };
+    again.addEventListener('click', () => { path.innerHTML = ''; go(root.dataset.start!); });
+    go(root.dataset.start!);
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .path { list-style: none; margin: 0; padding: 0; }
+  .path :global(.nd) { position: relative; padding: 0.2rem 0 0.6rem 1rem; border-left: 2px solid var(--line); margin-left: 0.3rem; animation: in 0.35s var(--ease); }
+  .path :global(.nd.good) { border-color: var(--ok); }
+  .path :global(.nd.warn) { border-color: var(--no); }
+  .path :global(.nd.warn .txt) { color: var(--no); }
+  .path :global(.nd.good .txt) { color: var(--ok); }
+  .path :global(.txt p) { margin: 0.3rem 0; }
+  .path :global(.ch) { display: grid; gap: 6px; margin: 0.5rem 0 0.2rem; }
+  .path :global(.ch button) { text-align: left; min-height: 44px; padding: 0.5rem 0.8rem; border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px; font: inherit; font-size: 0.95rem; color: var(--text); cursor: pointer; }
+  .path :global(.ch button:disabled) { cursor: default; opacity: 0.45; }
+  .path :global(.ch button.pk) { opacity: 1; border-color: var(--ink); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+</style>

@@ -1,0 +1,12 @@
+---
+// Pagină de laborator: capitolul 3 cu toate formatele de interactivitate, pentru review. Nu apare în cuprins.
+import Chapter from '../../../layouts/Chapter.astro';
+import { getBook } from '../../../data/books';
+import { Content } from '../../../lab/prezbiterii-3.mdx';
+const book = getBook('prezbiterii');
+const ch = book.chapters.find((c) => c.slug === '3')!;
+const chapter = { ...ch, label: 'Capitolul 3 · Laborator' };
+---
+<Chapter book={book} chapter={chapter} minutes={25}>
+  <Content />
+</Chapter>

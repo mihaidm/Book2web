@@ -1,0 +1,19 @@
+---
+// Etichetă de laborator: numele formatului și dacă e nou sau existent. Doar pe pagina de laborator.
+interface Props { n: number; name: string; isNew?: boolean; note?: string }
+const { n, name, isNew = false, note } = Astro.props;
+---
+<p class="labtag" id={`f${n}`}>
+  <span class="num">{n}</span>
+  <span class="nm">{name}</span>
+  <span class:list={['st', { nw: isNew }]}>{isNew ? 'nou' : 'existent'}</span>
+  {note && <span class="nt">{note}</span>}
+</p>
+<style>
+  .labtag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2rem 0 -0.6rem; font-family: var(--head); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); }
+  .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.72rem; }
+  .nm { color: var(--ink); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .st { padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); }
+  .st.nw { background: #e9a23b; border-color: #e9a23b; color: #2a1d08; }
+  .nt { flex-basis: 100%; font-family: var(--body, inherit); letter-spacing: 0; font-size: 0.8rem; }
+</style>

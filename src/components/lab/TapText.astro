@@ -1,0 +1,72 @@
+---
+// Găsește în text: cititorul atinge cuvintele dintr-un verset ca să descopere expresiile-cheie.
+// În text, o expresie se marchează cu [[id:expresie]]. Fiecare țintă are o explicație.
+interface Target { id: string; label: string; body: string }
+interface Props { eyebrow?: string; title: string; hint?: string; text: string; cite: string; targets: Target[] }
+const { eyebrow = 'Exercițiu · Găsește în text', title, hint, text, cite, targets } = Astro.props;
+// Împarte textul în cuvinte; cele din expresiile marcate primesc data-t.
+const tokens: { w: string; t?: string; glue?: boolean }[] = [];
+text.split(/(\[\[[^\]]+\]\])/).forEach((part) => {
+  const m = part.match(/^\[\[(\w+):(.+)\]\]$/);
+  if (m) { tokens.push({ w: m[2], t: m[1] }); return; }
+  // Semnele de punctuație de la începutul unei bucăți se lipesc de cuvântul dinainte.
+  const lead = part.match(/^[,.;:!?…”]+/);
+  if (lead) tokens.push({ w: lead[0], glue: true });
+  part.slice(lead ? lead[0].length : 0).split(/\s+/).filter(Boolean).forEach((w) => tokens.push({ w }));
+});
+---
+<section class="play tap" data-tap data-total={targets.length}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h3>{title}</h3>
+  {hint && <p class="hint">{hint}</p>}
+  <blockquote class="vs">
+    {tokens.map((k, i) => <>{i > 0 && !k.glue ? ' ' : ''}<span class="w" data-t={k.t}>{k.w}</span></>)}
+    <cite>{cite}</cite>
+  </blockquote>
+  <p class="count"><span data-k>0</span> din {targets.length} găsite</p>
+  <div class="found">
+    {targets.map((t) => (
+      <div class="tg" data-tg={t.id} hidden>
+        <p class="tl">{t.label}</p>
+        <p>{t.body}</p>
+      </div>
+    ))}
+  </div>
+  <div class="end" hidden><slot /></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tap]').forEach((root) => {
+    const total = Number(root.dataset.total);
+    const k = root.querySelector<HTMLElement>('[data-k]')!;
+    const seen = new Set<string>();
+    root.querySelectorAll<HTMLElement>('.w').forEach((w) => w.addEventListener('click', () => {
+      const t = w.dataset.t;
+      if (!t) { w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss'); return; }
+      if (seen.has(t)) return;
+      seen.add(t);
+      root.querySelectorAll<HTMLElement>(`.w[data-t="${t}"]`).forEach((x) => x.classList.add('hit', `c${seen.size}`));
+      const tg = root.querySelector<HTMLElement>(`[data-tg="${t}"]`)!;
+      tg.hidden = false; tg.classList.add(`c${seen.size}`);
+      k.textContent = String(seen.size);
+      if (seen.size === total) root.querySelector<HTMLElement>('.end')!.hidden = false;
+    }));
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .vs { line-height: 1.9; }
+  .w { cursor: pointer; border-radius: 4px; padding: 1px 1px; transition: background 0.3s; }
+  .w.miss { animation: miss 0.5s; }
+  @keyframes miss { 30% { background: var(--no-bg); } }
+  .w.hit.c1, .tg.c1 { --hl: #f3d27a; }
+  .w.hit.c2, .tg.c2 { --hl: #a9d3c0; }
+  .w.hit.c3, .tg.c3 { --hl: #c9c2ea; }
+  .w.hit { background: var(--hl); }
+  .count { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0; }
+  .tg { border-left: 5px solid var(--hl, var(--line)); background: var(--paper); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; }
+  .tg p { margin: 0.2rem 0; }
+  .tl { font-family: var(--head); color: var(--ink); }
+  .end { margin-top: 0.6rem; }
+</style>

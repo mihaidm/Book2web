@@ -1,0 +1,40 @@
+---
+// Efeseni 4:11: un singur articol hotărât leagă „păstori” și „învățători”. Comutator înainte/după.
+const gifts = ['apostoli', 'proroci', 'evangheliști', 'păstori', 'învățători'];
+---
+<section class="play onea" data-onea>
+  <p class="eyebrow">Descoperă · Efeseni 4:11</p>
+  <h3>Câte daruri sunt în listă?</h3>
+  <p class="hint">„El i-a dat pe unii apostoli; pe alții, proroci; pe alții, evangheliști; pe alții, păstori și învățători.” Numără-le, apoi apasă butonul.</p>
+  <ul class="gl">
+    {gifts.map((g, i) => <li class:list={['g', { pt: i >= 3 }]}><span>{g}</span></li>)}
+  </ul>
+  <button type="button" class="btn ghost tg">Arată ce face greaca</button>
+  <div class="ex" hidden>
+    <p>În limba greacă, un singur articol hotărât se aplică ambelor substantive. „Păstor” și „învățător” nu sunt două roluri, ci <strong>unul singur: păstor-învățător</strong>.</p>
+    <p>Și toate rolurile din listă au ceva în comun: comunică Cuvântul lui Dumnezeu. Apostolii au fost martori oculari, prorocii au transmis cuvintele Domnului, evangheliștii au propovăduit Evanghelia, iar păstorii învață bisericile locale.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-onea]').forEach((root) => {
+    const b = root.querySelector<HTMLButtonElement>('.tg')!;
+    b.addEventListener('click', () => {
+      const on = root.classList.toggle('merged');
+      root.querySelector<HTMLElement>('.ex')!.hidden = !on;
+      b.textContent = on ? 'Înapoi la cinci' : 'Arată ce face greaca';
+    });
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .gl { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 6px; }
+  .g span { display: inline-block; padding: 0.45rem 0.75rem; border-radius: 99px; background: var(--paper); border: 1.5px solid var(--line); font-family: var(--head); transition: all 0.5s var(--ease); }
+  .merged .pt span { background: var(--book); color: #fff; border-color: var(--book); }
+  .merged .pt:first-of-type span { border-radius: 99px 0 0 99px; }
+  .merged .g.pt + .g.pt { margin-left: -6px; }
+  .merged .g.pt + .g.pt span { border-radius: 0 99px 99px 0; }
+  .merged .g.pt:nth-child(4) span { border-radius: 99px 0 0 99px; }
+  .ex p { margin: 0.4rem 0; }
+</style>

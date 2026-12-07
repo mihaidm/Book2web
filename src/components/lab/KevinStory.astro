@@ -1,0 +1,48 @@
+---
+// „Pune-ți centura”: povestea lui Kevin din finalul capitolului 3, ca poveste cu derulare.
+import ScrollStory from '../ScrollStory.astro';
+const steps = [
+  { s: 'yes', when: 'Kevin', title: 'Spune „da”', body: '<p>Kevin, profesor la un liceu din oraș și antrenor la echipa de fotbal, a fost unul dintre prezbiterii care au acceptat provocarea de a predica într-o duminică dimineață.</p>' },
+  { s: 'burden', when: 'La scurt timp', title: 'O povară pentru orașul lui', body: '<p>I-a spus autorului că avea o povară tot mai mare pentru mântuirea celor din orașul lui. Se întreba dacă nu cumva Dumnezeu îl cheamă să ajute la deschiderea unei biserici acolo. Cunoaște literalmente sute de oameni din comunitate.</p>' },
+  { s: 'dream', when: 'Visul', title: '„O nouă viață”', body: '<p>Ideea că ar putea predica într-o duminică dimineață „parcă a suflat o nouă viață în acel vis”.</p>' },
+  { s: 'train', when: 'Astăzi', title: 'Se pregătește', body: '<p>Participă la un program de internship concentrat pe predicare, studiază predicarea biblică expozitivă printr-un curs online și folosește ocaziile obișnuite de a predica și de a primi păreri de la păstori.</p>' },
+  { s: 'hands', when: 'Pașii următori', title: 'În mâinile lui Dumnezeu', body: '<p>„Nu știu care vor fi pașii următori sau dacă ideea de plantare de biserică va ajunge să dea rod. Toate acestea sunt în mâinile lui Dumnezeu. Dar văd un prezbiter tânjind către chemarea lui de a predica.”</p><p><strong>Dacă păstorul te întreabă dacă vrei să predici într-o duminică dimineață, ia-ți acest risc și răspunde afirmativ.</strong></p>' },
+];
+const fig = 'M41 50 C40 56 37 59 30 61 C18 65 14 76 13 92 L11 136 M59 50 C60 56 63 59 70 61 C82 65 86 76 87 92 L89 136 M26 90 L27 136 M74 90 L73 136';
+---
+<ScrollStory steps={steps} label="Povestea lui Kevin">
+  <svg slot="stage" class="kv" viewBox="0 0 240 150">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="6" y1="138" x2="234" y2="138" opacity="0.6" />
+      <!-- biserica de acasă -->
+      <path d="M8 138 V96 L28 80 L48 96 V138 M28 80 V70 M24 74 H32 M22 138 V124 H34 V138" />
+      <!-- orașul lui Kevin -->
+      <path d="M176 138 V106 H190 V138 M190 138 V96 H206 V138 M206 138 V112 H218 V138 M180 114 H186 M194 104 H202 M194 114 H202" opacity="0.8" />
+      <!-- biserica visată -->
+      <path class="p dream" d="M208 92 L220 82 L232 92 V138 M220 82 V74 M216 78 H224" stroke-dasharray="3 4" />
+      <!-- drumul -->
+      <path d="M50 138 H174" stroke-dasharray="2 6" opacity="0.4" />
+      <!-- Kevin -->
+      <g class="kev">
+        <ellipse cx="50" cy="31" rx="16" ry="20" /><path d={fig} />
+        <g class="p bk"><path d="M50 88 L50 112 M50 88 C42 84 32 84 26 87 L26 111 C32 108 42 108 50 112 C58 108 68 108 74 111 L74 87 C68 84 58 84 50 88 Z" /></g>
+      </g>
+      <!-- lumina (în mâinile lui Dumnezeu) -->
+      <g class="p rays"><path d="M150 18 V8 M138 22 L132 14 M162 22 L168 14 M130 34 H122 M170 34 H178" /></g>
+    </g>
+  </svg>
+</ScrollStory>
+
+<style>
+  .kv .kev { transform: translate(52px, 62px) scale(0.55); transition: transform 0.8s var(--ease); }
+  :global([data-state='burden']) .kv .kev { transform: translate(92px, 62px) scale(0.55); }
+  :global([data-state='dream']) .kv .kev { transform: translate(112px, 62px) scale(0.55); }
+  :global([data-state='train']) .kv .kev,
+  :global([data-state='hands']) .kv .kev { transform: translate(124px, 62px) scale(0.55); }
+  :global([data-state='dream']) .kv .dream,
+  :global([data-state='train']) .kv .dream,
+  :global([data-state='hands']) .kv .dream,
+  :global([data-state='train']) .kv .bk,
+  :global([data-state='hands']) .kv .bk,
+  :global([data-state='hands']) .kv .rays { opacity: 1; }
+</style>

@@ -1,0 +1,81 @@
+---
+// Ștafeta (2 Tim. 2:2): învățătura trece din mână în mână. Cititorul o predă mai departe,
+// apoi își notează (doar în browser) pe cine ar putea lua alături.
+import Figure from '../Figure.astro';
+const links = [
+  { who: 'Pavel', note: '„Ce ai auzit de la mine, în fața multor martori…”' },
+  { who: 'Timotei', note: '„…încredințează…”' },
+  { who: 'Oameni de încredere', note: '„…la oameni de încredere…”' },
+  { who: 'Alții', note: '„…care să fie în stare să-i învețe și pe alții.”' },
+];
+---
+<section class="play relay" data-relay data-key="b2w:prezbiterii:lab:relay">
+  <p class="eyebrow">Exercițiu · Ștafeta</p>
+  <h3>Patru generații într-un singur verset</h3>
+  <p class="hint">Apasă „Predă mai departe” și urmărește cartea.</p>
+  <div class="track">
+    {links.map((l, i) => (
+      <div class="ln" data-i={i}>
+        <Figure role="plain" size={46} />
+        <p class="who">{l.who}</p>
+      </div>
+    ))}
+    <span class="tok" aria-hidden="true">
+      <svg viewBox="0 0 24 18"><path d="M12 3 C8 1 4 1 1 2 V16 C4 15 8 15 12 17 C16 15 20 15 23 16 V2 C20 1 16 1 12 3 Z M12 3 V17" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+  <p class="note" aria-live="polite">{links[0].note}</p>
+  <button type="button" class="btn pass">Predă mai departe</button>
+  <div class="end" hidden>
+    <p class="big">„Va veni ziua când vei muri.”</p>
+    <p>Vei lăsa în urmă creștini bine învățați. Dar vei lăsa și învățători care să ducă lucrarea mai departe? Observă un bărbat care promite, întâlnește-te regulat cu el, ia-l alături, trece-l prin pregătirea unei predici, lasă-l să predice, apoi spune-i ce ai văzut. „Clătește și repetă.”</p>
+    <label class="lab" for="relay-who">Pe cine ai putea lua alături? (rămâne doar pe acest telefon)</label>
+    <input id="relay-who" type="text" maxlength="60" placeholder="Un nume sau inițiale" />
+    <button type="button" class="btn ghost again">De la capăt</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-relay]').forEach((root) => {
+    const notes = ['„Ce ai auzit de la mine, în fața multor martori…”', '„…încredințează…”', '„…la oameni de încredere…”', '„…care să fie în stare să-i învețe și pe alții.”'];
+    const lns = [...root.querySelectorAll<HTMLElement>('.ln')];
+    const tok = root.querySelector<HTMLElement>('.tok')!;
+    const note = root.querySelector<HTMLElement>('.note')!;
+    const pass = root.querySelector<HTMLButtonElement>('.pass')!;
+    const end = root.querySelector<HTMLElement>('.end')!;
+    const inp = root.querySelector<HTMLInputElement>('input')!;
+    const key = root.dataset.key!;
+    inp.value = localStorage.getItem(key) ?? '';
+    inp.addEventListener('input', () => localStorage.setItem(key, inp.value));
+    let i = 0;
+    const place = () => {
+      const ln = lns[i];
+      tok.style.transform = `translateX(${ln.offsetLeft + ln.offsetWidth / 2 - 14}px)`;
+      lns.forEach((x, j) => x.classList.toggle('has', j <= i));
+      note.textContent = notes[i];
+    };
+    pass.addEventListener('click', () => {
+      if (i < lns.length - 1) { i++; place(); }
+      if (i === lns.length - 1) { pass.hidden = true; setTimeout(() => (end.hidden = false), 500); }
+    });
+    root.querySelector('.again')!.addEventListener('click', () => { i = 0; place(); pass.hidden = false; end.hidden = true; });
+    requestAnimationFrame(place);
+    addEventListener('resize', place);
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-top: 30px; color: var(--ink); }
+  .ln { text-align: center; opacity: 0.4; transition: opacity 0.5s; }
+  .ln.has { opacity: 1; }
+  .ln :global(svg) { margin: 0 auto; }
+  .who { font-family: var(--head); font-size: 0.78rem; line-height: 1.15; margin: 0.2rem 0 0; }
+  .tok { position: absolute; top: 0; left: 0; width: 28px; color: var(--book-dark); transition: transform 0.7s var(--ease); }
+  .tok svg { display: block; width: 28px; height: auto; }
+  .note { font-style: italic; min-height: 2.6em; margin: 0.6rem 0; }
+  .big { font-family: var(--head); font-size: 1.15rem; color: var(--ink); margin: 0.4rem 0; }
+  .end p { margin: 0.4rem 0; }
+  .lab { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0.3rem; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.55rem 0.7rem; border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 0.6rem; }
+</style>

@@ -1,0 +1,317 @@
+import LabTag from '../components/lab/LabTag.astro';
+import Recall from '../components/Recall.astro';
+import Predict from '../components/Predict.astro';
+import OneArticle from '../components/lab/OneArticle.astro';
+import CrossRef from '../components/CrossRef.astro';
+import Timeline from '../components/Timeline.astro';
+import Reflect from '../components/Reflect.astro';
+import Contrast from '../components/Contrast.astro';
+import Stories from '../components/Stories.astro';
+import Growth from '../components/lab/Growth.astro';
+import Cloze from '../components/Cloze.astro';
+import TapText from '../components/lab/TapText.astro';
+import Watch from '../components/lab/Watch.astro';
+import Match from '../components/Match.astro';
+import Branch from '../components/lab/Branch.astro';
+import Sort from '../components/Sort.astro';
+import Relay from '../components/lab/Relay.astro';
+import Sequence from '../components/Sequence.astro';
+import KevinStory from '../components/lab/KevinStory.astro';
+import SelfCheck from '../components/SelfCheck.astro';
+import Quiz from '../components/Quiz.astro';
+import Discussion from '../components/Discussion.astro';
+
+<div class="summary">
+  <p class="eyebrow">Laborator · nu e capitolul final</p>
+  <p>Aceasta e o pagină de test. Am pus în capitolul 3 toate formatele de interactivitate pe care le avem, plus 7 formate noi (marcate cu <strong>nou</strong>). Fiecare are un număr, ca să poți spune simplu „păstrăm 3, 11, 16”. Capitolul 3 normal a rămas neschimbat.</p>
+</div>
+
+<LabTag n={1} name="Îți amintești?" note="Cartonașe din capitolele anterioare, la început." />
+<Recall
+  from="Din capitolele anterioare"
+  cards={[
+    { tag: 'Cap. 2', q: 'Care sunt cele două implicații ale faptului că prezbiterii sunt păstori?', a: 'Lucrarea lor are loc în relațiile cu membrii („miros de oi”), iar scopul ei e maturizarea membrilor în Hristos.' },
+    { tag: 'Cap. 1', q: 'Ce întrebare a pus în așteptare un candidat aparent ideal?', a: '„Poate să predice din Biblie?” Nu predicase niciodată, nici măcar într-un grup de casă.' },
+  ]}
+/>
+
+## Ochi larg deschiși
+
+<LabTag n={2} name="Ghicește întâi" note="Ghicești înainte să afli. Aici, pe povestea de deschidere." />
+<Predict
+  question="La tabăra anuală, autorul le-a spus prezbiterilor: „Cândva în acest an, aș vrea ca doi prezbiteri să predice în decursul serviciilor de duminică dimineață.” Cum au primit provocarea?"
+  options={[
+    'S-au oferit pe loc, cu entuziasm',
+    'Cu ochi larg deschiși și cu niște zâmbete ciudate',
+    'Au refuzat, spunând că predica e treaba păstorilor plătiți',
+  ]}
+  answer={1}
+>
+  <p>Biserica rezervase mereu predica de duminică dimineața păstorilor plătiți. Prezbiterii laici predicau doar în situații de urgență. Dar autorul nu glumea: <strong>dacă prezbiterii păstoresc turma lui Isus, responsabilitatea lor de bază este să hrănească sufletele membrilor din Scriptură.</strong> „Fără hrană, oile slăbesc și mor.”</p>
+</Predict>
+
+Poate mai mult decât orice altceva, predicarea îi deosebește pe prezbiteri de ceilalți membri.
+
+<LabTag n={3} name="Comutator înainte / după" isNew note="Un singur gest schimbă felul în care citești un verset." />
+<OneArticle />
+
+<LabTag n={4} name="Legătură cu cealaltă carte" />
+<CrossRef book="diaconii" chapter="4">
+  <p>Aceeași observație, din cealaltă parte: în cartea despre diaconi, capitolul 4 arată că diaconilor nu li se cere să fie „în stare să dea învățătură”, deși asta nu înseamnă că nu pot predica (gândește-te la Ștefan și Filip).</p>
+</CrossRef>
+
+## Dumnezeu stăpânește prin Cuvântul Său
+
+<LabTag n={5} name="Cronologie" note="Opriri care se deschid la atingere." />
+<Timeline
+  eyebrow="Pe scurt"
+  title="Cine a dus Cuvântul mai departe?"
+  hint="Atinge fiecare oprire."
+  stops={[
+    { when: 'Patriarhii', title: 'Avraam, Isaac și Iacov', body: '<p>Au primit făgăduințele lui Dumnezeu și și-au condus familiile să se încreadă în ele și să asculte.</p>' },
+    { when: 'Moise', title: 'Cuvintele legământului', body: '<p>A primit cuvintele legământului și i-a învățat pe israeliți (Deut. 4:1). Le-a poruncit taților să-și învețe copiii (Deut. 4:9; 6:4-25). Porunca e repetată taților din biserică (Efes. 6:4).</p>' },
+    { when: 'Preoții', title: 'Nu doar jertfe', body: '<p>Îi învățau pe oameni poruncile lui Dumnezeu (Lev. 10:10-11; 2 Cron. 15:3; 17:7-9).</p>' },
+    { when: 'Profeții', title: '„Așa vorbește Domnul”', body: '<p>Prin ei, Dumnezeu Și-a călăuzit și corectat poporul.</p>' },
+    { when: 'Împăratul', title: 'Un elev al Legii', body: '<p>Până și regele trebuia să studieze cu sârguință Legea lui Dumnezeu (Deut. 17:18-20).</p>' },
+    { when: 'Isus', title: 'Bunul Păstor, mare predicator', body: '<p>„I s-a făcut milă de ei, pentru că erau ca niște oi care n-aveau păstor.” Și ce a făcut? „A început să-i învețe multe lucruri” (Marcu 6:34). El este Cuvântul întrupat (Ioan 1:1, 14).</p>' },
+    { when: 'Apostolii', title: 'Învățătura umple Faptele și epistolele', body: '<p>Isus le-a încredințat învățătura și propovăduirea (Matei 28:19-20).</p>' },
+    { when: 'Prezbiterii', title: 'În fiecare biserică', body: '<p>Apostolii au rânduit prezbiteri în fiecare biserică și le-au încredințat învățătura apostolică (F.A. 14:23).</p>' },
+  ]}
+/>
+
+<LabTag n={6} name="Explică în cuvintele tale" note="Scrii un răspuns scurt (rămâne pe telefon), apoi îl compari cu autorul." />
+<Reflect
+  id="p-lab3-suveran"
+  book="prezbiterii"
+  question="Un prezbiter laic, fără studii teologice, predică într-o duminică. Cum poate spune autorul că, prin el, lucrează însuși Isus?"
+>
+  <p>„Isus este viu. El domnește în ceruri și stăpânește peste biserica ta. Iar El exercită acea autoritate împărătească în biserica ta prin Scriptură. Supușii lui Isus Îl ascultă astăzi ascultând de această Scriptură.” Așa că, atunci când un prezbiter predică credincios Cuvântul, Isus lucrează suveran în oamenii Lui prin învățătura pe care o dă el.</p>
+</Reflect>
+
+## 1. Participă la învățare
+
+<LabTag n={7} name="Cazuri în contrast" note="Gândul care te oprește, față în față cu răspunsul autorului." />
+<Contrast
+  eyebrow="Trei încurajări"
+  title="Gândul care te oprește și ce spune autorul"
+  hint="Citește gândul, apoi atinge căsuța din dreapta."
+  left="Gândul"
+  right="Încurajarea"
+  rows={[
+    { topic: 'Locul', a: 'Învățarea e doar mesajul de duminică dimineața.', b: 'Învățarea are loc în multe locuri: școala duminicală, grupul de casă, școala biblică de vacanță, mentorarea unu la unu. În biserica autorului, prezbiterii predică printr-un traducător unui grup de credincioși veniți din Cambodgia.' },
+    { topic: 'Darul', a: 'Nu pot ține trează atenția unei congregații mari timp de 45 de minute.', b: 'Darul vine în forme și măsuri diferite. Michael, eliberat el însuși de o dependență, a început un studiu biblic pentru bărbați prinși în dependențe. „Doar a predicat Biblia”, dar a ajuns la ei altfel decât predica de duminică. Michael nici nu era prezbiter.' },
+    { topic: 'Nivelul', a: '„De ce ar dori membrii bisericii să-l audă pe un amator ca mine, când au profesioniști angajați pentru asta?”', b: 'Dumnezeu cere progres, nu perfecțiune (1 Tim. 4:13-15). Nu te compara cu alții, ci cu tine de acum un an sau cinci. Cere recomandări de cărți și părerile altora.' },
+  ]}
+>
+  <p>Iar un sfat practic: „Dacă păstorul care predică în mod obișnuit în biserica ta te întreabă dacă vrei să predici într-o duminică dimineață, ia-ți acest risc și răspunde afirmativ.”</p>
+</Contrast>
+
+<LabTag n={8} name="Explorare cu filtru" note="O colecție de povești din capitol, filtrabile după sarcină." />
+<Stories
+  eyebrow="Explorează · Povești din capitol"
+  title="Hrana turmei, pe teren"
+  hint="Atinge o poveste ca s-o citești. Filtrează după sarcina prezbiterului."
+  tags={[
+    { id: 'part', label: 'Participă' },
+    { id: 'prot', label: 'Protejează' },
+  ]}
+  items={[
+    { title: 'Școala duminicală în limba khmeră', where: 'Biserica autorului', body: 'Între 1981 și 1982, câțiva membri au ajutat un grup de refugiați din Cambodgia să vină în Statele Unite. Mulți au devenit credincioși și membri ai bisericii. Au o oră de școală duminicală în limba khmeră, iar prezbiterii le predică printr-un traducător. „Au văzut nevoia și au trecut peste barierele culturale și de limbă pentru a hrăni turma.”', tags: ['part'] },
+    { title: 'Michael și studiul despre dependențe', where: 'Biserica autorului', body: 'Isus l-a scos pe Michael de sub puterea unei dependențe. A început un studiu biblic pentru bărbați zdrobiți de dependențe. N-a folosit un program de recuperare: „doar a predicat Biblia”. Experiența și compasiunea lui au ajuns la ei altfel decât predica de duminică. Michael nici măcar nu era prezbiter.', tags: ['part'] },
+    { title: 'Provocarea de la tabără', where: 'Tabăra prezbiterilor', body: 'Autorul a cerut ca doi prezbiteri laici să predice într-o duminică dimineață, deși biserica rezervase mereu acel moment păstorilor plătiți. Unul dintre ei a fost Kevin (vezi povestea de la final).', tags: ['part'] },
+    { title: 'Lecțiile pentru viitorii membri', where: 'Biserica autorului', body: 'Prezbiterii au învățat că unele convingeri deranjează mai mult: botezul credinței, teologia reformată, faptul că doar bărbații pot fi prezbiteri. Așa că le discută de la început cu viitorii membri. „Dacă cineva renunță… noi știm că i-am arătat bunătate pe termen lung.”', tags: ['prot'] },
+    { title: 'Liderii care n-ar fi câștigat dezbaterea', where: 'O altă biserică', body: 'Păstorul era mai isteț și mai educat decât liderii și părea că își poate dovedi poziția din Scriptură. Liderii nu puteau spune exact unde greșea. Dar n-au recunoscut în noua lui învățătură mesajul credincios pe care îl cunoșteau. L-au confruntat, iar în final păstorul a plecat.', tags: ['prot'] },
+  ]}
+/>
+
+<LabTag n={9} name="Autoevaluare cu glisoare" isNew note="Privată. Te compari cu tine de acum un an, nu cu alții." />
+<Growth />
+
+## 2. Protejează învățătura
+
+<LabTag n={10} name="Completează versetul" />
+<Cloze
+  title="De ce contează învățătura sănătoasă"
+  text="…ca să nu mai fim [[copii]], plutind încoace și încolo, purtați de orice [[vânt]] de învățătură, prin [[viclenia]] oamenilor și prin [[șiretenia]] lor în mijloacele de amăgire."
+  cite="Efeseni 4:14"
+  extra={['furtună', 'credința', 'puterea']}
+/>
+
+<LabTag n={11} name="Găsește în text" isNew note="Atingi cuvintele unui verset ca să descoperi expresiile-cheie." />
+<TapText
+  title="Ce trebuie să poată face un prezbiter?"
+  hint="Tit 1:9 ascunde trei lucruri. Atinge cuvintele ca să le găsești."
+  text="[[root:să se țină de Cuvântul adevărat]], care este potrivit cu învățătura, pentru ca să fie în stare [[of:să sfătuiască în învățătura sănătoasă]], și [[def:să îi înfrunte pe potrivnici]]."
+  cite="Tit 1:9"
+  targets={[
+    { id: 'root', label: 'Rădăcina: să cunoască adevărul', body: 'Poate cel mai important lucru împotriva învățăturilor contrafăcute. „Ereziile și jumătățile de adevăr sunt răspândite peste tot, dar există un singur adevăr.”' },
+    { id: 'of', label: 'Rolul ofensiv: să învețe', body: 'Prezbiterul participă la învățare: hrănește turma din Scriptură, la amvon, în grup sau unu la unu.' },
+    { id: 'def', label: 'Rolul defensiv: să apere', body: 'Cum ciobanii pun pe fugă lupii și leii, prezbiterii trebuie să-i pună pe fugă pe învățătorii falși (F.A. 20:29-31).' },
+  ]}
+>
+  <p>Ordinea contează: doar cine se ține de Cuvântul adevărat poate să-l învețe pe alții și să-l apere.</p>
+</TapText>
+
+<LabTag n={12} name="Imagine cu puncte de explorat" isNew note="O scenă ilustrată, cu puncte care se deschid la atingere." />
+<Watch />
+
+<LabTag n={13} name="Potrivire" note="Aceleași strategii de veghere, ca joc de potrivire. Compară-l cu 12." />
+<Match
+  eyebrow="Exercițiu · Strategii de veghere"
+  title="Ce strategie cere fiecare situație?"
+  hint="Atinge o situație din stânga, apoi strategia potrivită."
+  pairs={[
+    { id: 'ctx', left: 'În oraș e activă o sectă, iar mulți vecini sunt influențați de relativism.', right: 'Cunoaște-ți contextul', sub: 'credințele, filosofiile și distorsiunile din jur' },
+    { id: 'mem', left: 'O familie vrea să devină membră, dar n-ați discutat niciodată ce crede biserica.', right: 'Urmărește procesul de membralitate', sub: 'veghează la poarta staulului' },
+    { id: 'eval', left: 'Membrii își trec din mână în mână o carte foarte populară.', right: 'Evaluează lucrările', sub: 'află ce primesc și ce citesc oamenii' },
+    { id: 'real', left: 'Păstorul, mai instruit decât tine, aduce o învățătură nouă. N-o poți combate în dezbatere, dar nu sună a Evanghelia pe care o știi.', right: 'Recunoaște ce e real', sub: 'cunoaște bine adevărul biblic' },
+  ]}
+  order={['eval', 'real', 'ctx', 'mem']}
+>
+  <p>Câteva detalii din carte:</p>
+  <ul>
+    <li><strong>Contextul:</strong> distorsiuni ale Evangheliei, de la evanghelia prosperității până la teismul liber, și de la legalism la liberalism teologic.</li>
+    <li><strong>Membralitatea:</strong> biserica autorului discută de la început cu viitorii membri temele care deranjează cel mai des: botezul credinței, teologia reformată, faptul că doar bărbații pot fi prezbiteri. Și un sfat clar: nu le permite niciodată celor care nu sunt membri să aibă un rol regulat de predicare.</li>
+    <li><strong>Lucrările:</strong> fă-ți loc într-o discuție a tinerilor sau stai pe banca din spate la o întâlnire a surorilor, ajută de câteva ori la școala duminicală, ascultă atent versurile cântărilor. Dacă cineva subminează învățătura, du-te direct la el.</li>
+    <li><strong>Adevărul:</strong> autorul știe de o biserică ai cărei lideri n-ar fi câștigat o dezbatere cu păstorul lor, dar au recunoscut că noua lui învățătură nu era mesajul credincios pe care îl cunoșteau. L-au confruntat, iar în final păstorul a plecat.</li>
+  </ul>
+  <p>„Nu-ți trebuie o diplomă de seminar teologic pentru a proteja învățătura bisericii, dar aceasta implică curaj și credință.”</p>
+</Match>
+
+<LabTag n={14} name="Scenariu cu ramificații" isNew note="Alegi ce faci; răspunsurile vin din carte. Poți încerca toate drumurile." />
+<Branch
+  title="Cartea care circulă"
+  hint="Ești prezbiter. Alege ce faci la fiecare pas."
+  start="a"
+  nodes={[
+    { id: 'a', text: '<p>Mai mulți membri își trec din mână în mână, cu entuziasm, o carte nouă. Ce faci?</p>', choices: [
+      { label: 'Nu e treaba mea ce citesc oamenii acasă', to: 'a1' },
+      { label: 'Anunț de la amvon că biserica n-o recomandă', to: 'a2' },
+      { label: 'O citesc și eu', to: 'b' },
+    ] },
+    { id: 'a1', tone: 'warn', text: '<p>Autorul vede altfel: „Păstorirea bună are loc atunci când prezbiterii își cunosc oamenii foarte bine. Ce citesc membrii bisericii?”</p>', choices: [{ label: 'Încearcă din nou', to: 'a' }] },
+    { id: 'a2', tone: 'warn', text: '<p>Încă n-ai citit-o. Sfatul autorului e mai simplu: dacă membrii își trec cu entuziasm o carte din mână în mână, „foarte probabil că ar trebui să o citești”.</p>', choices: [{ label: 'Încearcă din nou', to: 'a' }] },
+    { id: 'b', text: '<p>Ai citit-o. Are pagini bune, dar în miezul ei subminează Evanghelia. Iar liderul unui grup de studiu biblic o folosește deja cu grupul lui. Ce faci?</p>', choices: [
+      { label: 'Aștept. Poate se rezolvă de la sine', to: 'b1' },
+      { label: 'Merg direct la liderul grupului', to: 'c' },
+    ] },
+    { id: 'b1', tone: 'warn', text: '<p>„Nu lăsa ca situația să se înrăutățească. Nu va ajunge în niciun caz mai bună.”</p>', choices: [{ label: 'Alege din nou', to: 'b' }] },
+    { id: 'c', tone: 'good', text: '<p>Exact ce spune autorul: dacă găsești un lider de studiu biblic, un învățător de școală duminicală sau un vorbitor persuasiv care subminează învățătura sănătoasă, „adresează-te direct acelei persoane”.</p><p>E serios: apostolii au adresat cele mai aspre mustrări învățătorilor falși (2 Petru 2; 2 Ioan 7-11; Iuda 5-11), iar Isus a avertizat bisericile care îi tolerează (Apoc. 2:14-16, 20-23).</p>' },
+  ]}
+/>
+
+## 3. Perpetuează învățătura
+
+<LabTag n={15} name="Sortare pe categorii" note="Fiecare cartonaș merge la una dintre cele trei sarcini ale capitolului." />
+<Sort
+  eyebrow="Exercițiu · Trei sarcini"
+  title="Participă, protejează sau perpetuează?"
+  hint="Alege sarcina prezbiterului în fiecare exemplu din capitol."
+  bins={[
+    { id: 'part', label: 'Participă' },
+    { id: 'prot', label: 'Protejează' },
+    { id: 'perp', label: 'Perpetuează' },
+  ]}
+  items={[
+    { t: 'Acceptă să predice într-o duminică dimineață.', bin: 'part', why: 'E chiar provocarea de la tabără: prezbiterul predică.' },
+    { t: 'Discută cu viitorii membri botezul credinței și celelalte convingeri sensibile.', bin: 'prot', why: 'E paza de la poarta staulului: procesul de membralitate.' },
+    { t: 'Se întâlnește regulat cu un bărbat promițător, ca să studieze Biblia împreună.', bin: 'perp', why: 'Pregătește următorul învățător (2 Tim. 2:2).' },
+    { t: 'Predică printr-un traducător grupului venit din Cambodgia.', bin: 'part', why: 'Învățarea are loc în multe locuri, nu doar duminică dimineața.' },
+    { t: 'Ascultă cu atenție versurile cântărilor adunării.', bin: 'prot', why: 'Evaluează ce primesc oamenii: susțin cântările învățătura Bibliei?' },
+    { t: 'Trece un tânăr prin pregătirea unei predici, îl lasă să predice, apoi îi spune părerea.', bin: 'perp', why: '„Clătește și repetă aceste etape.”' },
+    { t: 'Merge direct la liderul de studiu care subminează învățătura sănătoasă.', bin: 'prot', why: '„Nu lăsa ca situația să se înrăutățească.”' },
+  ]}
+/>
+
+<LabTag n={16} name="Ștafeta" isNew note="Treci cartea din mână în mână prin cele patru generații din 2 Timotei 2:2, apoi notezi pe cine ai putea lua alături." />
+<Relay />
+
+<LabTag n={17} name="Ordonare" note="Pune pașii ucenicizării în ordinea autorului." />
+<Sequence
+  eyebrow="Exercițiu · Cum formezi un învățător"
+  title="Pune pașii în ordine"
+  hint="Atinge pașii în ordinea în care îi descrie autorul."
+  steps={['Observă un bărbat care promite', 'Întâlnește-te regulat cu el, ca să citiți și să studiați Biblia', 'Ia-l alături la studiul de acasă sau la școala duminicală', 'Trece-l prin pregătirea unei predici', 'Lasă-l să predice', 'Spune-i ce ai văzut']}
+  order={[3, 0, 5, 2, 4, 1]}
+>
+  <p>Apoi? „Clătește și repetă aceste etape.”</p>
+</Sequence>
+
+## Pune-ți centura
+
+<LabTag n={18} name="Poveste cu derulare" note="Format existent, conținut nou: povestea lui Kevin. Derulează încet." />
+<KevinStory />
+
+<LabTag n={19} name="Autoevaluare privată" note="Întrebări la care răspunzi în scris; răspunsurile rămân pe telefon." />
+<SelfCheck
+  id="p-lab3"
+  book="prezbiterii"
+  groups={[
+    {
+      title: 'Dacă înveți pe alții',
+      ref: '1 Tim. 4:13-15',
+      qs: [
+        'Unde ai putea deschide Biblia luna aceasta: la școala duminicală, într-un grup de casă, la școala biblică de vacanță, într-o mentorare unu la unu?',
+        'Când te gândești la predicare, te compari cu alții sau cu tine de acum un an?',
+        'Cui i-ai putea cere să-ți asculte un mesaj și să-ți spună părerea?',
+      ],
+    },
+    {
+      title: 'Ca membru',
+      ref: 'Efes. 4:14',
+      qs: [
+        'Ce citesc, ce ascult și ce predicatori urmăresc pe internet? Ar trece de evaluarea pe care o propune autorul?',
+        'Cunosc învățăturile bisericii mele și sunt de acord cu ele? Sunt sigur?',
+      ],
+    },
+  ]}
+/>
+
+<LabTag n={20} name="Quiz" />
+<Quiz
+  id="p-lab3"
+  book="prezbiterii"
+  questions={[
+    {
+      q: 'Care e, după autor, diferența notabilă dintre cerințele pentru prezbiteri și cele pentru diaconi din 1 Timotei 3?',
+      options: ['Doar prezbiterii trebuie să fie căsătoriți și să aibă copii', 'Doar prezbiterii trebuie să fie capabili să predice Cuvântul', 'Doar diaconii trebuie să-și conducă bine casa', 'Doar prezbiterii trebuie să aibă un caracter cristic'],
+      answer: 1,
+      why: 'Amândoi trebuie să aibă un caracter cristic, dar numai prezbiterii trebuie să știe să explice și să aplice Biblia.'
+    },
+    {
+      q: 'Ce a făcut Isus când a văzut mulțimile „ca niște oi care n-aveau păstor”?',
+      options: ['I-a trimis acasă, să-și cumpere mâncare', 'A început să-i învețe multe lucruri', 'A ales doisprezece apostoli dintre ei', 'I-a mustrat pentru necredința lor'],
+      answer: 1,
+      why: 'Marcu 6:34. Bunul Păstor a fost, în primul rând, un mare predicator.'
+    },
+    {
+      q: 'Ce cere Dumnezeu de la învățătorii Lui, după 1 Timotei 4:13-15?',
+      options: ['Perfecțiune, nu progres', 'Progres, nu perfecțiune', 'Studii teologice avansate', 'Predici lungi și dese'],
+      answer: 1,
+      why: '„…pentru ca înaintarea ta să fie văzută de toți.” Compară-te cu tine de acum un an, nu cu alții.'
+    },
+    {
+      q: 'Care dintre acestea NU e una dintre cele patru strategii de veghere din carte?',
+      options: ['Cunoaște-ți contextul', 'Urmărește procesul de membralitate', 'Interzice orice carte necunoscută', 'Recunoaște ce e real'],
+      answer: 2,
+      why: 'Autorul spune să afli ce citesc membrii, nu să interzici. Cea de-a patra strategie e „evaluează lucrările tale”.'
+    },
+    {
+      q: 'Ce „problemă majoră” are chiar și cel mai bun învățător?',
+      options: ['Nu are destul timp pentru toți membrii', 'Va muri, deci trebuie să pregătească alți învățători', 'Nu poate convinge pe toată lumea de adevăr, oricât de bine ar predica', 'Nu e plătit, deci nu poate studia destul'],
+      answer: 1,
+      why: '2 Timotei 2:2: „încredințează la oameni de încredere, care să fie în stare să-i învețe și pe alții.”'
+    }
+  ]}
+/>
+
+<LabTag n={21} name="Întrebări de discuție" />
+<Discussion>
+  <ol>
+    <li>În biserica noastră, cine predică și cine „nu are voie”? Există o barieră nescrisă între „profesioniști” și prezbiterii laici?</li>
+    <li>Isus Își exercită autoritatea împărătească în biserica ta prin Scriptură. Ce schimbă asta în felul în care ascultăm o predică, oricine ar ține-o?</li>
+    <li>Ce curente de gândire din orașul nostru intră în biserică fără să ne dăm seama?</li>
+    <li>Ce cântăm, ce citim, ce ascultăm pe internet? Ar trece prin evaluarea pe care o propune autorul?</li>
+    <li>Pe cine ar putea ucenici fiecare dintre noi ca viitor învățător? Care ar fi primul pas, săptămâna aceasta?</li>
+  </ol>
+</Discussion>

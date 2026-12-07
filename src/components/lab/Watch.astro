@@ -1,0 +1,91 @@
+---
+// „Scanează orizontul”: o imagine cu puncte de veghe. Fiecare punct se deschide la atingere.
+// Conținut: strategiile de veghere din capitolul 3 (contextul, poarta staulului, lucrările).
+const spots = [
+  { id: 'rel', x: 34, y: 58, t: 'Religiile și sectele din oraș', b: 'Vin oamenii din biserica ta în contact cu alte religii majore? E activă vreo sectă în orașul tău? Află ce învață, mai ales unde contrazic Evanghelia.' },
+  { id: 'idei', x: 64, y: 18, t: 'Curentele de gândire', b: 'Secularism, individualism, raționalism, relativism. Oamenii le aduc în biserică, „uneori chiar fără să conștientizeze asta”. Tratează-le în învățătura și în conversațiile tale.' },
+  { id: 'bis', x: 206, y: 52, t: 'Bisericile din jur', b: 'Distorsiuni ale Evangheliei, „de la evanghelia prosperității până la teismul liber, și de la legalism la liberalism teologic”. Există personalități carismatice locale care își fac ucenici prin învățături superficiale?' },
+  { id: 'poarta', x: 122, y: 122, t: 'Poarta staulului', b: 'Cine se alătură bisericii? Cunosc noii membri învățăturile bisericii și sunt de acord cu ele? „Ești sigur?” Și: nu le permite niciodată celor care nu sunt membri să aibă un rol regulat de predicare.' },
+  { id: 'sala', x: 104, y: 80, t: 'Sălile bisericii', b: 'Fă-ți loc într-o discuție a tinerilor, stai pe banca din spate la o întâlnire a surorilor, ajută de câteva ori la școala duminicală. „O Evanghelie de cea mai bună calitate, sau gunoaie teologice?”' },
+  { id: 'cant', x: 146, y: 42, t: 'Cântările', b: 'Ascultă muzica adunării „cu o ureche atentă”. Ce spun versurile despre Dumnezeu, Evanghelie și mântuire? Susțin sau subminează învățătura Bibliei?' },
+  { id: 'carti', x: 214, y: 112, t: 'Cărțile și internetul', b: 'Ce citesc membrii? Ce predicatori urmăresc pe internet? Dacă își trec cu entuziasm o carte din mână în mână, „foarte probabil că ar trebui să o citești”.' },
+];
+---
+<section class="play watch" data-watch data-total={spots.length}>
+  <p class="eyebrow">Explorează · Pe zid</p>
+  <h3>La ce veghează un prezbiter?</h3>
+  <p class="hint">Atinge fiecare punct din imagine, de la orizont până la poarta staulului.</p>
+  <div class="scene">
+    <svg viewBox="0 0 240 150" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="132" x2="236" y2="132" opacity="0.5" />
+        <!-- nori (idei) -->
+        <path d="M44 24 C40 14 54 10 58 16 C62 8 78 10 78 20 C88 20 88 32 78 32 H48 C38 32 38 24 44 24 Z" opacity="0.6" />
+        <!-- orașul -->
+        <path d="M10 132 V84 H28 V132 M28 132 V70 H46 V132 M46 132 V92 H60 V132 M33 78 H41 M33 88 H41 M15 92 H23 M15 102 H23" />
+        <!-- alte biserici, departe -->
+        <path d="M196 132 V70 L206 60 L216 70 V132 M206 60 V48 M201 53 H211 M190 132 V96 H196 M216 96 H226 V132" opacity="0.75" />
+        <!-- biserica noastră -->
+        <path d="M86 132 V72 L122 46 L158 72 V132 M122 46 V30 M115 37 H129" />
+        <path d="M112 132 V110 C112 102 132 102 132 110 V132" />
+        <path d="M96 84 H110 V96 H96 Z M134 84 H148 V96 H134 Z" />
+        <!-- staulul și poarta -->
+        <path d="M60 132 V118 M70 132 V118 M80 132 V118 M164 132 V118 M174 132 V118 M184 132 V118 M58 122 H84 M162 122 H186" opacity="0.7" />
+        <!-- note muzicale -->
+        <path d="M140 46 V36 L150 34 V44 M140 46 C140 49 135 49 135 46 C135 43 140 43 140 46 M150 44 C150 47 145 47 145 44 C145 41 150 41 150 44" opacity="0.8" />
+        <!-- carte + telefon -->
+        <path d="M200 116 L214 112 L228 116 V128 L214 124 L200 128 Z M214 112 V124" />
+      </g>
+    </svg>
+    {spots.map((s, i) => (
+      <button type="button" class="spot" data-i={i} style={`left:${(s.x / 240) * 100}%;top:${(s.y / 150) * 100}%`} aria-label={s.t}>
+        <span>{i + 1}</span>
+      </button>
+    ))}
+  </div>
+  <div class="card" aria-live="polite">
+    <p class="ph">Atinge un punct.</p>
+    {spots.map((s, i) => (
+      <div data-c={i} hidden><p class="tt">{s.t}</p><p>{s.b}</p></div>
+    ))}
+  </div>
+  <p class="count"><span data-k>0</span> din {spots.length} puncte</p>
+  <div class="end" hidden>
+    <p><strong>„Nu-ți trebuie o diplomă de seminar teologic pentru a proteja învățătura bisericii, dar aceasta implică curaj și credință.”</strong> Iar cea mai bună pază e să cunoști bine adevărul: cu cât îți cunoști Biblia mai bine, cu atât vei detecta mai clar și cele mai subtile învățături false.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-watch]').forEach((root) => {
+    const total = Number(root.dataset.total);
+    const spots = [...root.querySelectorAll<HTMLButtonElement>('.spot')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-c]')];
+    const k = root.querySelector<HTMLElement>('[data-k]')!;
+    const seen = new Set<number>();
+    spots.forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i);
+      spots.forEach((x) => x.classList.toggle('on', x === b));
+      cards.forEach((c) => (c.hidden = Number(c.dataset.c) !== i));
+      root.querySelector<HTMLElement>('.ph')!.hidden = true;
+      seen.add(i); b.classList.add('seen'); k.textContent = String(seen.size);
+      if (seen.size === total) root.querySelector<HTMLElement>('.end')!.hidden = false;
+    }));
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .scene { position: relative; background: var(--paper); border-radius: 10px; color: var(--ink); padding: 4px; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .spot { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: transparent; display: grid; place-items: center; }
+  .spot span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--book); color: #fff; font-family: var(--head); font-size: 0.75rem; box-shadow: 0 0 0 3px rgba(255,255,255,0.9); animation: pulse 2.2s infinite; }
+  .spot.seen span { background: var(--ink); animation: none; }
+  .spot.on span { box-shadow: 0 0 0 3px #e9a23b; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255,255,255,0.4); } }
+  .card { background: var(--paper); border-radius: 10px; padding: 0.75rem 0.9rem; margin-top: 0.6rem; min-height: 6rem; }
+  .card p { margin: 0.2rem 0; }
+  .ph { color: var(--muted); font-style: italic; }
+  .tt { font-family: var(--head); color: var(--ink); }
+  .count { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0; }
+  @media (prefers-reduced-motion: reduce) { .spot span { animation: none; } }
+</style>

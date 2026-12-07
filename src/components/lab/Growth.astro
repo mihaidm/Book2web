@@ -1,0 +1,57 @@
+---
+// „Progres, nu perfecțiune” (1 Tim. 4:13-15): autoevaluare privată, tu acum față de tine acum un an.
+// Valorile rămân doar în browser. Nu există scor „corect”; contează direcția.
+const rows = [
+  { id: 'cit', t: 'Citirea', s: 'citirea publică a Cuvântului' },
+  { id: 'ind', t: 'Îndemnarea', s: 'aplicarea Cuvântului la viața oamenilor' },
+  { id: 'inv', t: 'Învățătura', s: 'explicarea Cuvântului' },
+];
+---
+<section class="play growth" data-growth data-key="b2w:prezbiterii:lab:growth">
+  <p class="eyebrow">Autoevaluare · Doar pentru tine</p>
+  <h3>Tu, față de tine acum un an</h3>
+  <p class="hint">„Ia seama bine la citire, la îndemnare, și la învățătura pe care le-o dai altora… pentru ca înaintarea ta să fie văzută de toți” (1 Tim. 4:13-15). Oriunde înveți pe alții (la amvon, în grup, acasă cu copiii), mută cele două puncte.</p>
+  {rows.map((r) => (
+    <div class="row" data-row={r.id}>
+      <p class="rt">{r.t} <span>· {r.s}</span></p>
+      <label>Acum un an <input type="range" min="0" max="10" value="4" data-y="then" /></label>
+      <label>Acum <input type="range" min="0" max="10" value="4" data-y="now" /></label>
+      <p class="d" aria-live="polite"></p>
+    </div>
+  ))}
+  <p class="foot">Nu te compara cu alți învățători. „Compară învățătura ta de acum cu cea din ultimul an sau cu cea de acum cinci ani.” Ca să crești: cere recomandări de cărți și roagă-i pe alții să-ți asculte mesajele și să-ți spună părerea.</p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-growth]').forEach((root) => {
+    const key = root.dataset.key!;
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+    root.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+      const id = row.dataset.row!;
+      const then = row.querySelector<HTMLInputElement>('[data-y="then"]')!;
+      const now = row.querySelector<HTMLInputElement>('[data-y="now"]')!;
+      const d = row.querySelector<HTMLElement>('.d')!;
+      if (saved[id]) { then.value = saved[id][0]; now.value = saved[id][1]; }
+      const upd = () => {
+        const x = Number(now.value) - Number(then.value);
+        d.textContent = x > 0 ? `↑ Progres: +${x}` : x < 0 ? `↓ Ai dat înapoi cu ${-x}. Ce s-a schimbat?` : '→ Pe loc. Care ar fi un pas mic?';
+        d.className = 'd ' + (x > 0 ? 'up' : x < 0 ? 'down' : '');
+        saved[id] = [then.value, now.value];
+        localStorage.setItem(key, JSON.stringify(saved));
+      };
+      then.addEventListener('input', upd); now.addEventListener('input', upd); upd();
+    });
+  });
+</script>
+
+<style>
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+  .row { background: var(--paper); border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; }
+  .rt { font-family: var(--head); color: var(--ink); margin: 0 0 0.3rem; }
+  .rt span { font-family: var(--body); font-size: 0.85rem; color: var(--muted); }
+  label { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; font-size: 0.85rem; color: var(--muted); }
+  input[type=range] { width: 100%; accent-color: var(--book-dark); }
+  .d { margin: 0.2rem 0 0; font-size: 0.88rem; }
+  .d.up { color: var(--ok); } .d.down { color: var(--no); }
+  .foot { font-size: 0.9rem; margin: 0.6rem 0 0; }
+</style>
